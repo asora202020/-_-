@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دكان البنات | لوحة التحكم</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#20352b}
+header{background:#164d37;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h2{margin:0}
+button{border:0;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:bold}
+.logout{background:#fff;color:#164d37}
+.container{max-width:1200px;margin:30px auto;padding:0 18px}
+h1{margin-bottom:8px}
+.muted{color:#718078}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0}
+.stat,.panel{background:white;padding:22px;border-radius:14px;box-shadow:0 3px 15px #00000008}
+.stat h3{font-size:15px;color:#718078;margin:0 0 12px}
+.stat strong{font-size:30px;color:#164d37}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.tabs button{background:#e3eee7;color:#164d37}
+.tabs button.active{background:#164d37;color:white}
+.panel{margin-bottom:20px;overflow-x:auto}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #dce5df;border-radius:8px;font:inherit}
+textarea{min-height:85px;resize:vertical}
+.primary{background:#164d37;color:white}
+.danger{background:#ffe8e8;color:#a52a2a}
+.secondary{background:#e3eee7;color:#164d37}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:right;padding:14px;border-bottom:1px solid #edf0ee}
+th{color:#718078}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.hidden{display:none}
+.empty{text-align:center;padding:30px;color:#718078}
+#notice{margin:15px 0;padding:12px;border-radius:8px;display:none}
+.product-image{width:65px;height:65px;object-fit:cover;border-radius:8px;background:#eee}
+.preview{width:150px;height:150px;object-fit:contain;border:1px solid #dce5df;border-radius:10px;padding:5px;margin:5px 0 15px;background:#fafafa}
+.image-note{font-size:13px;color:#718078;margin-top:-8px;margin-bottom:12px}
+@media(max-width:650px){
+.stats{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+header{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>دكان البنات | الإدارة</h2>
+    <button class="logout" id="logoutBtn">تسجيل الخروج</button>
+</header>
+
+<main class="container">
+
+    <h1>لوحة التحكم</h1>
+    <p class="muted">أهلاً بك في إدارة متجر دكان البنات</p>
+
+    <div id="notice"></div>
+
+    <section class="stats">
+        <div class="stat">
+            <h3>إجمالي المنتجات</h3>
+            <strong id="productCount">0</strong>
+        </div>
+
+        <div class="stat">
+            <h3>إجمالي الطلبات</h3>
+            <strong id="orderCount">0</strong>
+        </div>
+
+        <div class="stat">
+            <h3>الطلبات المعلقة</h3>
+            <strong id="pendingCount">0</strong>
+        </div>
+    </section>
+
+    <nav class="tabs">
+        <button class="active" data-tab="orders">الطلبات</button>
+        <button data-tab="products">المنتجات</button>
+        <button data-tab="add">إضافة منتج</button>
+    </nav>
+
+    <section id="orders" class="panel">
+        <h2>إدارة الطلبات</h2>
+        <div id="ordersList">جاري تحميل الطلبات...</div>
+    </section>
+
+    <section id="products" class="panel hidden">
+        <h2>المنتجات</h2>
+        <div id="productsList">جاري تحميل المنتجات...</div>
+    </section>
+
+    <section id="add" class="panel hidden">
+
+        <h2 id="formTitle">إضافة منتج جديد</h2>
+
+        <form id="productForm">
+
+            <label>اسم المنتج</label>
+            <input id="productName" maxlength="120" required>
+
+            <label>وصف المنتج</label>
+            <textarea id="productDescription"></textarea>
+
+            <div class="form-grid">
+                <div>
+                    <label>السعر الحالي</label>
+                    <input id="productPrice" type="number" min="0.01" step="0.01" required>
+                </div>
+
+                <div>
+                    <label>السعر قبل الخصم (اختياري)</label>
+                    <input id="productOldPrice" type="number" min="0.01" step="0.01">
+                </div>
+            </div>
+
+            <label>الكمية في المخزون</label>
+            <input id="productStock" type="number" min="0" step="1" required>
+
+            <label>صورة المنتج</label>
+            <input
+                id="productImage"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+            >
+
+            <p class="image-note">الصيغ المدعومة: JPG وPNG وWEBP وGIF. الحد الأقصى 5 ميجابايت.</p>
+
+            <img id="imagePreview" class="preview hidden" alt="معاينة صورة المنتج">
+
+            <button class="primary" type="submit" id="saveProductBtn">
+                حفظ المنتج
+            </button>
+
+            <button class="secondary hidden" type="button" id="cancelEditBtn">
+                إلغاء التعديل
+            </button>
+
+        </form>
+    </section>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let editingId = null;
+let previewUrl = null;
+
+const statusLabels = {
+    Pending: "قيد الانتظار",
+    Processing: "قيد التجهيز",
+    Shipped: "تم الشحن",
+    Completed: "مكتمل",
+    Cancelled: "ملغي"
+};
+
+function notify(message, error=false) {
+    const box = $("notice");
+    box.textContent = message;
+    box.style.display = "block";
+    box.style.background = error ? "#ffe8e8" : "#e3eee7";
+    box.style.color = error ? "#a52a2a" : "#164d37";
+}
+
+async function api(url, options={}) {
+    const isFormData = options.body instanceof FormData;
+
+    const headers = {
+        ...(!isFormData && options.body
+            ? {"Content-Type":"application/json"}
+            : {}),
+        ...options.headers
+    };
+
+    const response = await fetch(url, {
+        credentials: "same-origin",
+        ...options,
+        headers
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (response.status === 401) {
+        location.href = "/";
+        throw new Error("يجب تسجيل الدخول أولاً.");
+    }
+
+    if (response.status === 403) {
+        document.body.innerHTML =
+            "<h2 style='text-align:center;margin:80px'>ليس لديك صلاحية دخول لوحة الإدارة.</h2>";
+        throw new Error("تم رفض الوصول.");
+    }
+
+    if (!response.ok || data.success === false) {
+        throw new Error(data.message || "حدث خطأ.");
+    }
+
+    return data;
+}
+
+async function loadDashboard() {
+    const data = await api("/api/owner/dashboard");
+
+    $("productCount").textContent = data.summary.products;
+    $("orderCount").textContent = data.summary.orders;
+    $("pendingCount").textContent = data.summary.pending;
+}
+
+async function loadOrders() {
+    const data = await api("/api/owner/orders");
+    const container = $("ordersList");
+
+    if (!data.orders.length) {
+        container.innerHTML =
+            '<div class="empty">لا توجد طلبات حتى الآن.</div>';
+        return;
+    }
+
+    const table = document.createElement("table");
+
+    table.innerHTML = `
+        <thead>
+            <tr>
+                <th>رقم الطلب</th>
+                <th>العميل</th>
+                <th>الهاتف</th>
+                <th>العنوان</th>
+                <th>الإجمالي</th>
+                <th>الحالة</th>
+                <th>تعديل</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    `;
+
+    const tbody = table.querySelector("tbody");
+
+    data.orders.forEach(order => {
+        const tr = document.createElement("tr");
+
+        function cell(value) {
+            const td = document.createElement("td");
+            td.textContent = value ?? "";
+            return td;
+        }
+
+        tr.append(
+            cell(order.id),
+            cell(order.customer_name),
+            cell(order.phone),
+            cell(order.address),
+            cell(order.total)
+        );
+
+        const statusCell = document.createElement("td");
+        const select = document.createElement("select");
+
+        ["Pending","Processing","Shipped","Completed","Cancelled"]
+            .forEach(status => {
+                const option = document.createElement("option");
+                option.value = status;
+                option.textContent = statusLabels[status];
+                option.selected = order.status === status;
+                select.appendChild(option);
+            });
+
+        statusCell.appendChild(select);
+
+        const actionCell = document.createElement("td");
+        const save = document.createElement("button");
+
+        save.className = "primary";
+        save.textContent = "حفظ";
+
+        save.addEventListener("click", async () => {
+            try {
+                await api(`/api/owner/orders/${order.id}/status`, {
+                    method: "PATCH",
+                    body: JSON.stringify({status:select.value})
+                });
+
+                notify("تم تحديث حالة الطلب.");
+                await refresh();
+
+            } catch (error) {
+                notify(error.message, true);
+            }
+        });
+
+        actionCell.appendChild(save);
+        tr.append(statusCell, actionCell);
+        tbody.appendChild(tr);
+    });
+
+    container.replaceChildren(table);
+}
+
+async function loadProducts() {
+    const products = await api("/api/products");
+    const container = $("productsList");
+
+    if (!Array.isArray(products) || !products.length) {
+        container.innerHTML =
+            '<div class="empty">لا توجد منتجات. أضف أول منتج من تبويب إضافة منتج.</div>';
+        return;
+    }
+
+    const table = document.createElement("table");
+
+    table.innerHTML = `
+        <thead>
+            <tr>
+                <th>الصورة</th>
+                <th>المنتج</th>
+                <th>السعر</th>
+                <th>السعر القديم</th>
+                <th>المخزون</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    `;
+
+    const tbody = table.querySelector("tbody");
+
+    products.forEach(product => {
+        const tr = document.createElement("tr");
+
+        const imageCell = document.createElement("td");
+
+        if (product.image) {
+            const img = document.createElement("img");
+            img.className = "product-image";
+            img.src = product.image;
+            img.alt = product.name || "صورة المنتج";
+            imageCell.appendChild(img);
+        } else {
+            imageCell.textContent = "لا توجد صورة";
+        }
+
+        function cell(value) {
+            const td = document.createElement("td");
+            td.textContent = value ?? "";
+            return td;
+        }
+
+        tr.append(
+            imageCell,
+            cell(product.name),
+            cell(product.price),
+            cell(product.old_price ?? "-"),
+            cell(product.stock)
+        );
+
+        const actions = document.createElement("td");
+
+        const edit = document.createElement("button");
+        edit.className = "secondary";
+        edit.textContent = "تعديل";
+        edit.addEventListener("click", () => editProduct(product));
+
+        const remove = document.createElement("button");
+        remove.className = "danger";
+        remove.textContent = "حذف";
+
+        remove.addEventListener("click", async () => {
+            if (!confirm("هل تريد حذف هذا المنتج؟")) return;
+
+            try {
+                await api(`/api/owner/products/${product.id}`, {
+                    method: "DELETE"
+                });
+
+                notify("تم حذف المنتج.");
+                await refresh();
+
+            } catch (error) {
+                notify(error.message, true);
+            }
+        });
+
+        const group = document.createElement("div");
+        group.className = "actions";
+        group.append(edit, remove);
+
+        actions.appendChild(group);
+        tr.appendChild(actions);
+        tbody.appendChild(tr);
+    });
+
+    container.replaceChildren(table);
+}
+
+function showTab(tab) {
+    ["orders","products","add"].forEach(name => {
+        $(name).classList.toggle("hidden", name !== tab);
+    });
+
+    document.querySelectorAll("[data-tab]").forEach(button => {
+        button.classList.toggle("active", button.dataset.tab === tab);
+    });
+}
+
+document.querySelectorAll("[data-tab]").forEach(button => {
+    button.addEventListener("click", () => showTab(button.dataset.tab));
+});
+
+function clearPreview() {
+    if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+    }
+
+    $("imagePreview").src = "";
+    $("imagePreview").classList.add("hidden");
+}
+
+$("productImage").addEventListener("change", () => {
+    const file = $("productImage").files[0];
+
+    clearPreview();
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/gif"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        $("productImage").value = "";
+        notify("نوع الصورة غير مدعوم.", true);
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        $("productImage").value = "";
+        notify("حجم الصورة أكبر من 5 ميجابايت.", true);
+        return;
+    }
+
+    previewUrl = URL.createObjectURL(file);
+
+    $("imagePreview").src = previewUrl;
+    $("imagePreview").classList.remove("hidden");
+});
+
+function resetForm() {
+    editingId = null;
+
+    $("productForm").reset();
+    clearPreview();
+
+    $("formTitle").textContent = "إضافة منتج جديد";
+    $("saveProductBtn").textContent = "حفظ المنتج";
+    $("cancelEditBtn").classList.add("hidden");
+}
+
+function editProduct(product) {
+    editingId = product.id;
+
+    $("productName").value = product.name;
+    $("productDescription").value = product.description || "";
+    $("productPrice").value = product.price;
+    $("productOldPrice").value = product.old_price ?? "";
+    $("productStock").value = product.stock;
+
+    $("productImage").value = "";
+    clearPreview();
+
+    if (product.image) {
+        $("imagePreview").src = product.image;
+        $("imagePreview").classList.remove("hidden");
+    }
+
+    $("formTitle").textContent = "تعديل المنتج";
+    $("saveProductBtn").textContent = "حفظ التعديلات";
+    $("cancelEditBtn").classList.remove("hidden");
+
+    showTab("add");
+}
+
+$("cancelEditBtn").addEventListener("click", resetForm);
+
+$("productForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const formData = new FormData();
+
+    formData.append("name", $("productName").value.trim());
+    formData.append("description", $("productDescription").value);
+    formData.append("price", $("productPrice").value);
+    formData.append("old_price", $("productOldPrice").value);
+    formData.append("stock", $("productStock").value);
+
+    const imageFile = $("productImage").files[0];
+
+    if (imageFile) {
+        formData.append("image", imageFile);
+    }
+
+    const saveButton = $("saveProductBtn");
+    saveButton.disabled = true;
+    saveButton.textContent = "جاري الحفظ...";
+
+    try {
+        await api(
+            editingId
+                ? `/api/owner/products/${editingId}`
+                : "/api/owner/products",
+            {
+                method: editingId ? "PUT" : "POST",
+                body: formData
+            }
+        );
+
+        notify(editingId ? "تم تعديل المنتج." : "تمت إضافة المنتج.");
+
+        resetForm();
+        await refresh();
+        showTab("products");
+
+    } catch (error) {
+        notify(error.message, true);
+
+    } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = editingId
+            ? "حفظ التعديلات"
+            : "حفظ المنتج";
+    }
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+    try {
+        await api("/api/logout", {method:"POST"});
+        location.href = "/";
+
+    } catch (error) {
+        notify(error.message, true);
+    }
+});
+
+async function refresh() {
+    await Promise.all([
+        loadDashboard(),
+        loadOrders(),
+        loadProducts()
+    ]);
+}
+
+async function start() {
+    try {
+        await api("/api/owner/dashboard");
+        await refresh();
+
+    } catch (error) {
+        notify(error.message, true);
+    }
+}
+
+start();
+</script>
+
+</body>
+</html>
