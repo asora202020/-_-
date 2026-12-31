@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,63 +6,773 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دكان البنات | لوحة التحكم</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--navy:#173b68;--blue:#2866a5;--sky:#eaf3fc;--cyan:#39b8c8;--ink:#20344d;--muted:#71839a;--line:#e3ebf3;--white:#fff;--bg:#f4f8fc;--shadow:0 12px 34px rgba(28,66,108,.08)}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Tahoma,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}button{border:0;border-radius:11px;padding:11px 16px;cursor:pointer;font:inherit;font-weight:700;transition:.2s}button:hover{transform:translateY(-1px);filter:brightness(.98)}button:disabled{opacity:.6;cursor:not-allowed;transform:none}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4%;gap:15px;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;color:var(--navy)}.brand-icon{width:43px;height:43px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:23px}.top-actions{display:flex;align-items:center;gap:12px}.owner-name{color:var(--muted);font-size:14px}.logout{background:#fff;color:var(--blue);border:1px solid #cbdced}.layout{max-width:1440px;margin:26px auto;padding:0 22px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:24px}.sidebar{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 13px;height:max-content;position:sticky;top:98px;box-shadow:var(--shadow)}.side-caption{font-size:12px;color:#91a1b4;font-weight:700;padding:7px 12px 13px}.side-link{width:100%;display:flex;align-items:center;gap:11px;text-align:right;background:transparent;color:#536a83;padding:13px 12px;margin:3px 0;border-radius:12px}.side-link.active,.side-link:hover{background:var(--sky);color:var(--blue)}.side-link span{font-size:18px;width:24px;text-align:center}.side-foot{margin:22px 5px 4px;padding:14px 10px;background:#f5f9fd;border-radius:13px;color:var(--muted);font-size:12px;line-height:1.8}.main{min-width:0}.welcome{position:relative;overflow:hidden;background:linear-gradient(120deg,#173b68,#2874b7);border-radius:22px;color:#fff;padding:32px 34px;min-height:174px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 14px 30px rgba(31,91,151,.16)}.welcome:after{content:'♡';position:absolute;left:28%;top:-54px;font-size:190px;color:#ffffff0c;transform:rotate(-15deg)}.welcome h1{margin:0 0 10px;font-size:27px}.welcome p{margin:0;color:#e2efff;line-height:1.8}.welcome-mark{font-size:64px;opacity:.9;padding:8px 24px}.muted{color:var(--muted)}#notice{margin:15px 0;padding:13px 16px;border-radius:11px;display:none}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:22px 0}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:19px 20px;display:flex;align-items:center;gap:15px}.stat-icon{width:47px;height:47px;flex:0 0 47px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:21px}.stat h3{font-size:13px;color:var(--muted);margin:0 0 8px}.stat strong{font-size:27px;color:var(--navy)}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 13px}.section-heading h2{font-size:19px;margin:0}.quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:20px}.quick-action{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:right;color:var(--navy);display:flex;align-items:center;gap:13px;box-shadow:var(--shadow)}.quick-action .q-icon{width:42px;height:42px;border-radius:12px;background:var(--sky);display:grid;place-items:center;font-size:20px}.quick-action small{display:block;color:var(--muted);font-weight:400;margin-top:5px}.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 16px}.tabs button{background:#e8f1fa;color:#315f8d}.tabs button.active{background:var(--blue);color:white}.panel{padding:23px;margin-bottom:20px;overflow-x:auto}.panel h2{font-size:19px;margin:0 0 18px;color:var(--navy)}input,textarea,select{width:100%;padding:12px 13px;margin:7px 0 14px;border:1px solid #d7e2ee;border-radius:10px;font:inherit;background:#fff;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:#75a9d8;box-shadow:0 0 0 3px #eaf3fc}textarea{min-height:85px;resize:vertical}.primary{background:var(--blue);color:#fff}.danger{background:#fff0f0;color:#ad3434}.secondary{background:#eaf3fc;color:#245d94}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{font-size:14px;font-weight:700;color:#405b78}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:right;padding:14px 12px;border-bottom:1px solid #edf1f6;vertical-align:middle}th{color:#72859a;font-size:13px;background:#f8fbfe}td{font-size:14px}.actions{display:flex;gap:7px;flex-wrap:wrap}.hidden{display:none!important}.empty{text-align:center;padding:32px;color:var(--muted);background:#f8fbfe;border-radius:12px}.product-image{width:65px;height:65px;object-fit:cover;border-radius:10px;background:#eee}.preview{width:150px;height:150px;object-fit:contain;border:1px solid var(--line);border-radius:12px;padding:5px;margin:5px 0 15px;background:#fafcff}.image-note{font-size:13px;color:var(--muted);margin-top:-8px;margin-bottom:12px}.promo{margin:18px 0 4px;padding:19px 22px;border-radius:16px;background:linear-gradient(110deg,#e8f7fb,#eff5ff);display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--navy)}.promo strong{display:block;margin-bottom:5px}.promo p{margin:0;color:var(--muted);font-size:13px}.mobile-tabs{display:none}
-@media(max-width:900px){.layout{grid-template-columns:190px minmax(0,1fr);gap:15px;padding:0 15px}.stats{gap:10px}.stat{padding:15px;gap:10px}.stat strong{font-size:23px}.quick-actions{gap:9px}.quick-action{padding:13px}}
-@media(max-width:650px){.topbar{height:65px;padding:0 14px}.brand{font-size:16px;gap:8px}.brand-icon{width:37px;height:37px}.owner-name{display:none}.layout{display:block;margin:15px auto;padding:0 12px}.sidebar{position:static;margin-bottom:14px;padding:9px;overflow-x:auto;white-space:nowrap}.side-caption,.side-foot{display:none}.side-link{display:inline-flex;width:auto;margin:0 2px;padding:10px 12px;font-size:13px}.side-link span{width:auto}.welcome{padding:23px 20px;min-height:145px}.welcome h1{font-size:21px}.welcome p{font-size:13px}.welcome-mark{font-size:42px;padding:0}.stats{grid-template-columns:1fr;gap:9px;margin:15px 0}.stat{padding:13px 15px}.stat-icon{width:40px;height:40px;flex-basis:40px}.quick-actions{grid-template-columns:1fr}.quick-action{padding:13px}.panel{padding:16px;margin-bottom:14px}.form-grid{grid-template-columns:1fr;gap:0}.section-heading{margin-top:20px}.promo{align-items:flex-start;flex-direction:column}.tabs{gap:6px}.tabs button{flex:1;padding:10px 8px;font-size:13px}}
+:root{
+--purple:#54208a;
+--purple2:#7d35a5;
+--pink:#e64aa5;
+--blue:#3978df;
+--ink:#29145f;
+--muted:#776b91;
+--line:#e8def4;
+--bg:#f7f5ff;
+--shadow:0 8px 22px rgba(79,42,133,.12)
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,Tahoma,sans-serif;
+background:var(--bg);
+color:var(--ink);
+min-height:100vh
+}
+
+button{
+border:0;
+border-radius:13px;
+padding:11px 16px;
+cursor:pointer;
+font:inherit;
+font-weight:700;
+transition:.2s
+}
+
+button:hover{
+transform:translateY(-2px);
+filter:brightness(.98)
+}
+
+button:disabled{
+opacity:.6;
+cursor:not-allowed;
+transform:none
+}
+
+.topbar{
+min-height:78px;
+background:#fff;
+border-bottom:1px solid var(--line);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:12px 3%;
+gap:15px;
+position:sticky;
+top:0;
+z-index:5;
+box-shadow:0 3px 14px #4c24820c
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+font-size:23px;
+font-weight:900;
+color:var(--purple)
+}
+
+.brand-icon{
+width:48px;
+height:48px;
+border-radius:16px;
+background:linear-gradient(135deg,#f8c8e8,#d9c7ff);
+display:grid;
+place-items:center;
+font-size:26px
+}
+
+.top-actions{
+display:flex;
+align-items:center;
+gap:15px
+}
+
+.owner-name{
+color:var(--ink);
+font-size:15px
+}
+
+.logout{
+background:#ead7fa;
+color:var(--purple);
+border-radius:30px;
+padding:13px 22px
+}
+
+.layout{
+max-width:1600px;
+margin:18px auto;
+padding:0 25px;
+display:grid;
+grid-template-columns:225px minmax(0,1fr);
+gap:20px
+}
+
+.sidebar{
+background:#fff;
+border:1px solid var(--line);
+border-radius:23px;
+padding:14px 12px;
+height:max-content;
+min-height:calc(100vh - 115px);
+position:sticky;
+top:96px;
+box-shadow:var(--shadow)
+}
+
+.side-caption{
+font-size:13px;
+color:#a08eb8;
+font-weight:800;
+padding:9px 13px 14px
+}
+
+.side-link{
+width:100%;
+display:flex;
+align-items:center;
+gap:12px;
+text-align:right;
+background:transparent;
+color:var(--ink);
+padding:15px 13px;
+margin:5px 0;
+border-radius:14px
+}
+
+.side-link.active,
+.side-link:hover{
+background:linear-gradient(110deg,#4c83e7,#ad43ad);
+color:#fff;
+box-shadow:0 5px 12px #7342b533
+}
+
+.side-link span{
+font-size:22px;
+width:27px;
+text-align:center
+}
+
+.side-foot{
+margin:25px 5px 4px;
+padding:18px 10px;
+background:#fbf1fb;
+border-radius:16px;
+color:var(--purple2);
+font-size:13px;
+line-height:1.9;
+text-align:center;
+border-top:1px solid #ead9f3
+}
+
+.main{min-width:0}
+
+.welcome{
+position:relative;
+overflow:hidden;
+background:linear-gradient(110deg,#d9e8ff 0%,#f8e2f7 53%,#f9d6ed 100%);
+border:1px solid #ead8f4;
+border-radius:24px;
+color:var(--ink);
+padding:34px 38px;
+min-height:190px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+box-shadow:var(--shadow)
+}
+
+.welcome:after{
+content:'♡';
+position:absolute;
+left:27%;
+top:-60px;
+font-size:210px;
+color:#fff8;
+transform:rotate(-15deg)
+}
+
+.welcome h1{
+margin:0 0 12px;
+font-size:30px;
+color:#301568
+}
+
+.welcome p{
+margin:0;
+color:#57357f;
+line-height:1.9;
+font-size:16px
+}
+
+.welcome-mark{
+font-size:72px;
+opacity:.95;
+padding:8px 24px;
+z-index:1
+}
+
+.muted{color:var(--muted)}
+
+#notice{
+margin:15px 0;
+padding:13px 16px;
+border-radius:13px;
+display:none
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:15px;
+margin:20px 0
+}
+
+.stat,.panel{
+background:#fff;
+border:1px solid var(--line);
+border-radius:20px;
+box-shadow:var(--shadow)
+}
+
+.stat{
+padding:20px;
+display:flex;
+align-items:center;
+gap:15px
+}
+
+.stat-icon{
+width:55px;
+height:55px;
+flex:0 0 55px;
+border-radius:50%;
+background:linear-gradient(135deg,#e2f3ed,#c5efdf);
+display:grid;
+place-items:center;
+font-size:25px
+}
+
+.stat:nth-child(2) .stat-icon{
+background:linear-gradient(135deg,#e1efff,#c7dcff)
+}
+
+.stat:nth-child(3) .stat-icon{
+background:linear-gradient(135deg,#f5e2ff,#e7c8fa)
+}
+
+.stat h3{
+font-size:14px;
+color:var(--muted);
+margin:0 0 8px
+}
+
+.stat strong{
+font-size:28px;
+color:#301568
+}
+
+.section-heading{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+margin:25px 0 13px
+}
+
+.section-heading h2{
+font-size:20px;
+margin:0;
+color:var(--purple)
+}
+
+.quick-actions{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:13px;
+margin-bottom:20px
+}
+
+.quick-action{
+background:linear-gradient(110deg,#e85aa9,#7e42b4);
+border:0;
+border-radius:17px;
+padding:18px;
+text-align:right;
+color:#fff;
+display:flex;
+align-items:center;
+gap:13px;
+box-shadow:0 6px 14px #7c3d9b30
+}
+
+.quick-action:nth-child(2){
+background:linear-gradient(110deg,#6799ee,#7043b4)
+}
+
+.quick-action:nth-child(3){
+background:linear-gradient(110deg,#3c75d4,#263d9a)
+}
+
+.quick-action .q-icon{
+width:45px;
+height:45px;
+border-radius:13px;
+background:#ffffff2b;
+display:grid;
+place-items:center;
+font-size:23px
+}
+
+.quick-action small{
+display:block;
+color:#fff;
+font-weight:400;
+margin-top:5px;
+opacity:.9
+}
+
+.tabs{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+margin:0 0 16px
+}
+
+.tabs button{
+background:#eee5fa;
+color:var(--purple)
+}
+
+.tabs button.active{
+background:linear-gradient(110deg,#4e7fe0,#9c42b0);
+color:#fff
+}
+
+.panel{
+padding:23px;
+margin-bottom:20px;
+overflow-x:auto
+}
+
+.panel h2{
+font-size:20px;
+margin:0 0 18px;
+color:var(--purple)
+}
+
+input,textarea,select{
+width:100%;
+padding:12px 13px;
+margin:7px 0 14px;
+border:1px solid #e3d8ef;
+border-radius:12px;
+font:inherit;
+background:#fff;
+color:var(--ink);
+outline:none
+}
+
+input:focus,textarea:focus,select:focus{
+border-color:#a36bd0;
+box-shadow:0 0 0 3px #f3e8fc
+}
+
+textarea{
+min-height:85px;
+resize:vertical
+}
+
+.primary{
+background:linear-gradient(110deg,#e34ca3,#8b3bb2);
+color:#fff
+}
+
+.danger{
+background:#fff0f4;
+color:#b52f58
+}
+
+.secondary{
+background:#eee5fa;
+color:var(--purple)
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px
+}
+
+label{
+font-size:14px;
+font-weight:700;
+color:#594079
+}
+
+table{
+width:100%;
+border-collapse:separate;
+border-spacing:0;
+min-width:650px;
+border:1px solid var(--line);
+border-radius:13px;
+overflow:hidden
+}
+
+th,td{
+text-align:right;
+padding:14px 12px;
+border-bottom:1px solid #f0eaf6;
+vertical-align:middle
+}
+
+th{
+color:#4b2a7c;
+font-size:13px;
+background:#eee8fa
+}
+
+td{font-size:14px}
+
+tr:last-child td{border-bottom:0}
+
+.actions{
+display:flex;
+gap:7px;
+flex-wrap:wrap
+}
+
+.hidden{display:none!important}
+
+.empty{
+text-align:center;
+padding:32px;
+color:var(--muted);
+background:#fbf8ff;
+border-radius:13px
+}
+
+.product-image{
+width:65px;
+height:65px;
+object-fit:cover;
+border-radius:12px;
+background:#eee
+}
+
+.preview{
+width:150px;
+height:150px;
+object-fit:contain;
+border:1px solid var(--line);
+border-radius:14px;
+padding:5px;
+margin:5px 0 15px;
+background:#faf7ff
+}
+
+.image-note{
+font-size:13px;
+color:var(--muted);
+margin-top:-8px;
+margin-bottom:12px
+}
+
+.promo{
+margin:18px 0 4px;
+padding:20px 23px;
+border-radius:18px;
+background:linear-gradient(110deg,#dceaff,#f9e1f5);
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+color:var(--purple)
+}
+
+.promo strong{
+display:block;
+margin-bottom:5px
+}
+
+.promo p{
+margin:0;
+color:var(--muted);
+font-size:13px
+}
+
+.mobile-tabs{display:none}
+
+@media(max-width:900px){
+.layout{
+grid-template-columns:190px minmax(0,1fr);
+gap:14px;
+padding:0 14px
+}
+.stats{gap:10px}
+.stat{padding:15px;gap:10px}
+.stat strong{font-size:23px}
+.quick-actions{gap:9px}
+.quick-action{padding:13px}
+.welcome{padding:27px}
+}
+
+@media(max-width:650px){
+.topbar{
+min-height:65px;
+padding:9px 13px
+}
+.brand{
+font-size:17px;
+gap:8px
+}
+.brand-icon{
+width:39px;
+height:39px
+}
+.owner-name{display:none}
+.logout{
+padding:10px 14px;
+font-size:13px
+}
+.layout{
+display:block;
+margin:13px auto;
+padding:0 11px
+}
+.sidebar{
+position:static;
+min-height:0;
+margin-bottom:13px;
+padding:8px;
+overflow-x:auto;
+white-space:nowrap
+}
+.side-caption,.side-foot{display:none}
+.side-link{
+display:inline-flex;
+width:auto;
+margin:0 2px;
+padding:10px 12px;
+font-size:13px
+}
+.side-link span{width:auto}
+.welcome{
+padding:22px 18px;
+min-height:145px
+}
+.welcome h1{font-size:21px}
+.welcome p{font-size:13px}
+.welcome-mark{
+font-size:43px;
+padding:0
+}
+.stats{
+grid-template-columns:1fr;
+gap:9px;
+margin:14px 0
+}
+.stat{padding:13px 15px}
+.stat-icon{
+width:43px;
+height:43px;
+flex-basis:43px
+}
+.quick-actions{grid-template-columns:1fr}
+.quick-action{padding:13px}
+.panel{
+padding:15px;
+margin-bottom:14px
+}
+.form-grid{
+grid-template-columns:1fr;
+gap:0
+}
+.section-heading{margin-top:20px}
+.promo{
+align-items:flex-start;
+flex-direction:column
+}
+.tabs{gap:6px}
+.tabs button{
+flex:1;
+padding:10px 8px;
+font-size:13px
+}
+.welcome-mark{display:none}
+}
 </style>
 </head>
+
 <body>
 <header class="topbar">
-  <div class="brand"><div class="brand-icon">🛍️</div><span>دكان البنات</span></div>
-  <div class="top-actions"><span class="owner-name">مرحباً، <b>asora202020</b></span><button class="logout" id="logoutBtn">تسجيل الخروج</button></div>
+  <div class="brand">
+    <div class="brand-icon">🛍️</div>
+    <span>دكان البنات</span>
+  </div>
+
+  <div class="top-actions">
+    <span class="owner-name">👤 <b>asora202020</b></span>
+    <button class="logout" id="logoutBtn">تسجيل الخروج　↪</button>
+  </div>
 </header>
+
 <div class="layout">
   <aside class="sidebar">
     <div class="side-caption">القائمة الرئيسية</div>
-    <button class="side-link active" data-tab="orders"><span>⌂</span> الرئيسية والطلبات</button>
-    <button class="side-link" data-tab="products"><span>▦</span> المنتجات</button>
-    <button class="side-link" data-tab="add"><span>＋</span> إضافة منتج</button>
-    <div class="side-foot">دكان البنات<br>إدارة متجرك بكل سهولة واحترافية ✨</div>
-  </aside>
-  <main class="main">
-    <section class="welcome"><div><h1>مرحباً بك في لوحة التحكم</h1><p>أدر متجرك بكل سهولة واحترافية، وتابع المنتجات والطلبات من مكان واحد.</p></div><div class="welcome-mark">🛍️</div></section>
-    <div id="notice"></div>
-    <section class="stats">
-      <div class="stat"><div class="stat-icon">📦</div><div><h3>إجمالي المنتجات</h3><strong id="productCount">0</strong></div></div>
-      <div class="stat"><div class="stat-icon">🧾</div><div><h3>إجمالي الطلبات</h3><strong id="orderCount">0</strong></div></div>
-      <div class="stat"><div class="stat-icon">⏳</div><div><h3>الطلبات المعلقة</h3><strong id="pendingCount">0</strong></div></div>
-    </section>
-    <div class="section-heading"><h2>إدارة المتجر</h2></div>
-    <div class="quick-actions">
-      <button class="quick-action" data-tab="add"><span class="q-icon">＋</span><span>إضافة منتج<small>أضف منتجاً جديداً للمتجر</small></span></button>
-      <button class="quick-action" data-tab="products"><span class="q-icon">▦</span><span>إدارة المنتجات<small>تعديل المنتجات أو حذفها</small></span></button>
-      <button class="quick-action" data-tab="orders"><span class="q-icon">🧾</span><span>عرض الطلبات<small>راجع الطلبات وحدّث حالتها</small></span></button>
+
+    <button class="side-link active" data-tab="orders">
+      <span>⌂</span> الرئيسية والطلبات
+    </button>
+
+    <button class="side-link" data-tab="products">
+      <span>▦</span> المنتجات
+    </button>
+
+    <button class="side-link" data-tab="add">
+      <span>＋</span> إضافة منتج
+    </button>
+
+    <div class="side-foot">
+      ♥<br>
+      <b>دكان البنات</b><br>
+      دايماً معك ✨
     </div>
+  </aside>
+
+  <main class="main">
+
+    <section class="welcome">
+      <div>
+        <h1>مرحباً بك في لوحة التحكم</h1>
+        <p>أدر متجرك بكل سهولة واحترافية، وتابع المنتجات والطلبات من مكان واحد.</p>
+      </div>
+      <div class="welcome-mark">👑 🛍️</div>
+    </section>
+
+    <div id="notice"></div>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-icon">📦</div>
+        <div>
+          <h3>إجمالي المنتجات</h3>
+          <strong id="productCount">0</strong>
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-icon">🧾</div>
+        <div>
+          <h3>إجمالي الطلبات</h3>
+          <strong id="orderCount">0</strong>
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-icon">⏳</div>
+        <div>
+          <h3>الطلبات المعلقة</h3>
+          <strong id="pendingCount">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-heading">
+      <h2>إدارة المتجر</h2>
+    </div>
+
+    <div class="quick-actions">
+      <button class="quick-action" data-tab="add">
+        <span class="q-icon">＋</span>
+        <span>إضافة منتج<small>أضف منتجاً جديداً للمتجر</small></span>
+      </button>
+
+      <button class="quick-action" data-tab="products">
+        <span class="q-icon">▦</span>
+        <span>إدارة المنتجات<small>تعديل المنتجات أو حذفها</small></span>
+      </button>
+
+      <button class="quick-action" data-tab="orders">
+        <span class="q-icon">🧾</span>
+        <span>عرض الطلبات<small>راجع الطلبات وحدّث حالتها</small></span>
+      </button>
+    </div>
+
     <nav class="tabs">
       <button class="active" data-tab="orders">الطلبات</button>
       <button data-tab="products">المنتجات</button>
       <button data-tab="add">إضافة منتج</button>
     </nav>
-    <section id="orders" class="panel"><h2>إدارة الطلبات</h2><div id="ordersList">جاري تحميل الطلبات...</div></section>
-    <section id="products" class="panel hidden"><h2>المنتجات</h2><div id="productsList">جاري تحميل المنتجات...</div></section>
+
+    <section id="orders" class="panel">
+      <h2>إدارة الطلبات</h2>
+      <div id="ordersList">جاري تحميل الطلبات...</div>
+    </section>
+
+    <section id="products" class="panel hidden">
+      <h2>المنتجات</h2>
+      <div id="productsList">جاري تحميل المنتجات...</div>
+    </section>
+
     <section id="add" class="panel hidden">
       <h2 id="formTitle">إضافة منتج جديد</h2>
+
       <form id="productForm">
-        <label for="productName">اسم المنتج</label><input id="productName" maxlength="120" required>
-        <label for="productDescription">وصف المنتج</label><textarea id="productDescription"></textarea>
-        <div class="form-grid"><div><label for="productPrice">السعر الحالي</label><input id="productPrice" type="number" min="0.01" step="0.01" required></div><div><label for="productOldPrice">السعر قبل الخصم (اختياري)</label><input id="productOldPrice" type="number" min="0.01" step="0.01"></div></div>
-        <label for="productStock">الكمية في المخزون</label><input id="productStock" type="number" min="0" step="1" required>
-        <label for="productImage">صورة المنتج</label><input id="productImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
-        <p class="image-note">الصيغ المدعومة JPG وPNG وWEBP وGIF. الحد الأقصى 5 ميجابايت.</p>
+        <label for="productName">اسم المنتج</label>
+        <input id="productName" maxlength="120" required>
+
+        <label for="productDescription">وصف المنتج</label>
+        <textarea id="productDescription"></textarea>
+
+        <div class="form-grid">
+          <div>
+            <label for="productPrice">السعر الحالي</label>
+            <input id="productPrice" type="number" min="0.01" step="0.01" required>
+          </div>
+
+          <div>
+            <label for="productOldPrice">السعر قبل الخصم (اختياري)</label>
+            <input id="productOldPrice" type="number" min="0.01" step="0.01">
+          </div>
+        </div>
+
+        <label for="productStock">الكمية في المخزون</label>
+        <input id="productStock" type="number" min="0" step="1" required>
+
+        <label for="productImage">صورة المنتج</label>
+        <input id="productImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+
+        <p class="image-note">
+          الصيغ المدعومة JPG وPNG وWEBP وGIF. الحد الأقصى 5 ميجابايت.
+        </p>
+
         <img id="imagePreview" class="preview hidden" alt="معاينة صورة المنتج">
-        <div class="actions"><button class="primary" type="submit" id="saveProductBtn">حفظ المنتج</button><button class="secondary hidden" type="button" id="cancelEditBtn">إلغاء التعديل</button></div>
+
+        <div class="actions">
+          <button class="primary" type="submit" id="saveProductBtn">حفظ المنتج</button>
+          <button class="secondary hidden" type="button" id="cancelEditBtn">إلغاء التعديل</button>
+        </div>
       </form>
     </section>
-    <div class="promo"><div><strong>متجرك في مكان واحد</strong><p>تابع المنتجات والطلبات وحافظ على تحديث بيانات متجرك باستمرار.</p></div><button class="secondary" data-tab="products">إدارة المنتجات</button></div>
+
+    <div class="promo">
+      <div>
+        <strong>متجرك في مكان واحد 💜</strong>
+        <p>تابع المنتجات والطلبات وحافظ على تحديث بيانات متجرك باستمرار.</p>
+      </div>
+      <button class="secondary" data-tab="products">إدارة المنتجات ←</button>
+    </div>
+
   </main>
 </div>
+
 <script>
 const SUPABASE_URL = "https://becuafpoqspaeeifvbze.supabase.co";
 const SUPABASE_KEY = "sb_publishable_QaqPAmSUQOh8fgYOOxy-6g_SEK9nfHF";
@@ -144,450 +855,521 @@ $("pendingCount").textContent = pending.count ?? 0;
 }
 
 async function loadOrders() {
-const {data: orders, error} = await db
-.from("orders")
-.select("*")
-.order("created_at", {ascending:false});
+    const {data: orders, error} = await db
+        .from("orders")
+        .select("*")
+        .order("created_at", {ascending:false});
 
-if (error) throw error;
+    if (error) throw error;
 
-const container = $("ordersList");
-container.replaceChildren();
+    const container = $("ordersList");
+    container.replaceChildren();
 
-if (!orders || !orders.length) {
-container.innerHTML = '<div class="empty">لا توجد طلبات حتى الآن.</div>';
-return;
+    if (!orders || !orders.length) {
+        container.innerHTML =
+            '<div class="empty">لا توجد طلبات حتى الآن.</div>';
+        return;
+    }
+
+    const table = document.createElement("table");
+
+    table.innerHTML = `
+        <thead>
+            <tr>
+                <th>رقم الطلب</th>
+                <th>العميل</th>
+                <th>الهاتف</th>
+                <th>العنوان</th>
+                <th>الإجمالي</th>
+                <th>الحالة</th>
+                <th>تعديل</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    `;
+
+    const tbody = table.querySelector("tbody");
+
+    orders.forEach(order => {
+        const tr = document.createElement("tr");
+
+        function cell(value) {
+            const td = document.createElement("td");
+            td.textContent = value ?? "";
+            return td;
+        }
+
+        tr.append(
+            cell(order.id),
+            cell(order.customer_name),
+            cell(order.phone),
+            cell([
+                order.governorate,
+                order.area,
+                order.address
+            ].filter(Boolean).join(" - ")),
+            cell(order.total)
+        );
+
+        const statusCell = document.createElement("td");
+        const select = document.createElement("select");
+
+        Object.entries(statuses).forEach(([value,label]) => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = label;
+            option.selected = order.status === value;
+            select.appendChild(option);
+        });
+
+        statusCell.appendChild(select);
+
+        const actionCell = document.createElement("td");
+        const save = document.createElement("button");
+
+        save.className = "primary";
+        save.textContent = "حفظ";
+
+        save.addEventListener("click", async () => {
+            save.disabled = true;
+
+            try {
+                const {data,error} = await db.rpc(
+                    "update_order_status",
+                    {
+                        p_order_id: order.id,
+                        p_status: select.value
+                    }
+                );
+
+                if (error) throw error;
+
+                if (data && data.success === false) {
+                    throw new Error(
+                        data.message || "تعذر تحديث حالة الطلب."
+                    );
+                }
+
+                notify("تم تحديث حالة الطلب.");
+                await refresh();
+
+            } catch(error) {
+                showError(error);
+            } finally {
+                save.disabled = false;
+            }
+        });
+
+        actionCell.appendChild(save);
+        tr.append(statusCell,actionCell);
+        tbody.appendChild(tr);
+    });
+
+    container.appendChild(table);
 }
 
-const table = document.createElement("table");
-table.innerHTML = `
-<thead>
-<tr>
-<th>رقم الطلب</th>
-<th>العميل</th>
-<th>الهاتف</th>
-<th>العنوان</th>
-<th>الإجمالي</th>
-<th>الحالة</th>
-<th>تعديل</th>
-</tr>
-</thead>
-<tbody></tbody>
-`;
-
-const tbody = table.querySelector("tbody");
-
-orders.forEach(order => {
-const tr = document.createElement("tr");
-
-function cell(value) {
-const td = document.createElement("td");
-td.textContent = value ?? "";
-return td;
-}
-
-tr.append(
-cell(order.id),
-cell(order.customer_name),
-cell(order.phone),
-cell([order.governorate,order.area,order.address].filter(Boolean).join(" - ")),
-cell(order.total)
-);
-
-const statusCell = document.createElement("td");
-const select = document.createElement("select");
-
-Object.entries(statuses).forEach(([value,label]) => {
-const option = document.createElement("option");
-option.value = value;
-option.textContent = label;
-option.selected = order.status === value;
-select.appendChild(option);
-});
-
-statusCell.appendChild(select);
-
-const actionCell = document.createElement("td");
-const save = document.createElement("button");
-
-save.className = "primary";
-save.textContent = "حفظ";
-
-save.addEventListener("click", async () => {
-save.disabled = true;
-
-try {
-const {data,error} = await db.rpc("update_order_status", {
-p_order_id: order.id,
-p_status: select.value
-});
-
-if (error) throw error;
-if (data && data.success === false) {
-throw new Error(data.message || "تعذر تحديث حالة الطلب.");
-}
-
-notify("تم تحديث حالة الطلب.");
-await refresh();
-
-} catch(error) {
-showError(error);
-} finally {
-save.disabled = false;
-}
-});
-
-actionCell.appendChild(save);
-tr.append(statusCell,actionCell);
-tbody.appendChild(tr);
-});
-
-container.appendChild(table);
-}
 
 async function loadProducts() {
-const {data: products,error} = await db
-.from("products")
-.select("*")
-.order("id",{ascending:false});
+    const {data: products,error} = await db
+        .from("products")
+        .select("*")
+        .order("id",{ascending:false});
 
-if (error) throw error;
+    if (error) throw error;
 
-const container = $("productsList");
-container.replaceChildren();
+    const container = $("productsList");
+    container.replaceChildren();
 
-if (!products || !products.length) {
-container.innerHTML =
-'<div class="empty">لا توجد منتجات. أضف أول منتج من تبويب إضافة منتج.</div>';
-return;
+    if (!products || !products.length) {
+        container.innerHTML =
+            '<div class="empty">لا توجد منتجات. أضف أول منتج من تبويب إضافة منتج.</div>';
+        return;
+    }
+
+    const table = document.createElement("table");
+
+    table.innerHTML = `
+        <thead>
+            <tr>
+                <th>الصورة</th>
+                <th>المنتج</th>
+                <th>السعر</th>
+                <th>السعر القديم</th>
+                <th>المخزون</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    `;
+
+    const tbody = table.querySelector("tbody");
+
+    products.forEach(product => {
+        const tr = document.createElement("tr");
+        const imageCell = document.createElement("td");
+
+        if (product.image) {
+            const img = document.createElement("img");
+            img.className = "product-image";
+            img.src = imageUrl(product.image);
+            img.alt = product.name || "صورة المنتج";
+            imageCell.appendChild(img);
+        } else {
+            imageCell.textContent = "لا توجد صورة";
+        }
+
+        function cell(value) {
+            const td = document.createElement("td");
+            td.textContent = value ?? "";
+            return td;
+        }
+
+        tr.append(
+            imageCell,
+            cell(product.name),
+            cell(product.price),
+            cell(product.old_price ?? "-"),
+            cell(product.stock)
+        );
+
+        const actions = document.createElement("td");
+        const group = document.createElement("div");
+        group.className = "actions";
+
+        const edit = document.createElement("button");
+        edit.className = "secondary";
+        edit.textContent = "تعديل";
+
+        edit.addEventListener("click", () => editProduct(product));
+
+        const remove = document.createElement("button");
+        remove.className = "danger";
+        remove.textContent = "حذف";
+
+        remove.addEventListener("click", async () => {
+            if (!confirm("هل تريد حذف هذا المنتج؟")) return;
+
+            remove.disabled = true;
+
+            try {
+                const {error} = await db
+                    .from("products")
+                    .delete()
+                    .eq("id",product.id);
+
+                if (error) throw error;
+
+                if (
+                    product.image &&
+                    !/^https?:\/\//i.test(product.image)
+                ) {
+                    const {error: storageError} = await db.storage
+                        .from("products")
+                        .remove([product.image]);
+
+                    if (storageError) {
+                        console.error(
+                            "Image removal error:",
+                            storageError
+                        );
+                    }
+                }
+
+                notify("تم حذف المنتج.");
+                await refresh();
+
+            } catch(error) {
+                showError(error);
+            } finally {
+                remove.disabled = false;
+            }
+        });
+
+        group.append(edit,remove);
+        actions.appendChild(group);
+        tr.appendChild(actions);
+        tbody.appendChild(tr);
+    });
+
+    container.appendChild(table);
 }
 
-const table = document.createElement("table");
-
-table.innerHTML = `
-<thead>
-<tr>
-<th>الصورة</th>
-<th>المنتج</th>
-<th>السعر</th>
-<th>السعر القديم</th>
-<th>المخزون</th>
-<th>الإجراءات</th>
-</tr>
-</thead>
-<tbody></tbody>
-`;
-
-const tbody = table.querySelector("tbody");
-
-products.forEach(product => {
-const tr = document.createElement("tr");
-
-const imageCell = document.createElement("td");
-
-if (product.image) {
-const img = document.createElement("img");
-img.className = "product-image";
-img.src = imageUrl(product.image);
-img.alt = product.name || "صورة المنتج";
-imageCell.appendChild(img);
-} else {
-imageCell.textContent = "لا توجد صورة";
-}
-
-function cell(value) {
-const td = document.createElement("td");
-td.textContent = value ?? "";
-return td;
-}
-
-tr.append(
-imageCell,
-cell(product.name),
-cell(product.price),
-cell(product.old_price ?? "-"),
-cell(product.stock)
-);
-
-const actions = document.createElement("td");
-const group = document.createElement("div");
-group.className = "actions";
-
-const edit = document.createElement("button");
-edit.className = "secondary";
-edit.textContent = "تعديل";
-edit.addEventListener("click",() => editProduct(product));
-
-const remove = document.createElement("button");
-remove.className = "danger";
-remove.textContent = "حذف";
-
-remove.addEventListener("click",async () => {
-if (!confirm("هل تريد حذف هذا المنتج؟")) return;
-
-remove.disabled = true;
-
-try {
-const {error} = await db
-.from("products")
-.delete()
-.eq("id",product.id);
-
-if (error) throw error;
-
-if (product.image && !/^https?:\/\//i.test(product.image)) {
-const {error: storageError} = await db.storage
-.from("products")
-.remove([product.image]);
-
-if (storageError) {
-console.error("Image removal error:",storageError);
-}
-}
-
-notify("تم حذف المنتج.");
-await refresh();
-
-} catch(error) {
-showError(error);
-} finally {
-remove.disabled = false;
-}
-});
-
-group.append(edit,remove);
-actions.appendChild(group);
-tr.appendChild(actions);
-tbody.appendChild(tr);
-});
-
-container.appendChild(table);
-}
 
 function showTab(tab) {
-["orders","products","add"].forEach(name => {
-$(name).classList.toggle("hidden",name !== tab);
-});
+    ["orders","products","add"].forEach(name => {
+        $(name).classList.toggle("hidden",name !== tab);
+    });
 
-document.querySelectorAll("[data-tab]").forEach(button => {
-button.classList.toggle("active",button.dataset.tab === tab);
-});
+    document.querySelectorAll("[data-tab]").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.tab === tab
+        );
+    });
 }
 
+
 document.querySelectorAll("[data-tab]").forEach(button => {
-button.addEventListener("click",() => showTab(button.dataset.tab));
+    button.addEventListener("click", () => {
+        showTab(button.dataset.tab);
+    });
 });
+
 
 function clearPreview() {
-if (previewUrl) {
-URL.revokeObjectURL(previewUrl);
-previewUrl = null;
+    if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+    }
+
+    $("imagePreview").src = "";
+    $("imagePreview").classList.add("hidden");
 }
 
-$("imagePreview").src = "";
-$("imagePreview").classList.add("hidden");
-}
 
-$("productImage").addEventListener("change",() => {
-const file = $("productImage").files[0];
-clearPreview();
+$("productImage").addEventListener("change", () => {
+    const file = $("productImage").files[0];
 
-if (!file) return;
+    clearPreview();
 
-const allowed = ["image/jpeg","image/png","image/webp","image/gif"];
+    if (!file) return;
 
-if (!allowed.includes(file.type)) {
-$("productImage").value = "";
-notify("نوع الصورة غير مدعوم.",true);
-return;
-}
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/gif"
+    ];
 
-if (file.size > 5 * 1024 * 1024) {
-$("productImage").value = "";
-notify("حجم الصورة أكبر من 5 ميجابايت.",true);
-return;
-}
+    if (!allowedTypes.includes(file.type)) {
+        $("productImage").value = "";
+        notify("نوع الصورة غير مدعوم.",true);
+        return;
+    }
 
-previewUrl = URL.createObjectURL(file);
-$("imagePreview").src = previewUrl;
-$("imagePreview").classList.remove("hidden");
+    if (file.size > 5 * 1024 * 1024) {
+        $("productImage").value = "";
+        notify("حجم الصورة أكبر من 5 ميجابايت.",true);
+        return;
+    }
+
+    previewUrl = URL.createObjectURL(file);
+    $("imagePreview").src = previewUrl;
+    $("imagePreview").classList.remove("hidden");
 });
 
+
 function resetForm() {
-editingId = null;
-currentImage = null;
+    editingId = null;
+    currentImage = null;
 
-$("productForm").reset();
-clearPreview();
+    $("productForm").reset();
+    clearPreview();
 
-$("formTitle").textContent = "إضافة منتج جديد";
-$("saveProductBtn").textContent = "حفظ المنتج";
-$("cancelEditBtn").classList.add("hidden");
+    $("formTitle").textContent = "إضافة منتج جديد";
+    $("saveProductBtn").textContent = "حفظ المنتج";
+    $("cancelEditBtn").classList.add("hidden");
 }
+
 
 function editProduct(product) {
-editingId = product.id;
-currentImage = product.image || null;
+    editingId = product.id;
+    currentImage = product.image || null;
 
-$("productName").value = product.name || "";
-$("productDescription").value = product.description || "";
-$("productPrice").value = product.price;
-$("productOldPrice").value = product.old_price ?? "";
-$("productStock").value = product.stock;
+    $("productName").value = product.name || "";
+    $("productDescription").value = product.description || "";
+    $("productPrice").value = product.price;
+    $("productOldPrice").value = product.old_price ?? "";
+    $("productStock").value = product.stock;
 
-$("productImage").value = "";
-clearPreview();
+    $("productImage").value = "";
+    clearPreview();
 
-if (product.image) {
-$("imagePreview").src = imageUrl(product.image);
-$("imagePreview").classList.remove("hidden");
+    if (product.image) {
+        $("imagePreview").src = imageUrl(product.image);
+        $("imagePreview").classList.remove("hidden");
+    }
+
+    $("formTitle").textContent = "تعديل المنتج";
+    $("saveProductBtn").textContent = "حفظ التعديلات";
+    $("cancelEditBtn").classList.remove("hidden");
+
+    showTab("add");
 }
 
-$("formTitle").textContent = "تعديل المنتج";
-$("saveProductBtn").textContent = "حفظ التعديلات";
-$("cancelEditBtn").classList.remove("hidden");
-
-showTab("add");
-}
 
 $("cancelEditBtn").addEventListener("click",resetForm);
 
+
 async function uploadImage(file) {
-const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-const path = `${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
+    const safeName = file.name.replace(
+        /[^a-zA-Z0-9._-]/g,
+        "_"
+    );
 
-const {error} = await db.storage
-.from("products")
-.upload(path,file,{
-contentType:file.type,
-upsert:false
-});
+    const path =
+        `${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
 
-if (error) throw error;
+    const {error} = await db.storage
+        .from("products")
+        .upload(path,file,{
+            contentType:file.type,
+            upsert:false
+        });
 
-return path;
+    if (error) throw error;
+
+    return path;
 }
+
 
 $("productForm").addEventListener("submit",async event => {
-event.preventDefault();
+    event.preventDefault();
 
-if (busy) return;
+    if (busy) return;
 
-const name = $("productName").value.trim();
-const description = $("productDescription").value.trim();
-const price = Number($("productPrice").value);
-const oldValue = $("productOldPrice").value;
-const oldPrice = oldValue === "" ? null : Number(oldValue);
-const stock = Number($("productStock").value);
-const imageFile = $("productImage").files[0];
+    const name = $("productName").value.trim();
+    const description = $("productDescription").value.trim();
+    const price = Number($("productPrice").value);
 
-if (!name || !Number.isFinite(price) || price <= 0 ||
-!Number.isInteger(stock) || stock < 0 ||
-(oldPrice !== null && (!Number.isFinite(oldPrice) || oldPrice <= 0))) {
-notify("راجع بيانات المنتج والأسعار والمخزون.",true);
-return;
-}
+    const oldValue = $("productOldPrice").value;
+    const oldPrice = oldValue === "" ? null : Number(oldValue);
 
-busy = true;
-const button = $("saveProductBtn");
-button.disabled = true;
-button.textContent = "جاري الحفظ...";
+    const stock = Number($("productStock").value);
+    const imageFile = $("productImage").files[0];
 
-let uploadedPath = null;
+    if (
+        !name ||
+        !Number.isFinite(price) ||
+        price <= 0 ||
+        !Number.isInteger(stock) ||
+        stock < 0 ||
+        (
+            oldPrice !== null &&
+            (!Number.isFinite(oldPrice) || oldPrice <= 0)
+        )
+    ) {
+        notify("راجع بيانات المنتج والأسعار والمخزون.",true);
+        return;
+    }
 
-try {
-let imagePath = currentImage;
+    busy = true;
 
-if (imageFile) {
-uploadedPath = await uploadImage(imageFile);
-imagePath = uploadedPath;
-}
+    const button = $("saveProductBtn");
+    button.disabled = true;
+    button.textContent = "جاري الحفظ...";
 
-const productData = {
-name,
-description,
-price,
-old_price:oldPrice,
-stock,
-image:imagePath
-};
+    let uploadedPath = null;
 
-let result;
+    try {
+        let imagePath = currentImage;
 
-if (editingId) {
-result = await db
-.from("products")
-.update(productData)
-.eq("id",editingId);
-} else {
-result = await db
-.from("products")
-.insert(productData);
-}
+        if (imageFile) {
+            uploadedPath = await uploadImage(imageFile);
+            imagePath = uploadedPath;
+        }
 
-if (result.error) throw result.error;
+        const productData = {
+            name,
+            description,
+            price,
+            old_price:oldPrice,
+            stock,
+            image:imagePath
+        };
 
-if (imageFile && currentImage &&
-!/^https?:\/\//i.test(currentImage)) {
-const {error: oldImageError} = await db.storage
-.from("products")
-.remove([currentImage]);
+        let result;
 
-if (oldImageError) console.error(oldImageError);
-}
+        if (editingId) {
+            result = await db
+                .from("products")
+                .update(productData)
+                .eq("id",editingId);
+        } else {
+            result = await db
+                .from("products")
+                .insert(productData);
+        }
 
-notify(editingId ? "تم تعديل المنتج." : "تمت إضافة المنتج.");
+        if (result.error) throw result.error;
 
-resetForm();
-await refresh();
-showTab("products");
+        if (
+            imageFile &&
+            currentImage &&
+            !/^https?:\/\//i.test(currentImage)
+        ) {
+            const {error: oldImageError} = await db.storage
+                .from("products")
+                .remove([currentImage]);
 
-} catch(error) {
-if (uploadedPath) {
-await db.storage.from("products").remove([uploadedPath]);
-}
-showError(error);
+            if (oldImageError) console.error(oldImageError);
+        }
 
-} finally {
-busy = false;
-button.disabled = false;
-button.textContent = editingId ? "حفظ التعديلات" : "حفظ المنتج";
-}
+        notify(
+            editingId
+                ? "تم تعديل المنتج."
+                : "تمت إضافة المنتج."
+        );
+
+        resetForm();
+        await refresh();
+        showTab("products");
+
+    } catch(error) {
+        if (uploadedPath) {
+            await db.storage
+                .from("products")
+                .remove([uploadedPath]);
+        }
+
+        showError(error);
+
+    } finally {
+        busy = false;
+        button.disabled = false;
+        button.textContent = editingId
+            ? "حفظ التعديلات"
+            : "حفظ المنتج";
+    }
 });
+
 
 $("logoutBtn").addEventListener("click",async () => {
-const button = $("logoutBtn");
-button.disabled = true;
+    const button = $("logoutBtn");
+    button.disabled = true;
 
-const {error} = await db.auth.signOut();
+    const {error} = await db.auth.signOut();
 
-if (error) {
-showError(error);
-button.disabled = false;
-return;
-}
+    if (error) {
+        showError(error);
+        button.disabled = false;
+        return;
+    }
 
-location.href = "index.html";
+    location.href = "index.html";
 });
 
+
 async function refresh() {
-await Promise.all([
-loadDashboard(),
-loadOrders(),
-loadProducts()
-]);
+    await Promise.all([
+        loadDashboard(),
+        loadOrders(),
+        loadProducts()
+    ]);
 }
+
 
 async function start() {
-try {
-const allowed = await checkOwner();
-if (!allowed) return;
+    try {
+        const allowed = await checkOwner();
 
-await refresh();
+        if (!allowed) return;
 
-} catch(error) {
-showError(error);
-}
+        await refresh();
+
+    } catch(error) {
+        showError(error);
+    }
 }
 
 start();
