@@ -6,12 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دكان البنات | لوحة التحكم</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#20352b}
 header{background:#164d37;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 header h2{margin:0}
 button{border:0;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.6;cursor:not-allowed}
 .logout{background:#fff;color:#164d37}
 .container{max-width:1200px;margin:30px auto;padding:0 18px}
 h1{margin-bottom:8px}
@@ -51,532 +54,614 @@ header{padding:16px}
 <body>
 
 <header>
-    <h2>دكان البنات | الإدارة</h2>
-    <button class="logout" id="logoutBtn">تسجيل الخروج</button>
+<h2>دكان البنات | الإدارة</h2>
+<button class="logout" id="logoutBtn">تسجيل الخروج</button>
 </header>
 
 <main class="container">
 
-    <h1>لوحة التحكم</h1>
-    <p class="muted">أهلاً بك في إدارة متجر دكان البنات</p>
+<h1>لوحة التحكم</h1>
+<p class="muted">أهلاً بك في إدارة متجر دكان البنات</p>
 
-    <div id="notice"></div>
+<div id="notice"></div>
 
-    <section class="stats">
-        <div class="stat">
-            <h3>إجمالي المنتجات</h3>
-            <strong id="productCount">0</strong>
-        </div>
+<section class="stats">
+<div class="stat">
+<h3>إجمالي المنتجات</h3>
+<strong id="productCount">0</strong>
+</div>
+<div class="stat">
+<h3>إجمالي الطلبات</h3>
+<strong id="orderCount">0</strong>
+</div>
+<div class="stat">
+<h3>الطلبات المعلقة</h3>
+<strong id="pendingCount">0</strong>
+</div>
+</section>
 
-        <div class="stat">
-            <h3>إجمالي الطلبات</h3>
-            <strong id="orderCount">0</strong>
-        </div>
+<nav class="tabs">
+<button class="active" data-tab="orders">الطلبات</button>
+<button data-tab="products">المنتجات</button>
+<button data-tab="add">إضافة منتج</button>
+</nav>
 
-        <div class="stat">
-            <h3>الطلبات المعلقة</h3>
-            <strong id="pendingCount">0</strong>
-        </div>
-    </section>
+<section id="orders" class="panel">
+<h2>إدارة الطلبات</h2>
+<div id="ordersList">جاري تحميل الطلبات...</div>
+</section>
 
-    <nav class="tabs">
-        <button class="active" data-tab="orders">الطلبات</button>
-        <button data-tab="products">المنتجات</button>
-        <button data-tab="add">إضافة منتج</button>
-    </nav>
+<section id="products" class="panel hidden">
+<h2>المنتجات</h2>
+<div id="productsList">جاري تحميل المنتجات...</div>
+</section>
 
-    <section id="orders" class="panel">
-        <h2>إدارة الطلبات</h2>
-        <div id="ordersList">جاري تحميل الطلبات...</div>
-    </section>
+<section id="add" class="panel hidden">
+<h2 id="formTitle">إضافة منتج جديد</h2>
 
-    <section id="products" class="panel hidden">
-        <h2>المنتجات</h2>
-        <div id="productsList">جاري تحميل المنتجات...</div>
-    </section>
+<form id="productForm">
 
-    <section id="add" class="panel hidden">
+<label>اسم المنتج</label>
+<input id="productName" maxlength="120" required>
 
-        <h2 id="formTitle">إضافة منتج جديد</h2>
+<label>وصف المنتج</label>
+<textarea id="productDescription"></textarea>
 
-        <form id="productForm">
+<div class="form-grid">
+<div>
+<label>السعر الحالي</label>
+<input id="productPrice" type="number" min="0.01" step="0.01" required>
+</div>
+<div>
+<label>السعر قبل الخصم (اختياري)</label>
+<input id="productOldPrice" type="number" min="0.01" step="0.01">
+</div>
+</div>
 
-            <label>اسم المنتج</label>
-            <input id="productName" maxlength="120" required>
+<label>الكمية في المخزون</label>
+<input id="productStock" type="number" min="0" step="1" required>
 
-            <label>وصف المنتج</label>
-            <textarea id="productDescription"></textarea>
+<label>صورة المنتج</label>
+<input id="productImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
 
-            <div class="form-grid">
-                <div>
-                    <label>السعر الحالي</label>
-                    <input id="productPrice" type="number" min="0.01" step="0.01" required>
-                </div>
+<p class="image-note">الصيغ المدعومة JPG وPNG وWEBP وGIF. الحد الأقصى 5 ميجابايت.</p>
 
-                <div>
-                    <label>السعر قبل الخصم (اختياري)</label>
-                    <input id="productOldPrice" type="number" min="0.01" step="0.01">
-                </div>
-            </div>
+<img id="imagePreview" class="preview hidden" alt="معاينة صورة المنتج">
 
-            <label>الكمية في المخزون</label>
-            <input id="productStock" type="number" min="0" step="1" required>
+<button class="primary" type="submit" id="saveProductBtn">حفظ المنتج</button>
+<button class="secondary hidden" type="button" id="cancelEditBtn">إلغاء التعديل</button>
 
-            <label>صورة المنتج</label>
-            <input
-                id="productImage"
-                type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif"
-            >
-
-            <p class="image-note">الصيغ المدعومة: JPG وPNG وWEBP وGIF. الحد الأقصى 5 ميجابايت.</p>
-
-            <img id="imagePreview" class="preview hidden" alt="معاينة صورة المنتج">
-
-            <button class="primary" type="submit" id="saveProductBtn">
-                حفظ المنتج
-            </button>
-
-            <button class="secondary hidden" type="button" id="cancelEditBtn">
-                إلغاء التعديل
-            </button>
-
-        </form>
-    </section>
+</form>
+</section>
 
 </main>
 
 <script>
+const SUPABASE_URL = "https://becuafpoqspaeeifvbze.supabase.co";
+const SUPABASE_KEY = "sb_publishable_QaqPAmSUQOh8fgYOOxy-6g_SEK9nfHF";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const $ = id => document.getElementById(id);
 
 let editingId = null;
+let currentImage = null;
 let previewUrl = null;
+let busy = false;
 
-const statusLabels = {
-    Pending: "قيد الانتظار",
-    Processing: "قيد التجهيز",
-    Shipped: "تم الشحن",
-    Completed: "مكتمل",
-    Cancelled: "ملغي"
+const statuses = {
+Pending: "قيد الانتظار",
+Confirmed: "تم التأكيد",
+Processing: "قيد التجهيز",
+Delivered: "تم التسليم",
+Cancelled: "ملغي"
 };
 
 function notify(message, error=false) {
-    const box = $("notice");
-    box.textContent = message;
-    box.style.display = "block";
-    box.style.background = error ? "#ffe8e8" : "#e3eee7";
-    box.style.color = error ? "#a52a2a" : "#164d37";
+const box = $("notice");
+box.textContent = message;
+box.style.display = "block";
+box.style.background = error ? "#ffe8e8" : "#e3eee7";
+box.style.color = error ? "#a52a2a" : "#164d37";
 }
 
-async function api(url, options={}) {
-    const isFormData = options.body instanceof FormData;
-
-    const headers = {
-        ...(!isFormData && options.body
-            ? {"Content-Type":"application/json"}
-            : {}),
-        ...options.headers
-    };
-
-const response = await fetch(url, {
-    credentials: "same-origin",
-    ...options,
-    headers
-});
-
-const contentType = response.headers.get("content-type") || "";
-let data = {};
-
-if (contentType.includes("application/json")) {
-    data = await response.json();
-} else {
-    const errorText = await response.text();
-    console.error("Server response:", errorText);
-
-    throw new Error(
-        "السيرفر أرسل صفحة HTML بدل JSON. راجع رابط الطلب والسيرفر."
-    );
+function showError(error) {
+console.error(error);
+notify(error.message || "حدث خطأ غير متوقع.", true);
 }
 
-if (response.status === 401) {
-    location.href = "/";
-    throw new Error("يجب تسجيل الدخول أولاً.");
+function imageUrl(path) {
+if (!path) return "";
+
+if (/^https?:\/\//i.test(path)) return path;
+
+return db.storage.from("products").getPublicUrl(path).data.publicUrl;
 }
 
-if (response.status === 403) {
-    document.body.innerHTML =
-        "<h2 style='text-align:center;margin:80px'>ليس لديك صلاحية دخول لوحة الإدارة.</h2>";
-    throw new Error("تم رفض الوصول.");
+async function checkOwner() {
+const {data: authData, error: authError} = await db.auth.getUser();
+
+if (authError || !authData.user) {
+location.href = "index.html";
+return false;
 }
 
-if (!response.ok || data.success === false) {
-    throw new Error(data.message || "حدث خطأ.");
+const {data: profile, error: profileError} = await db
+.from("profiles")
+.select("role")
+.eq("id", authData.user.id)
+.single();
+
+if (profileError || !profile || profile.role !== "owner") {
+document.body.innerHTML =
+"<h2 style='text-align:center;margin:80px'>ليس لديك صلاحية دخول لوحة الإدارة.</h2>";
+return false;
 }
 
-return data;
+return true;
 }
 
 async function loadDashboard() {
-    const data = await api("/api/owner/dashboard");
+const [products, orders, pending] = await Promise.all([
+db.from("products").select("id", {count:"exact",head:true}),
+db.from("orders").select("id", {count:"exact",head:true}),
+db.from("orders").select("id", {count:"exact",head:true}).eq("status","Pending")
+]);
 
-    $("productCount").textContent = data.summary.products;
-    $("orderCount").textContent = data.summary.orders;
-    $("pendingCount").textContent = data.summary.pending;
+if (products.error) throw products.error;
+if (orders.error) throw orders.error;
+if (pending.error) throw pending.error;
+
+$("productCount").textContent = products.count ?? 0;
+$("orderCount").textContent = orders.count ?? 0;
+$("pendingCount").textContent = pending.count ?? 0;
 }
 
 async function loadOrders() {
-    const data = await api("/api/owner/orders");
-    const container = $("ordersList");
+const {data: orders, error} = await db
+.from("orders")
+.select("*")
+.order("created_at", {ascending:false});
 
-    if (!data.orders.length) {
-        container.innerHTML =
-            '<div class="empty">لا توجد طلبات حتى الآن.</div>';
-        return;
-    }
+if (error) throw error;
 
-    const table = document.createElement("table");
+const container = $("ordersList");
+container.replaceChildren();
 
-    table.innerHTML = `
-        <thead>
-            <tr>
-                <th>رقم الطلب</th>
-                <th>العميل</th>
-                <th>الهاتف</th>
-                <th>العنوان</th>
-                <th>الإجمالي</th>
-                <th>الحالة</th>
-                <th>تعديل</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    `;
+if (!orders || !orders.length) {
+container.innerHTML = '<div class="empty">لا توجد طلبات حتى الآن.</div>';
+return;
+}
 
-    const tbody = table.querySelector("tbody");
+const table = document.createElement("table");
+table.innerHTML = `
+<thead>
+<tr>
+<th>رقم الطلب</th>
+<th>العميل</th>
+<th>الهاتف</th>
+<th>العنوان</th>
+<th>الإجمالي</th>
+<th>الحالة</th>
+<th>تعديل</th>
+</tr>
+</thead>
+<tbody></tbody>
+`;
 
-    data.orders.forEach(order => {
-        const tr = document.createElement("tr");
+const tbody = table.querySelector("tbody");
 
-        function cell(value) {
-            const td = document.createElement("td");
-            td.textContent = value ?? "";
-            return td;
-        }
+orders.forEach(order => {
+const tr = document.createElement("tr");
 
-        tr.append(
-            cell(order.id),
-            cell(order.customer_name),
-            cell(order.phone),
-            cell(order.address),
-            cell(order.total)
-        );
+function cell(value) {
+const td = document.createElement("td");
+td.textContent = value ?? "";
+return td;
+}
 
-        const statusCell = document.createElement("td");
-        const select = document.createElement("select");
+tr.append(
+cell(order.id),
+cell(order.customer_name),
+cell(order.phone),
+cell([order.governorate,order.area,order.address].filter(Boolean).join(" - ")),
+cell(order.total)
+);
 
-        ["Pending","Processing","Shipped","Completed","Cancelled"]
-            .forEach(status => {
-                const option = document.createElement("option");
-                option.value = status;
-                option.textContent = statusLabels[status];
-                option.selected = order.status === status;
-                select.appendChild(option);
-            });
+const statusCell = document.createElement("td");
+const select = document.createElement("select");
 
-        statusCell.appendChild(select);
+Object.entries(statuses).forEach(([value,label]) => {
+const option = document.createElement("option");
+option.value = value;
+option.textContent = label;
+option.selected = order.status === value;
+select.appendChild(option);
+});
 
-        const actionCell = document.createElement("td");
-        const save = document.createElement("button");
+statusCell.appendChild(select);
 
-        save.className = "primary";
-        save.textContent = "حفظ";
+const actionCell = document.createElement("td");
+const save = document.createElement("button");
 
-        save.addEventListener("click", async () => {
-            try {
-                await api(`/api/owner/orders/${order.id}/status`, {
-                    method: "PATCH",
-                    body: JSON.stringify({status:select.value})
-                });
+save.className = "primary";
+save.textContent = "حفظ";
 
-                notify("تم تحديث حالة الطلب.");
-                await refresh();
+save.addEventListener("click", async () => {
+save.disabled = true;
 
-            } catch (error) {
-                notify(error.message, true);
-            }
-        });
+try {
+const {data,error} = await db.rpc("update_order_status", {
+p_order_id: order.id,
+p_status: select.value
+});
 
-        actionCell.appendChild(save);
-        tr.append(statusCell, actionCell);
-        tbody.appendChild(tr);
-    });
+if (error) throw error;
+if (data && data.success === false) {
+throw new Error(data.message || "تعذر تحديث حالة الطلب.");
+}
 
-    container.replaceChildren(table);
+notify("تم تحديث حالة الطلب.");
+await refresh();
+
+} catch(error) {
+showError(error);
+} finally {
+save.disabled = false;
+}
+});
+
+actionCell.appendChild(save);
+tr.append(statusCell,actionCell);
+tbody.appendChild(tr);
+});
+
+container.appendChild(table);
 }
 
 async function loadProducts() {
-    const products = await api("/api/products");
-    const container = $("productsList");
+const {data: products,error} = await db
+.from("products")
+.select("*")
+.order("id",{ascending:false});
 
-    if (!Array.isArray(products) || !products.length) {
-        container.innerHTML =
-            '<div class="empty">لا توجد منتجات. أضف أول منتج من تبويب إضافة منتج.</div>';
-        return;
-    }
+if (error) throw error;
 
-    const table = document.createElement("table");
+const container = $("productsList");
+container.replaceChildren();
 
-    table.innerHTML = `
-        <thead>
-            <tr>
-                <th>الصورة</th>
-                <th>المنتج</th>
-                <th>السعر</th>
-                <th>السعر القديم</th>
-                <th>المخزون</th>
-                <th>الإجراءات</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    `;
+if (!products || !products.length) {
+container.innerHTML =
+'<div class="empty">لا توجد منتجات. أضف أول منتج من تبويب إضافة منتج.</div>';
+return;
+}
 
-    const tbody = table.querySelector("tbody");
+const table = document.createElement("table");
 
-    products.forEach(product => {
-        const tr = document.createElement("tr");
+table.innerHTML = `
+<thead>
+<tr>
+<th>الصورة</th>
+<th>المنتج</th>
+<th>السعر</th>
+<th>السعر القديم</th>
+<th>المخزون</th>
+<th>الإجراءات</th>
+</tr>
+</thead>
+<tbody></tbody>
+`;
 
-        const imageCell = document.createElement("td");
+const tbody = table.querySelector("tbody");
 
-        if (product.image) {
-            const img = document.createElement("img");
-            img.className = "product-image";
-            img.src = product.image;
-            img.alt = product.name || "صورة المنتج";
-            imageCell.appendChild(img);
-        } else {
-            imageCell.textContent = "لا توجد صورة";
-        }
+products.forEach(product => {
+const tr = document.createElement("tr");
 
-        function cell(value) {
-            const td = document.createElement("td");
-            td.textContent = value ?? "";
-            return td;
-        }
+const imageCell = document.createElement("td");
 
-        tr.append(
-            imageCell,
-            cell(product.name),
-            cell(product.price),
-            cell(product.old_price ?? "-"),
-            cell(product.stock)
-        );
+if (product.image) {
+const img = document.createElement("img");
+img.className = "product-image";
+img.src = imageUrl(product.image);
+img.alt = product.name || "صورة المنتج";
+imageCell.appendChild(img);
+} else {
+imageCell.textContent = "لا توجد صورة";
+}
 
-        const actions = document.createElement("td");
+function cell(value) {
+const td = document.createElement("td");
+td.textContent = value ?? "";
+return td;
+}
 
-        const edit = document.createElement("button");
-        edit.className = "secondary";
-        edit.textContent = "تعديل";
-        edit.addEventListener("click", () => editProduct(product));
+tr.append(
+imageCell,
+cell(product.name),
+cell(product.price),
+cell(product.old_price ?? "-"),
+cell(product.stock)
+);
 
-        const remove = document.createElement("button");
-        remove.className = "danger";
-        remove.textContent = "حذف";
+const actions = document.createElement("td");
+const group = document.createElement("div");
+group.className = "actions";
 
-        remove.addEventListener("click", async () => {
-            if (!confirm("هل تريد حذف هذا المنتج؟")) return;
+const edit = document.createElement("button");
+edit.className = "secondary";
+edit.textContent = "تعديل";
+edit.addEventListener("click",() => editProduct(product));
 
-            try {
-                await api(`/api/owner/products/${product.id}`, {
-                    method: "DELETE"
-                });
+const remove = document.createElement("button");
+remove.className = "danger";
+remove.textContent = "حذف";
 
-                notify("تم حذف المنتج.");
-                await refresh();
+remove.addEventListener("click",async () => {
+if (!confirm("هل تريد حذف هذا المنتج؟")) return;
 
-            } catch (error) {
-                notify(error.message, true);
-            }
-        });
+remove.disabled = true;
 
-        const group = document.createElement("div");
-        group.className = "actions";
-        group.append(edit, remove);
+try {
+const {error} = await db
+.from("products")
+.delete()
+.eq("id",product.id);
 
-        actions.appendChild(group);
-        tr.appendChild(actions);
-        tbody.appendChild(tr);
-    });
+if (error) throw error;
 
-    container.replaceChildren(table);
+if (product.image && !/^https?:\/\//i.test(product.image)) {
+const {error: storageError} = await db.storage
+.from("products")
+.remove([product.image]);
+
+if (storageError) {
+console.error("Image removal error:",storageError);
+}
+}
+
+notify("تم حذف المنتج.");
+await refresh();
+
+} catch(error) {
+showError(error);
+} finally {
+remove.disabled = false;
+}
+});
+
+group.append(edit,remove);
+actions.appendChild(group);
+tr.appendChild(actions);
+tbody.appendChild(tr);
+});
+
+container.appendChild(table);
 }
 
 function showTab(tab) {
-    ["orders","products","add"].forEach(name => {
-        $(name).classList.toggle("hidden", name !== tab);
-    });
+["orders","products","add"].forEach(name => {
+$(name).classList.toggle("hidden",name !== tab);
+});
 
-    document.querySelectorAll("[data-tab]").forEach(button => {
-        button.classList.toggle("active", button.dataset.tab === tab);
-    });
+document.querySelectorAll("[data-tab]").forEach(button => {
+button.classList.toggle("active",button.dataset.tab === tab);
+});
 }
 
 document.querySelectorAll("[data-tab]").forEach(button => {
-    button.addEventListener("click", () => showTab(button.dataset.tab));
+button.addEventListener("click",() => showTab(button.dataset.tab));
 });
 
 function clearPreview() {
-    if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-        previewUrl = null;
-    }
-
-    $("imagePreview").src = "";
-    $("imagePreview").classList.add("hidden");
+if (previewUrl) {
+URL.revokeObjectURL(previewUrl);
+previewUrl = null;
 }
 
-$("productImage").addEventListener("change", () => {
-    const file = $("productImage").files[0];
+$("imagePreview").src = "";
+$("imagePreview").classList.add("hidden");
+}
 
-    clearPreview();
+$("productImage").addEventListener("change",() => {
+const file = $("productImage").files[0];
+clearPreview();
 
-    if (!file) return;
+if (!file) return;
 
-    const allowedTypes = [
-        "image/jpeg",
-        "image/png",
-        "image/webp",
-        "image/gif"
-    ];
+const allowed = ["image/jpeg","image/png","image/webp","image/gif"];
 
-    if (!allowedTypes.includes(file.type)) {
-        $("productImage").value = "";
-        notify("نوع الصورة غير مدعوم.", true);
-        return;
-    }
+if (!allowed.includes(file.type)) {
+$("productImage").value = "";
+notify("نوع الصورة غير مدعوم.",true);
+return;
+}
 
-    if (file.size > 5 * 1024 * 1024) {
-        $("productImage").value = "";
-        notify("حجم الصورة أكبر من 5 ميجابايت.", true);
-        return;
-    }
+if (file.size > 5 * 1024 * 1024) {
+$("productImage").value = "";
+notify("حجم الصورة أكبر من 5 ميجابايت.",true);
+return;
+}
 
-    previewUrl = URL.createObjectURL(file);
-
-    $("imagePreview").src = previewUrl;
-    $("imagePreview").classList.remove("hidden");
+previewUrl = URL.createObjectURL(file);
+$("imagePreview").src = previewUrl;
+$("imagePreview").classList.remove("hidden");
 });
 
 function resetForm() {
-    editingId = null;
+editingId = null;
+currentImage = null;
 
-    $("productForm").reset();
-    clearPreview();
+$("productForm").reset();
+clearPreview();
 
-    $("formTitle").textContent = "إضافة منتج جديد";
-    $("saveProductBtn").textContent = "حفظ المنتج";
-    $("cancelEditBtn").classList.add("hidden");
+$("formTitle").textContent = "إضافة منتج جديد";
+$("saveProductBtn").textContent = "حفظ المنتج";
+$("cancelEditBtn").classList.add("hidden");
 }
 
 function editProduct(product) {
-    editingId = product.id;
+editingId = product.id;
+currentImage = product.image || null;
 
-    $("productName").value = product.name;
-    $("productDescription").value = product.description || "";
-    $("productPrice").value = product.price;
-    $("productOldPrice").value = product.old_price ?? "";
-    $("productStock").value = product.stock;
+$("productName").value = product.name || "";
+$("productDescription").value = product.description || "";
+$("productPrice").value = product.price;
+$("productOldPrice").value = product.old_price ?? "";
+$("productStock").value = product.stock;
 
-    $("productImage").value = "";
-    clearPreview();
+$("productImage").value = "";
+clearPreview();
 
-    if (product.image) {
-        $("imagePreview").src = product.image;
-        $("imagePreview").classList.remove("hidden");
-    }
-
-    $("formTitle").textContent = "تعديل المنتج";
-    $("saveProductBtn").textContent = "حفظ التعديلات";
-    $("cancelEditBtn").classList.remove("hidden");
-
-    showTab("add");
+if (product.image) {
+$("imagePreview").src = imageUrl(product.image);
+$("imagePreview").classList.remove("hidden");
 }
 
-$("cancelEditBtn").addEventListener("click", resetForm);
+$("formTitle").textContent = "تعديل المنتج";
+$("saveProductBtn").textContent = "حفظ التعديلات";
+$("cancelEditBtn").classList.remove("hidden");
 
-$("productForm").addEventListener("submit", async event => {
-    event.preventDefault();
+showTab("add");
+}
 
-    const formData = new FormData();
+$("cancelEditBtn").addEventListener("click",resetForm);
 
-    formData.append("name", $("productName").value.trim());
-    formData.append("description", $("productDescription").value);
-    formData.append("price", $("productPrice").value);
-    formData.append("old_price", $("productOldPrice").value);
-    formData.append("stock", $("productStock").value);
+async function uploadImage(file) {
+const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+const path = `${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
 
-    const imageFile = $("productImage").files[0];
-
-    if (imageFile) {
-        formData.append("image", imageFile);
-    }
-
-    const saveButton = $("saveProductBtn");
-    saveButton.disabled = true;
-    saveButton.textContent = "جاري الحفظ...";
-
-    try {
-        await api(
-            editingId
-                ? `/api/owner/products/${editingId}`
-                : "/api/owner/products",
-            {
-                method: editingId ? "PUT" : "POST",
-                body: formData
-            }
-        );
-
-        notify(editingId ? "تم تعديل المنتج." : "تمت إضافة المنتج.");
-
-        resetForm();
-        await refresh();
-        showTab("products");
-
-    } catch (error) {
-        notify(error.message, true);
-
-    } finally {
-        saveButton.disabled = false;
-        saveButton.textContent = editingId
-            ? "حفظ التعديلات"
-            : "حفظ المنتج";
-    }
+const {error} = await db.storage
+.from("products")
+.upload(path,file,{
+contentType:file.type,
+upsert:false
 });
 
-$("logoutBtn").addEventListener("click", async () => {
-    try {
-        await api("/api/logout", {method:"POST"});
-        location.href = "/";
+if (error) throw error;
 
-    } catch (error) {
-        notify(error.message, true);
-    }
+return path;
+}
+
+$("productForm").addEventListener("submit",async event => {
+event.preventDefault();
+
+if (busy) return;
+
+const name = $("productName").value.trim();
+const description = $("productDescription").value.trim();
+const price = Number($("productPrice").value);
+const oldValue = $("productOldPrice").value;
+const oldPrice = oldValue === "" ? null : Number(oldValue);
+const stock = Number($("productStock").value);
+const imageFile = $("productImage").files[0];
+
+if (!name || !Number.isFinite(price) || price <= 0 ||
+!Number.isInteger(stock) || stock < 0 ||
+(oldPrice !== null && (!Number.isFinite(oldPrice) || oldPrice <= 0))) {
+notify("راجع بيانات المنتج والأسعار والمخزون.",true);
+return;
+}
+
+busy = true;
+const button = $("saveProductBtn");
+button.disabled = true;
+button.textContent = "جاري الحفظ...";
+
+let uploadedPath = null;
+
+try {
+let imagePath = currentImage;
+
+if (imageFile) {
+uploadedPath = await uploadImage(imageFile);
+imagePath = uploadedPath;
+}
+
+const productData = {
+name,
+description,
+price,
+old_price:oldPrice,
+stock,
+image:imagePath
+};
+
+let result;
+
+if (editingId) {
+result = await db
+.from("products")
+.update(productData)
+.eq("id",editingId);
+} else {
+result = await db
+.from("products")
+.insert(productData);
+}
+
+if (result.error) throw result.error;
+
+if (imageFile && currentImage &&
+!/^https?:\/\//i.test(currentImage)) {
+const {error: oldImageError} = await db.storage
+.from("products")
+.remove([currentImage]);
+
+if (oldImageError) console.error(oldImageError);
+}
+
+notify(editingId ? "تم تعديل المنتج." : "تمت إضافة المنتج.");
+
+resetForm();
+await refresh();
+showTab("products");
+
+} catch(error) {
+if (uploadedPath) {
+await db.storage.from("products").remove([uploadedPath]);
+}
+showError(error);
+
+} finally {
+busy = false;
+button.disabled = false;
+button.textContent = editingId ? "حفظ التعديلات" : "حفظ المنتج";
+}
+});
+
+$("logoutBtn").addEventListener("click",async () => {
+const button = $("logoutBtn");
+button.disabled = true;
+
+const {error} = await db.auth.signOut();
+
+if (error) {
+showError(error);
+button.disabled = false;
+return;
+}
+
+location.href = "index.html";
 });
 
 async function refresh() {
-    await Promise.all([
-        loadDashboard(),
-        loadOrders(),
-        loadProducts()
-    ]);
+await Promise.all([
+loadDashboard(),
+loadOrders(),
+loadProducts()
+]);
 }
 
 async function start() {
-    try {
-        await api("/api/owner/dashboard");
-        await refresh();
+try {
+const allowed = await checkOwner();
+if (!allowed) return;
 
-    } catch (error) {
-        notify(error.message, true);
-    }
+await refresh();
+
+} catch(error) {
+showError(error);
+}
 }
 
 start();
