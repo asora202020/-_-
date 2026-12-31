@@ -719,11 +719,27 @@ function translateStatic() {
 
   document.querySelectorAll("[data-i18n]").forEach(element => {
     const key = element.dataset.i18n;
+
     if (words[currentLanguage]?.[key]) {
       element.textContent = t(key);
     }
   });
 
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+    const key = element.dataset.i18nPlaceholder;
+
+    if (words[currentLanguage]?.[key]) {
+      element.placeholder = t(key);
+    }
+  });
+
+  const languageButton = document.getElementById("languageBtn");
+
+  if (languageButton) {
+    languageButton.textContent =
+      currentLanguage === "ar" ? "🌐 English" : "🌐 العربية";
+  }
+}
   document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
     const key = element.dataset.i18nPlaceholder;
     if (words[currentLanguage]?.[key]) {
