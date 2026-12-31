@@ -4,24 +4,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دكان البنات | Home Store</title>
+<title>dukan elbnat | Home Store</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f8f8f5;color:#252525}
-header{background:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #0001;flex-wrap:wrap;gap:15px}
-.logo{font-size:25px;font-weight:bold;color:#28745b}
-nav{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
-nav a{text-decoration:none;color:#333}
-button{cursor:pointer;border:none;border-radius:7px;padding:11px 18px;font-size:14px}
+header{background:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #0001;flex-wrap:wrap;gap:18px}
+.logo{font-size:25px;font-weight:bold;color:#28745b;white-space:nowrap}
+nav{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#333;padding:9px 11px;border-radius:7px}
+nav a:hover,.nav-btn:hover{background:#f0f5f1}
+button{cursor:pointer;border:none;border-radius:7px;padding:10px 15px;font-size:14px;white-space:nowrap}
 button:disabled{opacity:.6;cursor:not-allowed}
 .login-btn{background:white;border:1px solid #28745b;color:#28745b}
 .signup-btn,.primary-btn{background:#28745b;color:white}
 .logout-btn{background:#eee;color:#333}
 .cart-btn{background:#e5f0e9;color:#245c48;font-weight:bold}
-.owner-btn{display:none;text-decoration:none;background:#28745b;color:white;padding:11px 15px;border-radius:7px;font-weight:bold}
-.language-btn{background:#eee;color:#245c48;font-weight:bold}
-.nav-btn{background:transparent;color:#333;padding:8px}
+.owner-btn{display:none;text-decoration:none;background:#28745b;color:white;padding:10px 13px;border-radius:7px;font-weight:bold}
+.language-btn{background:#eee;color:#245c48;font-weight:bold;border:1px solid #ddd}
+.nav-btn{background:transparent;color:#333;padding:10px 13px}
+#authButtons,#userArea{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#userArea{display:none}
 .hero{padding:85px 7%;background:#e5f0e9;text-align:center}
 .hero h1{font-size:38px;margin-bottom:15px;color:#245c48}
 .hero p{color:#555;font-size:18px}
@@ -78,9 +81,17 @@ footer{background:#245c48;color:white;text-align:center;padding:25px}
 [dir="rtl"] body{text-align:right}
 [dir="rtl"] .cart-total{text-align:left}
 [dir="rtl"] .product-old-price{margin-left:0;margin-right:8px}
-[dir="rtl"] .order-card-header{flex-direction:row}
+@media(max-width:850px){
+header{justify-content:center}
+.logo{width:100%;text-align:center}
+nav{width:100%}
+}
 @media(max-width:600px){
-header{flex-direction:column}
+header{padding:15px 4%}
+nav{gap:6px}
+nav a,button{font-size:13px;padding:9px 10px}
+#authButtons,#userArea{justify-content:center}
+.hero{padding:60px 5%}
 .hero h1{font-size:28px}
 .products{padding:35px 5%}
 .cart-section,.orders-section{padding:30px 5%}
@@ -93,7 +104,7 @@ header{flex-direction:column}
 <body>
 
 <header>
-    <div class="logo">دكان البنات</div>
+    <div class="logo" id="storeLogo">dukan elbnat</div>
 
     <nav>
         <a href="#" data-i18n="home">Home</a>
@@ -114,9 +125,9 @@ header{flex-direction:column}
             <button class="signup-btn" onclick="openModal('signup')" data-i18n="signup">Sign Up</button>
         </div>
 
-        <div id="userArea" style="display:none;align-items:center;gap:10px;flex-wrap:wrap">
+        <div id="userArea">
             <span id="usernameDisplay"></span>
-            <a id="ownerLink" class="owner-btn" href="Owner.html">Owner!</a>
+            <a id="ownerLink" class="owner-btn" href="Owner.html">Owner</a>
             <button class="logout-btn" onclick="logout()" data-i18n="logout">Log Out</button>
         </div>
     </nav>
@@ -191,7 +202,7 @@ header{flex-direction:column}
     </div>
 </div>
 
-<footer data-i18n="footer">دكان البنات © 2026 - All Rights Reserved</footer>
+<footer data-i18n="footer">dukan elbnat © 2026 - All Rights Reserved</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -209,6 +220,8 @@ let currentUser = null;
 
 const translations = {
     en: {
+        storeName:"dukan elbnat",
+        pageTitle:"dukan elbnat | Home Store",
         home:"Home",products:"Products",cart:"Cart",myOrders:"My Orders",
         login:"Log In",signup:"Sign Up",logout:"Log Out",
         heroTitle:"Everything Your Home Needs",
@@ -219,7 +232,7 @@ const translations = {
         notes:"Additional Notes (Optional)",placeOrder:"Place Order",
         latestProducts:"Latest Products",username:"Username",
         email:"Email Address",password:"Password",
-        footer:"دكان البنات © 2026 - All Rights Reserved",
+        footer:"dukan elbnat © 2026 - All Rights Reserved",
         emptyCart:"Your cart is empty.",total:"Total",
         each:"each",remove:"Remove",addCart:"Add to Cart",
         outOfStock:"Out of Stock",stock:"Available stock",
@@ -235,9 +248,6 @@ const translations = {
         orderStatus:"Status",orderItems:"Items",
         pending:"Pending",confirmed:"Confirmed",processing:"Processing",
         delivered:"Delivered",cancelled:"Cancelled",
-        statusPending:"Pending",statusConfirmed:"Confirmed",
-        statusProcessing:"Processing",statusDelivered:"Delivered",
-        statusCancelled:"Cancelled",
         accountCreated:"Account created successfully!",
         checkEmail:"Account created. Please check your email to confirm your account.",
         loggedIn:"Logged in successfully!",alreadyAccount:"Already have an account?",
@@ -260,6 +270,8 @@ const translations = {
         logoutError:"Could not log out: "
     },
     ar: {
+        storeName:"دكان البنات",
+        pageTitle:"دكان البنات | متجر المنزل",
         home:"الرئيسية",products:"المنتجات",cart:"السلة",myOrders:"طلباتي",
         login:"تسجيل الدخول",signup:"إنشاء حساب",logout:"تسجيل الخروج",
         heroTitle:"كل ما يحتاجه منزلك",
@@ -286,9 +298,6 @@ const translations = {
         orderStatus:"الحالة",orderItems:"المنتجات",
         pending:"قيد الانتظار",confirmed:"تم التأكيد",processing:"قيد التجهيز",
         delivered:"تم التسليم",cancelled:"ملغي",
-        statusPending:"قيد الانتظار",statusConfirmed:"تم التأكيد",
-        statusProcessing:"قيد التجهيز",statusDelivered:"تم التسليم",
-        statusCancelled:"ملغي",
         accountCreated:"تم إنشاء الحساب بنجاح!",
         checkEmail:"تم إنشاء الحساب. يرجى تأكيد بريدك الإلكتروني.",
         loggedIn:"تم تسجيل الدخول بنجاح!",alreadyAccount:"لديك حساب بالفعل؟",
@@ -322,6 +331,9 @@ function setLanguage(language) {
 
     document.documentElement.lang = currentLanguage;
     document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+
+    document.getElementById("storeLogo").textContent = t("storeName");
+    document.title = t("pageTitle");
 
     document.querySelectorAll("[data-i18n]").forEach(element => {
         const key = element.dataset.i18n;
@@ -489,7 +501,7 @@ async function checkAccount() {
 
         if (error || !user) {
             currentUser = null;
-            authButtons.style.display = "block";
+            authButtons.style.display = "flex";
             userArea.style.display = "none";
             ownerLink.style.display = "none";
             myOrdersNav.style.display = "none";
@@ -509,8 +521,6 @@ async function checkAccount() {
 
         authButtons.style.display = "none";
         userArea.style.display = "flex";
-        userArea.style.alignItems = "center";
-        userArea.style.gap = "10px";
 
         ownerLink.style.display =
             profile?.role === "owner" ? "inline-block" : "none";
@@ -520,7 +530,7 @@ async function checkAccount() {
 
     } catch (error) {
         console.error("Account check error:", error);
-        authButtons.style.display = "block";
+        authButtons.style.display = "flex";
         userArea.style.display = "none";
         ownerLink.style.display = "none";
         myOrdersNav.style.display = "none";
@@ -982,7 +992,6 @@ async function loadMyOrders() {
         }
 
         const orderIds = orders.map(order => order.id);
-
         let orderItems = [];
 
         if (orderIds.length > 0) {
