@@ -99,24 +99,47 @@ nav a,button{font-size:13px;padding:9px 10px}
 .full-width{grid-column:auto}
 }
 
-/* Boutique visual refresh */
-:root{--pink:#e91e83;--pink2:#f7b6d8;--pale:#fde5f1;--ink:#520638;--paper:#fffafd}
+/* Dukan Elbnat boutique layout — visual layer only */
+:root{--pink:#e91e83;--pink-deep:#c50d69;--pink-soft:#f8c5df;--pink-pale:#fff0f7;--ink:#57063b;--paper:#fffafd}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink)}
-header{position:sticky;top:0;z-index:5;background:#fffafd;padding:12px 2.4%;gap:12px;border-bottom:1px solid #f7d6e7;box-shadow:0 3px 16px #7a17400c}
-.logo{display:flex;align-items:center;gap:10px;color:#c50d69;text-decoration:none;font-size:clamp(20px,2.4vw,34px);font-weight:900}
+header{position:sticky;top:0;z-index:20;background:#fffafd;padding:10px 2.4%;gap:12px;border-bottom:1px solid #f7d6e7;box-shadow:0 3px 16px #7a17400c}
+.logo{display:flex;align-items:center;gap:10px;color:var(--pink-deep);text-decoration:none;font-size:clamp(20px,2.4vw,34px);font-weight:900}
 .logo img{width:58px;height:58px;object-fit:contain}
-nav{gap:7px}nav a{font-weight:700;color:var(--ink);padding:12px 15px;border-radius:24px}nav a:hover,.nav-btn:hover{background:var(--pale)}
-button{border-radius:24px;font-weight:700;padding:11px 17px} .login-btn,.language-btn{background:#fff0f7;border:1px solid #f4b5d3;color:#8c1250}.signup-btn,.primary-btn,.owner-btn{background:var(--pink);color:#fff}.cart-btn{background:#f8c5df;color:#8c1250}.nav-btn{color:var(--ink)}
-.hero{margin:18px 2.4% 0;min-height:315px;border-radius:25px;background:linear-gradient(110deg,#f9c1df,#ffe7f2 48%,#f8c5df);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:35px 6%;box-shadow:0 5px 18px #a51d5b12}
-.hero:before,.hero:after{content:"";position:absolute;width:240px;height:180px;background:#f5a8d0;border-radius:50%;opacity:.55}.hero:before{top:-105px;left:-70px}.hero:after{bottom:-125px;right:-65px}
-.hero-copy{position:relative;z-index:1;text-align:center;max-width:720px}.hero h1{font-size:clamp(42px,6.5vw,82px);font-weight:900;color:#57063b;margin:0 0 10px}.hero p{font-size:clamp(20px,2.5vw,34px);font-weight:800;color:#57063b}.hero-cta{margin-top:24px;background:var(--pink);color:white;font-size:21px;padding:15px 38px;box-shadow:0 5px 12px #bd1b6b33}.hero-art{position:absolute;right:7%;font-size:clamp(80px,12vw,150px);transform:rotate(-8deg);opacity:.95}.hero-art b{position:absolute;font-size:35px;color:white;left:39%;top:40%}
-.category-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:25px 2.4%}.category-card{min-height:125px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #f4e2eb;border-radius:22px;box-shadow:0 3px 12px #4b18300c;font-size:19px}.category-card span{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#fbd6e8;font-size:37px}.category-card:hover{transform:translateY(-3px);border-color:#ef9cc5}
-.products{padding:5px 2.4% 45px}.products-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,#f9d0e5,#f7b8d8);border-radius:24px;padding:10px 18px;margin-bottom:12px}.products-heading h2{margin:0;color:#57063b;font-size:clamp(20px,2vw,27px)}.products-heading a{border:2px solid var(--pink);border-radius:25px;padding:9px 17px;color:#bd126b;text-decoration:none;font-weight:800;background:#fff7fb}
-.products-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.product-card{padding:12px;border:1px solid #f3e3eb;border-radius:20px;box-shadow:0 3px 13px #5313310d}.product-image-wrap{height:clamp(155px,18vw,245px);background:#fff;border-radius:15px}.product-card h3{color:#780d4c;font-size:18px}.product-price{color:#d51678}.add-cart-btn{background:var(--pink);color:white;border-radius:25px}.empty{border:1px solid #f3e3eb;color:#8d6a7c}
-.cart-section,.orders-section{background:#fff0f7}.cart-section h2,.orders-section h2,.checkout-form h3,.order-card h3{color:#9b1058}.cart-container,.orders-container{border:1px solid #f3dce8;border-radius:20px}.quantity-controls button,.refresh-btn{background:#fbd8e9;color:#941054}.cart-total{color:#c50d69}.modal-content{border:1px solid #f4c8dd;border-radius:22px}.modal-content h2{color:#c50d69}.modal-content input{border-radius:12px}.modal-content button.signup-btn{background:var(--pink)}footer{background:#720b47;color:#fff}
-@media(max-width:1050px){header{justify-content:center}.logo{order:-1}nav{width:100%}.products-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-art{right:3%;opacity:.45}}
-@media(max-width:700px){header{padding:10px 3%;gap:8px}.logo{font-size:23px}.logo img{width:43px;height:43px}nav{gap:4px}nav a{padding:8px 9px;font-size:12px}nav button{font-size:12px;padding:8px 10px}#authButtons,#userArea{justify-content:center}.hero{margin:12px 3% 0;min-height:245px;padding:28px 5%}.hero h1{font-size:42px}.hero p{font-size:20px}.hero-art{font-size:85px;right:-5px;opacity:.22}.hero-cta{font-size:17px;padding:12px 25px}.category-strip{margin:16px 3%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-card{min-height:110px;font-size:15px}.category-card span{width:55px;height:55px;font-size:29px}.products{padding:5px 3% 30px}.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-card{padding:9px}.product-image-wrap{height:155px}.product-card h3{font-size:15px}.product-description{font-size:12px}.products-heading{padding:9px 11px}.products-heading a{font-size:12px;padding:7px 10px}.form-grid{grid-template-columns:1fr}.full-width{grid-column:auto}}
-@media(max-width:390px){.products-grid{grid-template-columns:1fr 1fr}.logo{font-size:20px}nav a{font-size:11px;padding:7px}.category-card{font-size:13px}}
+nav{gap:7px}nav a{font-weight:700;color:var(--ink);padding:11px 13px;border-radius:24px}nav a:hover,.nav-btn:hover{background:#fde5f1}
+button{border-radius:24px;font-weight:700;padding:11px 16px}
+.login-btn,.language-btn{background:#fff0f7;border:1px solid #f4b5d3;color:#8c1250}
+.signup-btn,.primary-btn,.owner-btn{background:var(--pink);color:#fff}.cart-btn{background:#f8c5df;color:#8c1250}.nav-btn{color:var(--ink)}
+#authButtons,#userArea{gap:7px}
+.hero{margin:16px 2.4% 0;min-height:315px;border-radius:25px;background:linear-gradient(110deg,#f9c1df,#ffe7f2 48%,#f8c5df);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:35px 8%;box-shadow:0 5px 18px #a51d5b12;text-align:center}
+.hero:before,.hero:after{content:"";position:absolute;width:240px;height:180px;background:#f5a8d0;border-radius:50%;opacity:.55;pointer-events:none}.hero:before{top:-105px;left:-70px}.hero:after{bottom:-125px;right:-65px}
+.hero-copy{position:relative;z-index:2;text-align:center;max-width:720px}.hero h1{font-size:clamp(42px,6.5vw,82px);font-weight:900;color:#57063b;margin:0 0 10px}.hero p{font-size:clamp(20px,2.5vw,34px);font-weight:800;color:#57063b}
+.hero-cta{margin-top:24px;background:var(--pink);color:#fff;font-size:21px;padding:14px 36px;box-shadow:0 5px 12px #bd1b6b33}
+.hero-art{position:absolute;right:7%;bottom:0;width:clamp(115px,17vw,215px);height:92%;display:flex;align-items:center;justify-content:center;z-index:1;transform:rotate(-5deg)}.hero-art svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 9px 5px #8c125033)}
+.hero-heart{position:absolute;color:#e91e83;font-size:45px;z-index:1}.heart-one{left:17%;top:17%}.heart-two{left:10%;bottom:28%;font-size:38px}
+.category-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:25px 2.4%}.category-card{min-height:125px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #f4e2eb;border-radius:22px;box-shadow:0 3px 12px #4b18300c;font-size:19px;transition:.2s}.category-card span{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#fbd6e8;font-size:37px}.category-card:hover{transform:translateY(-3px);border-color:#ef9cc5}
+.products{padding:5px 2.4% 45px}.products-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,#f9d0e5,#f7b8d8);border-radius:24px;padding:10px 18px;margin-bottom:12px}.products-heading h2{margin:0;color:#57063b;font-size:clamp(20px,2vw,27px)}.products-heading a{border:2px solid var(--pink);border-radius:25px;padding:9px 17px;color:#bd126b;text-decoration:none;font-weight:800;background:#fff7fb;white-space:nowrap}
+.products-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.product-card{padding:12px;border:1px solid #f3e3eb;border-radius:20px;box-shadow:0 3px 13px #5313310d}.product-image-wrap{height:clamp(155px,18vw,245px);background:#fff;border-radius:15px;position:relative}.product-image-wrap:after{content:"♡";position:absolute;top:8px;left:12px;color:var(--pink);font-size:35px;font-weight:bold;line-height:1;pointer-events:none;text-shadow:0 1px 2px #fff}
+.product-card h3{color:#780d4c;font-size:18px}.product-price{color:#d51678}.add-cart-btn{background:var(--pink);color:white;border-radius:25px}.empty{border:1px solid #f3e3eb;color:#8d6a7c}
+.cart-section,.orders-section{background:#fff0f7}.cart-section h2,.orders-section h2,.checkout-form h3,.order-card h3{color:#9b1058}.cart-container,.orders-container{border:1px solid #f3dce8;border-radius:20px}.quantity-controls button,.refresh-btn{background:#fbd8e9;color:#941054}.cart-total{color:#c50d69}.modal-content{border:1px solid #f4c8dd;border-radius:22px}.modal-content h2{color:#c50d69}.modal-content input{border-radius:12px}.modal-content button.signup-btn{background:var(--pink)}footer{background:#720b47;color:#fff}.contact-anchor{height:1px}
+@media(max-width:1050px){header{justify-content:center}.logo{order:-1}nav{width:100%;justify-content:center}.products-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-art{right:2%;opacity:.75}}
+@media(max-width:700px){header{padding:9px 3%;gap:7px}.logo{font-size:23px}.logo img{width:43px;height:43px}nav{gap:4px}nav a{padding:8px 9px;font-size:12px}nav button{font-size:12px;padding:8px 10px}#authButtons,#userArea{justify-content:center}.hero{margin:12px 3% 0;min-height:245px;padding:28px 5%}.hero h1{font-size:42px}.hero p{font-size:20px}.hero-art{width:100px;height:75%;right:-8px;opacity:.28}.hero-heart{font-size:28px}.hero-cta{font-size:17px;padding:12px 25px}.category-strip{margin:16px 3%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-card{min-height:110px;font-size:15px}.category-card span{width:55px;height:55px;font-size:29px}.products{padding:5px 3% 30px}.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-card{padding:9px}.product-image-wrap{height:155px}.product-card h3{font-size:15px}.product-description{font-size:12px}.products-heading{padding:9px 11px}.products-heading a{font-size:12px;padding:7px 10px}.form-grid{grid-template-columns:1fr}.full-width{grid-column:auto}}
+@media(max-width:390px){.products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.logo{font-size:20px}nav a{font-size:11px;padding:7px}.category-card{font-size:13px}.hero-art{opacity:.18}}
+
+
+
+/* Offers section */
+.offers-section{padding:8px 2.4% 30px}
+.offers-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:13px 20px;border-radius:22px;background:linear-gradient(100deg,#f9c5df,#ffe8f3)}
+.offers-title{display:flex;align-items:center;gap:12px}
+.offers-title h2{font-size:clamp(20px,2vw,27px);color:#57063b}
+.offers-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#e91e83;color:#fff;font-size:27px;font-weight:900}
+.offers-subtitle{color:#81104e;font-size:14px;font-weight:700}
+.offer-card{position:relative}
+.offer-badge{position:absolute;top:10px;right:10px;z-index:2;padding:7px 12px;border-radius:20px;background:#e91e83;color:#fff;font-size:13px;font-weight:900;box-shadow:0 2px 8px #a51d5b22}
+[dir="ltr"] .offer-badge{right:auto;left:10px}
+.offers-empty{background:#fff;border:1px dashed #e9a8c9;border-radius:18px;padding:25px;text-align:center;color:#8d5270;grid-column:1/-1}
+@media(max-width:700px){.offers-section{padding:5px 3% 22px}.offers-heading{padding:11px 13px}.offers-subtitle{font-size:12px}.offers-icon{width:36px;height:36px;font-size:23px}}
 
 </style>
 </head>
@@ -129,6 +152,7 @@ button{border-radius:24px;font-weight:700;padding:11px 17px} .login-btn,.languag
     <nav>
         <a href="#" data-i18n="home">Home</a>
         <a href="#products" data-i18n="products">Products</a>
+        <a href="#offers" data-i18n="offersNav">العروض</a>
         <a href="#about" data-i18n="aboutNav">من نحن</a>
         <a href="#contact" data-i18n="contactNav">تواصل معنا</a>
 
@@ -156,19 +180,25 @@ button{border-radius:24px;font-weight:700;padding:11px 17px} .login-btn,.languag
 </header>
 
 <section class="hero" id="home">
-    <div class="hero-copy">
-      <h1 data-i18n="heroTitle">دكان البنات</h1>
-      <p data-i18n="heroText">كل ما تحتاجينه في مكان واحد</p>
-      <button class="hero-cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})" data-i18n="shopNow">تسوقي الآن 🛒</button>
-    </div>
-    <div class="hero-art" aria-hidden="true"><span>🛍️</span><b>♥</b></div>
+  <div class="hero-copy">
+    <h1 data-i18n="heroTitle">دكان البنات</h1>
+    <p data-i18n="heroText">كل ما تحتاجينه في مكان واحد</p>
+    <button class="hero-cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})" data-i18n="shopNow">تسوقي الآن 🛒</button>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 220 240" role="img" aria-label=""><path d="M44 75h132l13 143H31z" fill="#ed4b9c"/><path d="M76 78V57c0-29 16-47 34-47s34 18 34 47v21" fill="none" stroke="#d91b7d" stroke-width="10" stroke-linecap="round"/><path d="M76 78V57c0-29 16-47 34-47s34 18 34 47v21" fill="none" stroke="#ff9dcc" stroke-width="4" stroke-linecap="round"/><path d="M110 112c-15-23-43-5-30 17l30 34 30-34c13-22-15-40-30-17z" fill="#fff7fc"/><path d="M177 91l20-12m-15 29 24-2m-31-42 8-18" stroke="#7a0c4b" stroke-width="5" stroke-linecap="round"/></svg>
+  </div>
+  <span class="hero-heart heart-one">♥</span><span class="hero-heart heart-two">♡</span>
 </section>
 
-<section class="category-strip" aria-label="تصنيفات المتجر">
-  <a class="category-card" href="#products"><span>👗</span><strong>ملابس نسائية</strong></a>
-  <a class="category-card" href="#products"><span>👜</span><strong>شنط وإكسسوارات</strong></a>
-  <a class="category-card" href="#products"><span>💄</span><strong>مستحضرات تجميل</strong></a>
-  <a class="category-card" href="#products"><span>🎁</span><strong>هدايا مميزة</strong></a>
+<section class="offers-section" id="offers">
+  <div class="offers-heading">
+    <div class="offers-title"><span class="offers-icon">%</span><h2 data-i18n="offersTitle">عروض مميزة</h2></div>
+    <span class="offers-subtitle" data-i18n="offersSubtitle">وفّري مع عروض دكان البنات</span>
+  </div>
+  <div class="products-grid offers-grid" id="offersList">
+    <div class="empty" data-i18n="loading">جاري التحميل...</div>
+  </div>
 </section>
 
 <section class="cart-section" id="cartSection">
@@ -235,7 +265,7 @@ button{border-radius:24px;font-weight:700;padding:11px 17px} .login-btn,.languag
     </div>
 </div>
 
-<footer id="about" data-i18n="footer">دكان البنات © 2026 - جميع الحقوق محفوظة</footer><div id="contact" class="contact-anchor"></div>
+<footer id="about" data-i18n="footer">dukan elbnat © 2026 - All Rights Reserved</footer><div id="contact" class="contact-anchor"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -254,8 +284,9 @@ let currentUser = null;
 const translations = {
     en: {
         storeName:"dukan elbnat",
+        shopNow:"Shop Now",viewAll:"View All Products ←",aboutNav:"About",contactNav:"Contact",
         pageTitle:"dukan elbnat | Home Store",
-        home:"Home",products:"Products",cart:"Cart",myOrders:"My Orders",aboutNav:"About",contactNav:"Contact",shopNow:"Shop Now",viewAll:"View All Products ←",
+        home:"Home",products:"Products",cart:"Cart",myOrders:"My Orders",
         login:"Log In",signup:"Sign Up",logout:"Log Out",
         heroTitle:"Everything Your Home Needs",
         heroText:"Discover amazing kitchen and home products.",
@@ -304,11 +335,12 @@ const translations = {
     },
     ar: {
         storeName:"دكان البنات",
+        shopNow:"تسوقي الآن 🛒",viewAll:"عرض كل المنتجات ←",aboutNav:"من نحن",contactNav:"تواصل معنا",
         pageTitle:"دكان البنات | متجر المنزل",
-        home:"الرئيسية",products:"المنتجات",cart:"سلة المشتريات",myOrders:"طلباتي",aboutNav:"من نحن",contactNav:"تواصل معنا",shopNow:"تسوقي الآن 🛒",viewAll:"عرض كل المنتجات ←",
+        home:"الرئيسية",products:"المنتجات",cart:"السلة",myOrders:"طلباتي",
         login:"تسجيل الدخول",signup:"إنشاء حساب",logout:"تسجيل الخروج",
-        heroTitle:"دكان البنات",
-        heroText:"كل ما تحتاجينه في مكان واحد",
+        heroTitle:"كل ما يحتاجه منزلك",
+        heroText:"اكتشف منتجات رائعة للمطبخ والمنزل.",
         yourCart:"سلة المشتريات",completeOrder:"إتمام الطلب",
         fullName:"الاسم بالكامل",phone:"رقم الهاتف",governorate:"المحافظة",
         area:"المنطقة / المدينة",address:"العنوان بالتفصيل",
@@ -385,7 +417,7 @@ function setLanguage(language) {
     updateModal();
     renderCart();
 
-    if (allProducts.length) renderProducts();
+    if (allProducts.length) { renderProducts(); renderOffers(); }
     if (currentUser) renderUsername();
 
     const orderMessage = document.getElementById("orderMessage");
@@ -680,6 +712,91 @@ function renderProducts() {
     });
 }
 
+function renderOffers() {
+    const container = document.getElementById("offersList");
+    if (!container) return;
+
+    container.replaceChildren();
+
+    const offers = allProducts.filter(product => {
+        const price = Number(product.price);
+        const oldPrice = Number(product.old_price);
+        return Number.isFinite(price) && Number.isFinite(oldPrice) && oldPrice > price;
+    });
+
+    if (!offers.length) {
+        const empty = document.createElement("div");
+        empty.className = "offers-empty";
+        empty.textContent = currentLanguage === "ar"
+            ? "لا توجد عروض حالياً. ستظهر هنا المنتجات التي لها سعر قديم وسعر جديد."
+            : "No offers available right now. Products with a previous and a reduced price will appear here.";
+        container.appendChild(empty);
+        return;
+    }
+
+    offers.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product-card offer-card";
+
+        const badge = document.createElement("span");
+        badge.className = "offer-badge";
+        const discount = Math.round((1 - Number(product.price) / Number(product.old_price)) * 100);
+        badge.textContent = currentLanguage === "ar" ? `خصم ${discount}%` : `${discount}% OFF`;
+
+        const imageWrap = document.createElement("div");
+        imageWrap.className = "product-image-wrap";
+        const placeholder = document.createElement("div");
+        placeholder.className = "image-placeholder";
+        placeholder.textContent = t("noImage");
+        imageWrap.appendChild(placeholder);
+
+        const imageUrl = getProductImageUrl(product.image);
+        if (imageUrl) {
+            const image = document.createElement("img");
+            image.className = "product-image";
+            image.alt = product.name || "Product image";
+            image.loading = "lazy";
+            image.onload = () => placeholder.remove();
+            image.onerror = () => {
+                image.remove();
+                placeholder.textContent = t("imageUnavailable");
+            };
+            image.src = imageUrl;
+            imageWrap.appendChild(image);
+        }
+
+        const name = document.createElement("h3");
+        name.textContent = product.name || "Unnamed Product";
+
+        const description = document.createElement("p");
+        description.className = "product-description";
+        description.textContent = product.description || "";
+
+        const price = document.createElement("div");
+        price.className = "product-price";
+        price.textContent = Number(product.price).toFixed(2) + " EGP";
+
+        const oldPrice = document.createElement("span");
+        oldPrice.className = "product-old-price";
+        oldPrice.textContent = Number(product.old_price).toFixed(2) + " EGP";
+        price.appendChild(oldPrice);
+
+        const stock = Number(product.stock) || 0;
+        const stockText = document.createElement("p");
+        stockText.className = "product-stock";
+        stockText.textContent = t("stock") + ": " + stock;
+
+        const addButton = document.createElement("button");
+        addButton.className = "add-cart-btn";
+        addButton.textContent = stock > 0 ? t("addCart") : t("outOfStock");
+        addButton.disabled = stock <= 0;
+        addButton.addEventListener("click", () => addToCart(product.id));
+
+        card.append(badge, imageWrap, name, description, price, stockText, addButton);
+        container.appendChild(card);
+    });
+}
+
 async function loadProducts() {
     const container = document.getElementById("productsList");
     container.textContent = t("loading");
@@ -694,6 +811,7 @@ async function loadProducts() {
 
         allProducts = data || [];
         renderProducts();
+        renderOffers();
 
     } catch (error) {
         console.error("Products error:", error);
