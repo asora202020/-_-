@@ -19,6 +19,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .signup-btn,.primary-btn{background:#28745b;color:white}
 .logout-btn{background:#eee;color:#333}
 .cart-btn{background:#e5f0e9;color:#245c48;font-weight:bold}
+.owner-btn{display:none;text-decoration:none;background:#28745b;color:white;padding:11px 15px;border-radius:7px;font-weight:bold}
 .hero{padding:85px 7%;background:#e5f0e9;text-align:center}
 .hero h1{font-size:38px;margin-bottom:15px;color:#245c48}
 .hero p{color:#555;font-size:18px}
@@ -80,18 +81,27 @@ header{flex-direction:column}
 
 <header>
     <div class="logo">دكان البنات</div>
+
     <nav>
         <a href="#">Home</a>
         <a href="#products">Products</a>
+
         <button class="cart-btn" onclick="toggleCart()">
             Cart (<span id="cartCount">0</span>)
         </button>
+
         <div id="authButtons">
             <button class="login-btn" onclick="openModal('login')">Log In</button>
             <button class="signup-btn" onclick="openModal('signup')">Sign Up</button>
         </div>
-        <div id="userArea" style="display:none">
+
+        <div id="userArea" style="display:none;align-items:center;gap:10px;flex-wrap:wrap">
             <span id="usernameDisplay"></span>
+
+            <a id="ownerLink" class="owner-btn" href="Owner.html">
+                Owner!
+            </a>
+
             <button class="logout-btn" onclick="logout()">Log Out</button>
         </div>
     </nav>
@@ -104,14 +114,17 @@ header{flex-direction:column}
 
 <section class="cart-section" id="cartSection">
     <h2>Your Shopping Cart</h2>
+
     <div class="cart-container">
         <div id="cartItems">
             <div class="empty">Your cart is empty.</div>
         </div>
+
         <div class="cart-total" id="cartTotal">Total: 0.00 EGP</div>
 
         <form class="checkout-form" id="checkoutForm">
             <h3>Complete Your Order</h3>
+
             <div class="form-grid">
                 <input type="text" id="customerName" placeholder="Full Name" required maxlength="120">
                 <input type="tel" id="customerPhone" placeholder="Phone Number" required maxlength="20">
@@ -119,7 +132,9 @@ header{flex-direction:column}
                 <input type="text" id="area" placeholder="Area / City" required maxlength="100">
                 <input type="text" id="address" class="full-width" placeholder="Detailed Address" required maxlength="300">
             </div>
+
             <textarea id="notes" placeholder="Additional Notes (Optional)" maxlength="500"></textarea>
+
             <button type="submit" class="primary-btn" id="placeOrderButton">Place Order</button>
             <p class="order-message" id="orderMessage"></p>
         </form>
@@ -128,6 +143,7 @@ header{flex-direction:column}
 
 <section class="products" id="products">
     <h2>Latest Products</h2>
+
     <div class="products-grid" id="productsList">
         <div class="empty">Loading products...</div>
     </div>
@@ -136,16 +152,19 @@ header{flex-direction:column}
 <div class="modal" id="authModal">
     <div class="modal-content">
         <button class="close" onclick="closeModal()">✕</button>
+
         <h2 id="modalTitle">Sign Up</h2>
 
         <form id="authForm">
             <input type="text" id="username" placeholder="Username" autocomplete="username" required maxlength="50">
             <input type="email" id="email" placeholder="Email Address" autocomplete="email" required>
             <input type="password" id="password" placeholder="Password" autocomplete="new-password" required minlength="6">
+
             <button type="submit" class="signup-btn" id="submitButton">Create Account</button>
         </form>
 
         <p class="message" id="message"></p>
+
         <p style="text-align:center;margin-top:18px;font-size:14px">
             <span id="switchText">Already have an account?</span>
             <a href="#" id="switchLink" onclick="switchMode(event)">Log In</a>
@@ -155,10 +174,10 @@ header{flex-direction:column}
 
 <footer>دكان البنات © 2026 - All Rights Reserved</footer>
 
-<!-- Supabase library -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+
 // ============================================
 // SUPABASE CONFIGURATION
 // ============================================
@@ -221,9 +240,12 @@ function updateModal() {
 
 function switchMode(event) {
     event.preventDefault();
+
     currentMode = currentMode === "signup" ? "login" : "signup";
+
     document.getElementById("message").textContent = "";
     document.getElementById("authForm").reset();
+
     updateModal();
 }
 
@@ -233,6 +255,7 @@ document.getElementById("authForm").addEventListener("submit", async event => {
     const username = document.getElementById("username").value.trim();
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
+
     const message = document.getElementById("message");
     const button = document.getElementById("submitButton");
 
@@ -242,6 +265,7 @@ document.getElementById("authForm").addEventListener("submit", async event => {
 
     try {
         if (currentMode === "signup") {
+
             if (username.length < 2) {
                 throw new Error("Username must contain at least 2 characters.");
             }
@@ -259,8 +283,11 @@ document.getElementById("authForm").addEventListener("submit", async event => {
             if (data.session) {
                 message.style.color = "#28745b";
                 message.textContent = "Account created successfully!";
+
                 await checkAccount();
+
                 setTimeout(closeModal, 1200);
+
             } else {
                 message.style.color = "#28745b";
                 message.textContent =
@@ -268,6 +295,7 @@ document.getElementById("authForm").addEventListener("submit", async event => {
             }
 
         } else {
+
             const { error } = await db.auth.signInWithPassword({
                 email,
                 password
@@ -277,12 +305,15 @@ document.getElementById("authForm").addEventListener("submit", async event => {
 
             message.style.color = "#28745b";
             message.textContent = "Logged in successfully!";
+
             await checkAccount();
+
             setTimeout(closeModal, 800);
         }
 
     } catch (error) {
         console.error("Authentication error:", error);
+
         message.style.color = "#b22";
         message.textContent = friendlyError(error.message);
 
@@ -291,17 +322,27 @@ document.getElementById("authForm").addEventListener("submit", async event => {
     }
 });
 
+// ============================================
+// ACCOUNT CHECK + OWNER BUTTON
+// ============================================
+
 async function checkAccount() {
+
     const authButtons = document.getElementById("authButtons");
     const userArea = document.getElementById("userArea");
     const usernameDisplay = document.getElementById("usernameDisplay");
+    const ownerLink = document.getElementById("ownerLink");
 
     try {
+
         const { data: { user }, error } = await db.auth.getUser();
 
         if (error || !user) {
+
             authButtons.style.display = "block";
             userArea.style.display = "none";
+            ownerLink.style.display = "none";
+
             return;
         }
 
@@ -309,26 +350,40 @@ async function checkAccount() {
 
         const { data: profile, error: profileError } = await db
             .from("profiles")
-            .select("username")
+            .select("username, role")
             .eq("id", user.id)
             .maybeSingle();
 
-        if (!profileError && profile?.username) {
+        if (profileError) throw profileError;
+
+        if (profile?.username) {
             username = profile.username;
         }
 
         authButtons.style.display = "none";
-        userArea.style.display = "block";
+
+        userArea.style.display = "flex";
+        userArea.style.alignItems = "center";
+        userArea.style.gap = "10px";
+
         usernameDisplay.textContent = "Welcome, " + username;
 
+        // Show Owner button only for owner accounts
+        ownerLink.style.display =
+            profile?.role === "owner" ? "inline-block" : "none";
+
     } catch (error) {
+
         console.error("Account check error:", error);
+
         authButtons.style.display = "block";
         userArea.style.display = "none";
+        ownerLink.style.display = "none";
     }
 }
 
 async function logout() {
+
     const { error } = await db.auth.signOut();
 
     if (error) {
@@ -348,6 +403,7 @@ db.auth.onAuthStateChange(() => {
 // ============================================
 
 function getProductImageUrl(imagePath) {
+
     if (!imagePath) return null;
 
     if (
@@ -368,10 +424,13 @@ function getProductImageUrl(imagePath) {
 }
 
 async function loadProducts() {
+
     const container = document.getElementById("productsList");
+
     container.textContent = "Loading products...";
 
     try {
+
         const { data, error } = await db
             .from("products")
             .select("*")
@@ -380,17 +439,23 @@ async function loadProducts() {
         if (error) throw error;
 
         allProducts = data || [];
+
         container.replaceChildren();
 
         if (allProducts.length === 0) {
+
             const empty = document.createElement("div");
+
             empty.className = "empty";
             empty.textContent = "No products available yet.";
+
             container.appendChild(empty);
+
             return;
         }
 
         allProducts.forEach(product => {
+
             const card = document.createElement("div");
             card.className = "product-card";
 
@@ -400,12 +465,15 @@ async function loadProducts() {
             const placeholder = document.createElement("div");
             placeholder.className = "image-placeholder";
             placeholder.textContent = "No image available";
+
             imageWrap.appendChild(placeholder);
 
             const imageUrl = getProductImageUrl(product.image);
 
             if (imageUrl) {
+
                 const image = document.createElement("img");
+
                 image.className = "product-image";
                 image.alt = product.name || "Product image";
                 image.loading = "lazy";
@@ -418,6 +486,7 @@ async function loadProducts() {
                 };
 
                 image.src = imageUrl;
+
                 imageWrap.appendChild(image);
             }
 
@@ -438,9 +507,14 @@ async function loadProducts() {
                 : "Price unavailable";
 
             if (product.old_price && Number(product.old_price) > priceValue) {
+
                 const oldPrice = document.createElement("span");
+
                 oldPrice.className = "product-old-price";
-                oldPrice.textContent = Number(product.old_price).toFixed(2) + " EGP";
+
+                oldPrice.textContent =
+                    Number(product.old_price).toFixed(2) + " EGP";
+
                 price.appendChild(oldPrice);
             }
 
@@ -451,11 +525,17 @@ async function loadProducts() {
             stockText.textContent = "Available stock: " + stock;
 
             const addButton = document.createElement("button");
+
             addButton.className = "add-cart-btn";
-            addButton.textContent = stock > 0 ? "Add to Cart" : "Out of Stock";
+
+            addButton.textContent =
+                stock > 0 ? "Add to Cart" : "Out of Stock";
+
             addButton.disabled = stock <= 0;
 
-            addButton.addEventListener("click", () => addToCart(product.id));
+            addButton.addEventListener("click", () =>
+                addToCart(product.id)
+            );
 
             card.append(
                 imageWrap,
@@ -470,11 +550,15 @@ async function loadProducts() {
         });
 
     } catch (error) {
+
         console.error("Products error:", error);
+
         container.replaceChildren();
 
         const empty = document.createElement("div");
+
         empty.className = "empty";
+
         empty.textContent =
             "Could not load products. Please try again later.";
 
@@ -487,6 +571,7 @@ async function loadProducts() {
 // ============================================
 
 function addToCart(productId) {
+
     const product = allProducts.find(
         item => Number(item.id) === Number(productId)
     );
@@ -500,13 +585,16 @@ function addToCart(productId) {
     );
 
     if (existing) {
+
         if (existing.quantity >= stock) {
             alert("You cannot add more than the available stock.");
             return;
         }
 
         existing.quantity++;
+
     } else {
+
         if (stock <= 0) {
             alert("This product is out of stock.");
             return;
@@ -525,6 +613,7 @@ function addToCart(productId) {
 }
 
 function changeQuantity(productId, amount) {
+
     const item = cart.find(
         product => Number(product.productId) === Number(productId)
     );
@@ -544,10 +633,12 @@ function changeQuantity(productId, amount) {
     }
 
     item.quantity = newQuantity;
+
     renderCart();
 }
 
 function removeFromCart(productId) {
+
     cart = cart.filter(
         item => Number(item.productId) !== Number(productId)
     );
@@ -556,6 +647,7 @@ function removeFromCart(productId) {
 }
 
 function renderCart() {
+
     const container = document.getElementById("cartItems");
     const count = document.getElementById("cartCount");
     const totalElement = document.getElementById("cartTotal");
@@ -569,19 +661,26 @@ function renderCart() {
     );
 
     count.textContent = totalQuantity;
-    totalElement.textContent = "Total: " + totalPrice.toFixed(2) + " EGP";
+
+    totalElement.textContent =
+        "Total: " + totalPrice.toFixed(2) + " EGP";
 
     container.replaceChildren();
 
     if (cart.length === 0) {
+
         const empty = document.createElement("div");
+
         empty.className = "empty";
         empty.textContent = "Your cart is empty.";
+
         container.appendChild(empty);
+
         return;
     }
 
     cart.forEach(item => {
+
         const row = document.createElement("div");
         row.className = "cart-item";
 
@@ -600,8 +699,10 @@ function renderCart() {
         controls.className = "quantity-controls";
 
         const minus = document.createElement("button");
+
         minus.textContent = "−";
         minus.type = "button";
+
         minus.addEventListener("click", () =>
             changeQuantity(item.productId, -1)
         );
@@ -610,28 +711,36 @@ function renderCart() {
         quantity.textContent = item.quantity;
 
         const plus = document.createElement("button");
+
         plus.textContent = "+";
         plus.type = "button";
+
         plus.addEventListener("click", () =>
             changeQuantity(item.productId, 1)
         );
 
         const remove = document.createElement("button");
+
         remove.textContent = "Remove";
         remove.type = "button";
         remove.className = "remove-btn";
+
         remove.addEventListener("click", () =>
             removeFromCart(item.productId)
         );
 
         controls.append(minus, quantity, plus, remove);
+
         row.append(info, controls);
+
         container.appendChild(row);
     });
 }
 
 function toggleCart() {
+
     const section = document.getElementById("cartSection");
+
     const isVisible = section.style.display === "block";
 
     section.style.display = isVisible ? "none" : "block";
@@ -649,6 +758,7 @@ function toggleCart() {
 document.getElementById("checkoutForm").addEventListener(
     "submit",
     async event => {
+
         event.preventDefault();
 
         if (cart.length === 0) {
@@ -687,17 +797,22 @@ document.getElementById("checkoutForm").addEventListener(
             address.length < 5 ||
             notes.length > 500
         ) {
+
             message.style.color = "#b22";
-            message.textContent = "Please check your order information.";
+            message.textContent =
+                "Please check your order information.";
+
             return;
         }
 
         button.disabled = true;
         button.textContent = "Sending Order...";
+
         message.style.color = "#555";
         message.textContent = "Please wait...";
 
         try {
+
             const items = cart.map(item => ({
                 productId: item.productId,
                 quantity: item.quantity
@@ -725,11 +840,13 @@ document.getElementById("checkoutForm").addEventListener(
             }
 
             message.style.color = "#28745b";
+
             message.textContent =
                 "Your order was placed successfully! Order number: " +
                 data.orderId;
 
             cart = [];
+
             renderCart();
 
             document.getElementById("checkoutForm").reset();
@@ -737,12 +854,14 @@ document.getElementById("checkoutForm").addEventListener(
             await loadProducts();
 
         } catch (error) {
+
             console.error("Order error:", error);
 
             message.style.color = "#b22";
             message.textContent = friendlyError(error.message);
 
         } finally {
+
             button.disabled = false;
             button.textContent = "Place Order";
         }
@@ -754,14 +873,17 @@ document.getElementById("checkoutForm").addEventListener(
 // ============================================
 
 function friendlyError(error) {
+
     const text = String(error || "");
 
     if (text.includes("INVALID_CUSTOMER_INFORMATION")) {
         return "Please check your name, phone number and address.";
     }
 
-    if (text.includes("INVALID_CART") ||
-        text.includes("INVALID_CART_ITEM")) {
+    if (
+        text.includes("INVALID_CART") ||
+        text.includes("INVALID_CART_ITEM")
+    ) {
         return "Your cart contains invalid items. Please refresh and try again.";
     }
 
@@ -805,5 +927,6 @@ loadProducts();
 renderCart();
 
 </script>
+
 </body>
 </html>
