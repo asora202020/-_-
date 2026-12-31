@@ -20,6 +20,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .logout-btn{background:#eee;color:#333}
 .cart-btn{background:#e5f0e9;color:#245c48;font-weight:bold}
 .owner-btn{display:none;text-decoration:none;background:#28745b;color:white;padding:11px 15px;border-radius:7px;font-weight:bold}
+.language-btn{background:#eee;color:#245c48;font-weight:bold}
+.nav-btn{background:transparent;color:#333;padding:8px}
 .hero{padding:85px 7%;background:#e5f0e9;text-align:center}
 .hero h1{font-size:38px;margin-bottom:15px;color:#245c48}
 .hero p{color:#555;font-size:18px}
@@ -39,9 +41,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .add-cart-btn{width:100%;background:#28745b;color:white;margin-top:10px}
 .add-cart-btn:disabled{background:#aaa;cursor:not-allowed}
 .empty{background:white;padding:35px;text-align:center;border-radius:12px;color:#777;grid-column:1/-1}
-.cart-section{display:none;padding:45px 7%;background:#eef4ef}
-.cart-section h2{color:#245c48;margin-bottom:20px}
-.cart-container{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 10px #0001}
+.cart-section,.orders-section{display:none;padding:45px 7%;background:#eef4ef}
+.cart-section h2,.orders-section h2{color:#245c48;margin-bottom:20px}
+.cart-container,.orders-container{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 10px #0001}
 .cart-item{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid #eee;flex-wrap:wrap}
 .cart-item-info{flex:1;min-width:130px}
 .cart-item-info h3{color:#28745b;margin-bottom:6px}
@@ -58,6 +60,13 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .full-width{grid-column:1/-1}
 .checkout-form button{width:100%;margin-top:15px}
 .order-message{margin-top:15px;text-align:center;font-size:14px}
+.order-card{border:1px solid #e5e5e5;border-radius:10px;padding:18px;margin-bottom:15px}
+.order-card-header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.order-card h3{color:#28745b;margin-bottom:8px}
+.order-meta{color:#777;font-size:14px;line-height:1.8}
+.order-status{display:inline-block;padding:7px 12px;border-radius:20px;background:#e5f0e9;color:#245c48;font-size:13px;font-weight:bold}
+.order-items{margin-top:12px;padding-top:12px;border-top:1px solid #eee;color:#555;font-size:14px;line-height:1.8}
+.refresh-btn{background:#e5f0e9;color:#245c48;margin-bottom:15px}
 footer{background:#245c48;color:white;text-align:center;padding:25px}
 .modal{display:none;position:fixed;inset:0;background:#0008;justify-content:center;align-items:center;padding:20px;z-index:10}
 .modal-content{background:white;width:100%;max-width:400px;padding:30px;border-radius:12px}
@@ -66,11 +75,15 @@ footer{background:#245c48;color:white;text-align:center;padding:25px}
 .modal-content button{width:100%;margin-top:8px}
 .modal-content .close{float:right;width:auto;background:#eee}
 .message{margin-top:15px;font-size:14px;text-align:center}
+[dir="rtl"] body{text-align:right}
+[dir="rtl"] .cart-total{text-align:left}
+[dir="rtl"] .product-old-price{margin-left:0;margin-right:8px}
+[dir="rtl"] .order-card-header{flex-direction:row}
 @media(max-width:600px){
 header{flex-direction:column}
 .hero h1{font-size:28px}
 .products{padding:35px 5%}
-.cart-section{padding:30px 5%}
+.cart-section,.orders-section{padding:30px 5%}
 .form-grid{grid-template-columns:1fr}
 .full-width{grid-column:auto}
 }
@@ -83,67 +96,75 @@ header{flex-direction:column}
     <div class="logo">دكان البنات</div>
 
     <nav>
-        <a href="#">Home</a>
-        <a href="#products">Products</a>
+        <a href="#" data-i18n="home">Home</a>
+        <a href="#products" data-i18n="products">Products</a>
 
         <button class="cart-btn" onclick="toggleCart()">
-            Cart (<span id="cartCount">0</span>)
+            <span data-i18n="cart">Cart</span> (<span id="cartCount">0</span>)
         </button>
 
+        <button class="nav-btn" id="myOrdersNav" onclick="toggleOrders()" style="display:none" data-i18n="myOrders">
+            My Orders
+        </button>
+
+        <button class="language-btn" id="languageButton" onclick="toggleLanguage()">العربية</button>
+
         <div id="authButtons">
-            <button class="login-btn" onclick="openModal('login')">Log In</button>
-            <button class="signup-btn" onclick="openModal('signup')">Sign Up</button>
+            <button class="login-btn" onclick="openModal('login')" data-i18n="login">Log In</button>
+            <button class="signup-btn" onclick="openModal('signup')" data-i18n="signup">Sign Up</button>
         </div>
 
         <div id="userArea" style="display:none;align-items:center;gap:10px;flex-wrap:wrap">
             <span id="usernameDisplay"></span>
-
-            <a id="ownerLink" class="owner-btn" href="Owner.html">
-                Owner!
-            </a>
-
-            <button class="logout-btn" onclick="logout()">Log Out</button>
+            <a id="ownerLink" class="owner-btn" href="Owner.html">Owner!</a>
+            <button class="logout-btn" onclick="logout()" data-i18n="logout">Log Out</button>
         </div>
     </nav>
 </header>
 
 <section class="hero">
-    <h1>Everything Your Home Needs</h1>
-    <p>Discover amazing kitchen and home products.</p>
+    <h1 data-i18n="heroTitle">Everything Your Home Needs</h1>
+    <p data-i18n="heroText">Discover amazing kitchen and home products.</p>
 </section>
 
 <section class="cart-section" id="cartSection">
-    <h2>Your Shopping Cart</h2>
+    <h2 data-i18n="yourCart">Your Shopping Cart</h2>
 
     <div class="cart-container">
-        <div id="cartItems">
-            <div class="empty">Your cart is empty.</div>
-        </div>
-
+        <div id="cartItems"></div>
         <div class="cart-total" id="cartTotal">Total: 0.00 EGP</div>
 
         <form class="checkout-form" id="checkoutForm">
-            <h3>Complete Your Order</h3>
+            <h3 data-i18n="completeOrder">Complete Your Order</h3>
 
             <div class="form-grid">
-                <input type="text" id="customerName" placeholder="Full Name" required maxlength="120">
-                <input type="tel" id="customerPhone" placeholder="Phone Number" required maxlength="20">
-                <input type="text" id="governorate" placeholder="Governorate" required maxlength="100">
-                <input type="text" id="area" placeholder="Area / City" required maxlength="100">
-                <input type="text" id="address" class="full-width" placeholder="Detailed Address" required maxlength="300">
+                <input type="text" id="customerName" data-i18n-placeholder="fullName" placeholder="Full Name" required maxlength="120">
+                <input type="tel" id="customerPhone" data-i18n-placeholder="phone" placeholder="Phone Number" required maxlength="20">
+                <input type="text" id="governorate" data-i18n-placeholder="governorate" placeholder="Governorate" required maxlength="100">
+                <input type="text" id="area" data-i18n-placeholder="area" placeholder="Area / City" required maxlength="100">
+                <input type="text" id="address" class="full-width" data-i18n-placeholder="address" placeholder="Detailed Address" required maxlength="300">
             </div>
 
-            <textarea id="notes" placeholder="Additional Notes (Optional)" maxlength="500"></textarea>
+            <textarea id="notes" data-i18n-placeholder="notes" placeholder="Additional Notes (Optional)" maxlength="500"></textarea>
 
-            <button type="submit" class="primary-btn" id="placeOrderButton">Place Order</button>
+            <button type="submit" class="primary-btn" id="placeOrderButton" data-i18n="placeOrder">Place Order</button>
             <p class="order-message" id="orderMessage"></p>
         </form>
     </div>
 </section>
 
-<section class="products" id="products">
-    <h2>Latest Products</h2>
+<section class="orders-section" id="ordersSection">
+    <h2 data-i18n="myOrders">My Orders</h2>
+    <div class="orders-container">
+        <button class="refresh-btn" onclick="loadMyOrders()" data-i18n="refreshOrders">Refresh Orders</button>
+        <div id="ordersList">
+            <div class="empty" data-i18n="loading">Loading...</div>
+        </div>
+    </div>
+</section>
 
+<section class="products" id="products">
+    <h2 data-i18n="latestProducts">Latest Products</h2>
     <div class="products-grid" id="productsList">
         <div class="empty">Loading products...</div>
     </div>
@@ -152,14 +173,12 @@ header{flex-direction:column}
 <div class="modal" id="authModal">
     <div class="modal-content">
         <button class="close" onclick="closeModal()">✕</button>
-
         <h2 id="modalTitle">Sign Up</h2>
 
         <form id="authForm">
-            <input type="text" id="username" placeholder="Username" autocomplete="username" required maxlength="50">
-            <input type="email" id="email" placeholder="Email Address" autocomplete="email" required>
-            <input type="password" id="password" placeholder="Password" autocomplete="new-password" required minlength="6">
-
+            <input type="text" id="username" data-i18n-placeholder="username" placeholder="Username" autocomplete="username" required maxlength="50">
+            <input type="email" id="email" data-i18n-placeholder="email" placeholder="Email Address" autocomplete="email" required>
+            <input type="password" id="password" data-i18n-placeholder="password" placeholder="Password" autocomplete="new-password" required minlength="6">
             <button type="submit" class="signup-btn" id="submitButton">Create Account</button>
         </form>
 
@@ -172,35 +191,178 @@ header{flex-direction:column}
     </div>
 </div>
 
-<footer>دكان البنات © 2026 - All Rights Reserved</footer>
+<footer data-i18n="footer">دكان البنات © 2026 - All Rights Reserved</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-
-// ============================================
-// SUPABASE CONFIGURATION
-// ============================================
-
 const SUPABASE_URL = "https://becuafpoqspaeeifvbze.supabase.co";
 const SUPABASE_KEY = "sb_publishable_QaqPAmSUQOh8fgYOOxy-6g_SEK9nfHF";
 
-const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
-// ============================================
-// GLOBAL VARIABLES
-// ============================================
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentMode = "signup";
 let allProducts = [];
 let cart = [];
+let currentLanguage = localStorage.getItem("storeLanguage") || "en";
+let currentUser = null;
 
-// ============================================
+const translations = {
+    en: {
+        home:"Home",products:"Products",cart:"Cart",myOrders:"My Orders",
+        login:"Log In",signup:"Sign Up",logout:"Log Out",
+        heroTitle:"Everything Your Home Needs",
+        heroText:"Discover amazing kitchen and home products.",
+        yourCart:"Your Shopping Cart",completeOrder:"Complete Your Order",
+        fullName:"Full Name",phone:"Phone Number",governorate:"Governorate",
+        area:"Area / City",address:"Detailed Address",
+        notes:"Additional Notes (Optional)",placeOrder:"Place Order",
+        latestProducts:"Latest Products",username:"Username",
+        email:"Email Address",password:"Password",
+        footer:"دكان البنات © 2026 - All Rights Reserved",
+        emptyCart:"Your cart is empty.",total:"Total",
+        each:"each",remove:"Remove",addCart:"Add to Cart",
+        outOfStock:"Out of Stock",stock:"Available stock",
+        noProducts:"No products available yet.",noImage:"No image available",
+        imageUnavailable:"Image unavailable",loading:"Loading...",
+        sending:"Sending Order...",pleaseWait:"Please wait...",
+        orderSuccess:"Your order was placed successfully! Order number: ",
+        loginRequired:"Please log in before placing an order.",
+        invalidInfo:"Please check your order information.",
+        myOrdersTitle:"My Orders",refreshOrders:"Refresh Orders",
+        noOrders:"You have not placed any orders yet.",
+        orderNumber:"Order",orderDate:"Date",orderTotal:"Total",
+        orderStatus:"Status",orderItems:"Items",
+        pending:"Pending",confirmed:"Confirmed",processing:"Processing",
+        delivered:"Delivered",cancelled:"Cancelled",
+        statusPending:"Pending",statusConfirmed:"Confirmed",
+        statusProcessing:"Processing",statusDelivered:"Delivered",
+        statusCancelled:"Cancelled",
+        accountCreated:"Account created successfully!",
+        checkEmail:"Account created. Please check your email to confirm your account.",
+        loggedIn:"Logged in successfully!",alreadyAccount:"Already have an account?",
+        noAccount:"Don't have an account?",createAccount:"Create Account",
+        welcomeBack:"Welcome Back",incorrectLogin:"Incorrect email or password.",
+        stockLimit:"You cannot add more than the available stock.",
+        noStock:"This product is out of stock.",
+        availableOnly:"Available stock is only ",
+        connectionError:"Connection problem. Please check your internet and try again.",
+        invalidCart:"Your cart contains invalid items. Please refresh and try again.",
+        productMissing:"One of the products is no longer available. Please refresh.",
+        insufficientStock:"There is not enough stock for one of the products. Please refresh your cart.",
+        genericError:"Something went wrong. Please try again.",
+        noUserOrders:"Please log in to view your orders.",
+        orderLoadError:"Could not load your orders. Please try again.",
+        invalidCustomer:"Please check your name, phone number and address.",
+        maxQuantity:"The maximum quantity for one product is 99.",
+        accountAlready:"This email is already registered. Please log in.",
+        passwordLength:"Your password does not meet the required length.",
+        logoutError:"Could not log out: "
+    },
+    ar: {
+        home:"الرئيسية",products:"المنتجات",cart:"السلة",myOrders:"طلباتي",
+        login:"تسجيل الدخول",signup:"إنشاء حساب",logout:"تسجيل الخروج",
+        heroTitle:"كل ما يحتاجه منزلك",
+        heroText:"اكتشف منتجات رائعة للمطبخ والمنزل.",
+        yourCart:"سلة المشتريات",completeOrder:"إتمام الطلب",
+        fullName:"الاسم بالكامل",phone:"رقم الهاتف",governorate:"المحافظة",
+        area:"المنطقة / المدينة",address:"العنوان بالتفصيل",
+        notes:"ملاحظات إضافية (اختياري)",placeOrder:"تأكيد الطلب",
+        latestProducts:"أحدث المنتجات",username:"اسم المستخدم",
+        email:"البريد الإلكتروني",password:"كلمة المرور",
+        footer:"دكان البنات © 2026 - جميع الحقوق محفوظة",
+        emptyCart:"سلة المشتريات فارغة.",total:"الإجمالي",
+        each:"للقطعة",remove:"حذف",addCart:"أضف إلى السلة",
+        outOfStock:"غير متوفر",stock:"الكمية المتاحة",
+        noProducts:"لا توجد منتجات متاحة حاليًا.",noImage:"لا توجد صورة",
+        imageUnavailable:"الصورة غير متاحة",loading:"جاري التحميل...",
+        sending:"جاري إرسال الطلب...",pleaseWait:"برجاء الانتظار...",
+        orderSuccess:"تم إرسال طلبك بنجاح! رقم الطلب: ",
+        loginRequired:"من فضلك سجل الدخول قبل تأكيد الطلب.",
+        invalidInfo:"من فضلك راجع بيانات الطلب.",
+        myOrdersTitle:"طلباتي",refreshOrders:"تحديث الطلبات",
+        noOrders:"لم تقم بعمل أي طلبات حتى الآن.",
+        orderNumber:"الطلب",orderDate:"التاريخ",orderTotal:"الإجمالي",
+        orderStatus:"الحالة",orderItems:"المنتجات",
+        pending:"قيد الانتظار",confirmed:"تم التأكيد",processing:"قيد التجهيز",
+        delivered:"تم التسليم",cancelled:"ملغي",
+        statusPending:"قيد الانتظار",statusConfirmed:"تم التأكيد",
+        statusProcessing:"قيد التجهيز",statusDelivered:"تم التسليم",
+        statusCancelled:"ملغي",
+        accountCreated:"تم إنشاء الحساب بنجاح!",
+        checkEmail:"تم إنشاء الحساب. يرجى تأكيد بريدك الإلكتروني.",
+        loggedIn:"تم تسجيل الدخول بنجاح!",alreadyAccount:"لديك حساب بالفعل؟",
+        noAccount:"ليس لديك حساب؟",createAccount:"إنشاء حساب",
+        welcomeBack:"مرحبًا بعودتك",incorrectLogin:"البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+        stockLimit:"لا يمكنك إضافة كمية أكبر من المتاح.",
+        noStock:"هذا المنتج غير متوفر حاليًا.",
+        availableOnly:"الكمية المتاحة هي ",
+        connectionError:"مشكلة في الاتصال. تحقق من الإنترنت وحاول مرة أخرى.",
+        invalidCart:"السلة تحتوي على بيانات غير صحيحة. حدّث الصفحة وحاول مرة أخرى.",
+        productMissing:"أحد المنتجات لم يعد متاحًا. حدّث الصفحة.",
+        insufficientStock:"الكمية المطلوبة غير متوفرة. حدّث السلة.",
+        genericError:"حدث خطأ. حاول مرة أخرى.",
+        noUserOrders:"سجل الدخول لعرض طلباتك.",
+        orderLoadError:"تعذر تحميل الطلبات. حاول مرة أخرى.",
+        invalidCustomer:"راجع الاسم ورقم الهاتف والعنوان.",
+        maxQuantity:"الحد الأقصى لكمية المنتج الواحد هو 99.",
+        accountAlready:"هذا البريد مسجل بالفعل. سجل الدخول.",
+        passwordLength:"كلمة المرور لا تحقق الطول المطلوب.",
+        logoutError:"تعذر تسجيل الخروج: "
+    }
+};
+
+function t(key) {
+    return translations[currentLanguage][key] || translations.en[key] || key;
+}
+
+function setLanguage(language) {
+    currentLanguage = language === "ar" ? "ar" : "en";
+    localStorage.setItem("storeLanguage", currentLanguage);
+
+    document.documentElement.lang = currentLanguage;
+    document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        if (translations[currentLanguage][key]) {
+            element.textContent = t(key);
+        }
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        element.placeholder = t(element.dataset.i18nPlaceholder);
+    });
+
+    document.getElementById("languageButton").textContent =
+        currentLanguage === "ar" ? "English" : "العربية";
+
+    updateModal();
+    renderCart();
+
+    if (allProducts.length) renderProducts();
+    if (currentUser) renderUsername();
+
+    const orderMessage = document.getElementById("orderMessage");
+    if (orderMessage.dataset.key) {
+        orderMessage.textContent = t(orderMessage.dataset.key);
+    }
+
+    const authMessage = document.getElementById("message");
+    if (authMessage.dataset.key) {
+        authMessage.textContent = t(authMessage.dataset.key);
+    }
+
+    if (document.getElementById("ordersSection").style.display === "block") {
+        loadMyOrders();
+    }
+}
+
+function toggleLanguage() {
+    setLanguage(currentLanguage === "en" ? "ar" : "en");
+}
+
 // AUTHENTICATION
-// ============================================
 
 function openModal(mode) {
     currentMode = mode;
@@ -211,6 +373,7 @@ function openModal(mode) {
 function closeModal() {
     document.getElementById("authModal").style.display = "none";
     document.getElementById("message").textContent = "";
+    document.getElementById("message").dataset.key = "";
     document.getElementById("authForm").reset();
 }
 
@@ -218,7 +381,7 @@ function updateModal() {
     const signup = currentMode === "signup";
 
     document.getElementById("modalTitle").textContent =
-        signup ? "Create Account" : "Welcome Back";
+        signup ? t("createAccount") : t("welcomeBack");
 
     document.getElementById("username").style.display =
         signup ? "block" : "none";
@@ -226,13 +389,13 @@ function updateModal() {
     document.getElementById("username").required = signup;
 
     document.getElementById("submitButton").textContent =
-        signup ? "Create Account" : "Log In";
+        signup ? t("createAccount") : t("login");
 
     document.getElementById("switchText").textContent =
-        signup ? "Already have an account?" : "Don't have an account?";
+        signup ? t("alreadyAccount") : t("noAccount");
 
     document.getElementById("switchLink").textContent =
-        signup ? "Log In" : "Sign Up";
+        signup ? t("login") : t("signup");
 
     document.getElementById("password").autocomplete =
         signup ? "new-password" : "current-password";
@@ -240,12 +403,10 @@ function updateModal() {
 
 function switchMode(event) {
     event.preventDefault();
-
     currentMode = currentMode === "signup" ? "login" : "signup";
-
     document.getElementById("message").textContent = "";
+    document.getElementById("message").dataset.key = "";
     document.getElementById("authForm").reset();
-
     updateModal();
 }
 
@@ -255,17 +416,15 @@ document.getElementById("authForm").addEventListener("submit", async event => {
     const username = document.getElementById("username").value.trim();
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
-
     const message = document.getElementById("message");
     const button = document.getElementById("submitButton");
 
     button.disabled = true;
     message.style.color = "#555";
-    message.textContent = "Please wait...";
+    message.textContent = t("pleaseWait");
 
     try {
         if (currentMode === "signup") {
-
             if (username.length < 2) {
                 throw new Error("Username must contain at least 2 characters.");
             }
@@ -273,80 +432,70 @@ document.getElementById("authForm").addEventListener("submit", async event => {
             const { data, error } = await db.auth.signUp({
                 email,
                 password,
-                options: {
-                    data: { username }
-                }
+                options: { data: { username } }
             });
 
             if (error) throw error;
 
             if (data.session) {
                 message.style.color = "#28745b";
-                message.textContent = "Account created successfully!";
-
+                message.textContent = t("accountCreated");
                 await checkAccount();
-
                 setTimeout(closeModal, 1200);
-
             } else {
                 message.style.color = "#28745b";
-                message.textContent =
-                    "Account created. Please check your email to confirm your account.";
+                message.textContent = t("checkEmail");
             }
-
         } else {
-
-            const { error } = await db.auth.signInWithPassword({
-                email,
-                password
-            });
-
+            const { error } = await db.auth.signInWithPassword({ email, password });
             if (error) throw error;
 
             message.style.color = "#28745b";
-            message.textContent = "Logged in successfully!";
+            message.textContent = t("loggedIn");
 
             await checkAccount();
-
             setTimeout(closeModal, 800);
         }
-
     } catch (error) {
         console.error("Authentication error:", error);
-
         message.style.color = "#b22";
         message.textContent = friendlyError(error.message);
-
     } finally {
         button.disabled = false;
     }
 });
 
-// ============================================
-// ACCOUNT CHECK + OWNER BUTTON
-// ============================================
+// ACCOUNT + OWNER
+
+function renderUsername() {
+    if (currentUser) {
+        const name = currentUser.profile?.username ||
+            currentUser.user.user_metadata?.username ||
+            currentUser.user.email;
+
+        document.getElementById("usernameDisplay").textContent =
+            (currentLanguage === "ar" ? "مرحبًا، " : "Welcome, ") + name;
+    }
+}
 
 async function checkAccount() {
-
     const authButtons = document.getElementById("authButtons");
     const userArea = document.getElementById("userArea");
-    const usernameDisplay = document.getElementById("usernameDisplay");
     const ownerLink = document.getElementById("ownerLink");
+    const myOrdersNav = document.getElementById("myOrdersNav");
 
     try {
-
         const { data: { user }, error } = await db.auth.getUser();
 
         if (error || !user) {
-
+            currentUser = null;
             authButtons.style.display = "block";
             userArea.style.display = "none";
             ownerLink.style.display = "none";
-
+            myOrdersNav.style.display = "none";
+            document.getElementById("ordersSection").style.display = "none";
             return;
         }
-
-        let username = user.user_metadata?.username || user.email;
 
         const { data: profile, error: profileError } = await db
             .from("profiles")
@@ -356,41 +505,37 @@ async function checkAccount() {
 
         if (profileError) throw profileError;
 
-        if (profile?.username) {
-            username = profile.username;
-        }
+        currentUser = { user, profile };
 
         authButtons.style.display = "none";
-
         userArea.style.display = "flex";
         userArea.style.alignItems = "center";
         userArea.style.gap = "10px";
 
-        usernameDisplay.textContent = "Welcome, " + username;
-
-        // Show Owner button only for owner accounts
         ownerLink.style.display =
             profile?.role === "owner" ? "inline-block" : "none";
 
+        myOrdersNav.style.display = "inline-block";
+        renderUsername();
+
     } catch (error) {
-
         console.error("Account check error:", error);
-
         authButtons.style.display = "block";
         userArea.style.display = "none";
         ownerLink.style.display = "none";
+        myOrdersNav.style.display = "none";
     }
 }
 
 async function logout() {
-
     const { error } = await db.auth.signOut();
 
     if (error) {
-        alert("Could not log out: " + error.message);
+        alert(t("logoutError") + error.message);
         return;
     }
 
+    currentUser = null;
     await checkAccount();
 }
 
@@ -398,39 +543,105 @@ db.auth.onAuthStateChange(() => {
     checkAccount();
 });
 
-// ============================================
 // PRODUCTS
-// ============================================
 
 function getProductImageUrl(imagePath) {
-
     if (!imagePath) return null;
 
     if (
         imagePath.startsWith("https://") ||
         imagePath.startsWith("http://") ||
         imagePath.startsWith("data:")
-    ) {
-        return imagePath;
-    }
+    ) return imagePath;
 
     const cleanPath = imagePath.replace(/^\/+/, "");
-
-    const { data } = db.storage
-        .from("products")
-        .getPublicUrl(cleanPath);
-
+    const { data } = db.storage.from("products").getPublicUrl(cleanPath);
     return data.publicUrl;
 }
 
-async function loadProducts() {
-
+function renderProducts() {
     const container = document.getElementById("productsList");
+    container.replaceChildren();
 
-    container.textContent = "Loading products...";
+    if (!allProducts.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = t("noProducts");
+        container.appendChild(empty);
+        return;
+    }
+
+    allProducts.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        const imageWrap = document.createElement("div");
+        imageWrap.className = "product-image-wrap";
+
+        const placeholder = document.createElement("div");
+        placeholder.className = "image-placeholder";
+        placeholder.textContent = t("noImage");
+        imageWrap.appendChild(placeholder);
+
+        const imageUrl = getProductImageUrl(product.image);
+
+        if (imageUrl) {
+            const image = document.createElement("img");
+            image.className = "product-image";
+            image.alt = product.name || "Product image";
+            image.loading = "lazy";
+            image.onload = () => placeholder.remove();
+            image.onerror = () => {
+                image.remove();
+                placeholder.textContent = t("imageUnavailable");
+            };
+            image.src = imageUrl;
+            imageWrap.appendChild(image);
+        }
+
+        const name = document.createElement("h3");
+        name.textContent = product.name || "Unnamed Product";
+
+        const description = document.createElement("p");
+        description.className = "product-description";
+        description.textContent = product.description || "";
+
+        const price = document.createElement("div");
+        price.className = "product-price";
+
+        const priceValue = Number(product.price);
+        price.textContent = Number.isFinite(priceValue)
+            ? priceValue.toFixed(2) + " EGP"
+            : "Price unavailable";
+
+        if (product.old_price && Number(product.old_price) > priceValue) {
+            const oldPrice = document.createElement("span");
+            oldPrice.className = "product-old-price";
+            oldPrice.textContent = Number(product.old_price).toFixed(2) + " EGP";
+            price.appendChild(oldPrice);
+        }
+
+        const stock = Number(product.stock) || 0;
+        const stockText = document.createElement("p");
+        stockText.className = "product-stock";
+        stockText.textContent = t("stock") + ": " + stock;
+
+        const addButton = document.createElement("button");
+        addButton.className = "add-cart-btn";
+        addButton.textContent = stock > 0 ? t("addCart") : t("outOfStock");
+        addButton.disabled = stock <= 0;
+        addButton.addEventListener("click", () => addToCart(product.id));
+
+        card.append(imageWrap, name, description, price, stockText, addButton);
+        container.appendChild(card);
+    });
+}
+
+async function loadProducts() {
+    const container = document.getElementById("productsList");
+    container.textContent = t("loading");
 
     try {
-
         const { data, error } = await db
             .from("products")
             .select("*")
@@ -439,139 +650,22 @@ async function loadProducts() {
         if (error) throw error;
 
         allProducts = data || [];
-
-        container.replaceChildren();
-
-        if (allProducts.length === 0) {
-
-            const empty = document.createElement("div");
-
-            empty.className = "empty";
-            empty.textContent = "No products available yet.";
-
-            container.appendChild(empty);
-
-            return;
-        }
-
-        allProducts.forEach(product => {
-
-            const card = document.createElement("div");
-            card.className = "product-card";
-
-            const imageWrap = document.createElement("div");
-            imageWrap.className = "product-image-wrap";
-
-            const placeholder = document.createElement("div");
-            placeholder.className = "image-placeholder";
-            placeholder.textContent = "No image available";
-
-            imageWrap.appendChild(placeholder);
-
-            const imageUrl = getProductImageUrl(product.image);
-
-            if (imageUrl) {
-
-                const image = document.createElement("img");
-
-                image.className = "product-image";
-                image.alt = product.name || "Product image";
-                image.loading = "lazy";
-
-                image.onload = () => placeholder.remove();
-
-                image.onerror = () => {
-                    image.remove();
-                    placeholder.textContent = "Image unavailable";
-                };
-
-                image.src = imageUrl;
-
-                imageWrap.appendChild(image);
-            }
-
-            const name = document.createElement("h3");
-            name.textContent = product.name || "Unnamed Product";
-
-            const description = document.createElement("p");
-            description.className = "product-description";
-            description.textContent = product.description || "";
-
-            const price = document.createElement("div");
-            price.className = "product-price";
-
-            const priceValue = Number(product.price);
-
-            price.textContent = Number.isFinite(priceValue)
-                ? priceValue.toFixed(2) + " EGP"
-                : "Price unavailable";
-
-            if (product.old_price && Number(product.old_price) > priceValue) {
-
-                const oldPrice = document.createElement("span");
-
-                oldPrice.className = "product-old-price";
-
-                oldPrice.textContent =
-                    Number(product.old_price).toFixed(2) + " EGP";
-
-                price.appendChild(oldPrice);
-            }
-
-            const stock = Number(product.stock) || 0;
-
-            const stockText = document.createElement("p");
-            stockText.className = "product-stock";
-            stockText.textContent = "Available stock: " + stock;
-
-            const addButton = document.createElement("button");
-
-            addButton.className = "add-cart-btn";
-
-            addButton.textContent =
-                stock > 0 ? "Add to Cart" : "Out of Stock";
-
-            addButton.disabled = stock <= 0;
-
-            addButton.addEventListener("click", () =>
-                addToCart(product.id)
-            );
-
-            card.append(
-                imageWrap,
-                name,
-                description,
-                price,
-                stockText,
-                addButton
-            );
-
-            container.appendChild(card);
-        });
+        renderProducts();
 
     } catch (error) {
-
         console.error("Products error:", error);
-
         container.replaceChildren();
 
         const empty = document.createElement("div");
-
         empty.className = "empty";
-
-        empty.textContent =
-            "Could not load products. Please try again later.";
-
+        empty.textContent = "Could not load products. Please try again later.";
         container.appendChild(empty);
     }
 }
 
-// ============================================
 // SHOPPING CART
-// ============================================
 
 function addToCart(productId) {
-
     const product = allProducts.find(
         item => Number(item.id) === Number(productId)
     );
@@ -585,18 +679,14 @@ function addToCart(productId) {
     );
 
     if (existing) {
-
         if (existing.quantity >= stock) {
-            alert("You cannot add more than the available stock.");
+            alert(t("stockLimit"));
             return;
         }
-
         existing.quantity++;
-
     } else {
-
         if (stock <= 0) {
-            alert("This product is out of stock.");
+            alert(t("noStock"));
             return;
         }
 
@@ -613,7 +703,6 @@ function addToCart(productId) {
 }
 
 function changeQuantity(productId, amount) {
-
     const item = cart.find(
         product => Number(product.productId) === Number(productId)
     );
@@ -628,59 +717,46 @@ function changeQuantity(productId, amount) {
     }
 
     if (newQuantity > item.stock) {
-        alert("Available stock is only " + item.stock + ".");
+        alert(t("availableOnly") + item.stock);
         return;
     }
 
     item.quantity = newQuantity;
-
     renderCart();
 }
 
 function removeFromCart(productId) {
-
     cart = cart.filter(
         item => Number(item.productId) !== Number(productId)
     );
-
     renderCart();
 }
 
 function renderCart() {
-
     const container = document.getElementById("cartItems");
     const count = document.getElementById("cartCount");
     const totalElement = document.getElementById("cartTotal");
 
-    const totalQuantity = cart.reduce(
-        (sum, item) => sum + item.quantity, 0
-    );
-
+    const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
     const totalPrice = cart.reduce(
         (sum, item) => sum + item.price * item.quantity, 0
     );
 
     count.textContent = totalQuantity;
-
     totalElement.textContent =
-        "Total: " + totalPrice.toFixed(2) + " EGP";
+        t("total") + ": " + totalPrice.toFixed(2) + " EGP";
 
     container.replaceChildren();
 
     if (cart.length === 0) {
-
         const empty = document.createElement("div");
-
         empty.className = "empty";
-        empty.textContent = "Your cart is empty.";
-
+        empty.textContent = t("emptyCart");
         container.appendChild(empty);
-
         return;
     }
 
     cart.forEach(item => {
-
         const row = document.createElement("div");
         row.className = "cart-item";
 
@@ -691,7 +767,8 @@ function renderCart() {
         name.textContent = item.name;
 
         const price = document.createElement("p");
-        price.textContent = item.price.toFixed(2) + " EGP each";
+        price.textContent =
+            item.price.toFixed(2) + " EGP " + t("each");
 
         info.append(name, price);
 
@@ -699,10 +776,8 @@ function renderCart() {
         controls.className = "quantity-controls";
 
         const minus = document.createElement("button");
-
         minus.textContent = "−";
         minus.type = "button";
-
         minus.addEventListener("click", () =>
             changeQuantity(item.productId, -1)
         );
@@ -711,38 +786,33 @@ function renderCart() {
         quantity.textContent = item.quantity;
 
         const plus = document.createElement("button");
-
         plus.textContent = "+";
         plus.type = "button";
-
         plus.addEventListener("click", () =>
             changeQuantity(item.productId, 1)
         );
 
         const remove = document.createElement("button");
-
-        remove.textContent = "Remove";
+        remove.textContent = t("remove");
         remove.type = "button";
         remove.className = "remove-btn";
-
         remove.addEventListener("click", () =>
             removeFromCart(item.productId)
         );
 
         controls.append(minus, quantity, plus, remove);
-
         row.append(info, controls);
-
         container.appendChild(row);
     });
 }
 
 function toggleCart() {
-
     const section = document.getElementById("cartSection");
+    const ordersSection = document.getElementById("ordersSection");
+
+    ordersSection.style.display = "none";
 
     const isVisible = section.style.display === "block";
-
     section.style.display = isVisible ? "none" : "block";
 
     if (!isVisible) {
@@ -751,181 +821,285 @@ function toggleCart() {
     }
 }
 
-// ============================================
-// CHECKOUT / CREATE ORDER
-// ============================================
+// CHECKOUT
 
-document.getElementById("checkoutForm").addEventListener(
-    "submit",
-    async event => {
+document.getElementById("checkoutForm").addEventListener("submit", async event => {
+    event.preventDefault();
 
-        event.preventDefault();
+    const message = document.getElementById("orderMessage");
+    const button = document.getElementById("placeOrderButton");
 
-        if (cart.length === 0) {
-            alert("Your cart is empty.");
+    if (cart.length === 0) {
+        message.style.color = "#b22";
+        message.textContent = t("emptyCart");
+        return;
+    }
+
+    const { data: { user }, error: userError } = await db.auth.getUser();
+
+    if (userError || !user) {
+        message.style.color = "#b22";
+        message.textContent = t("loginRequired");
+        openModal("login");
+        return;
+    }
+
+    const customerName = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const governorate = document.getElementById("governorate").value.trim();
+    const area = document.getElementById("area").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const notes = document.getElementById("notes").value.trim();
+
+    if (
+        customerName.length < 2 ||
+        phone.length < 7 ||
+        phone.length > 20 ||
+        !/^[0-9+\s()-]+$/.test(phone) ||
+        governorate.length < 2 ||
+        area.length < 2 ||
+        address.length < 5 ||
+        notes.length > 500
+    ) {
+        message.style.color = "#b22";
+        message.textContent = t("invalidInfo");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = t("sending");
+    message.style.color = "#555";
+    message.textContent = t("pleaseWait");
+
+    try {
+        const items = cart.map(item => ({
+            productId: item.productId,
+            quantity: item.quantity
+        }));
+
+        const { data, error } = await db.rpc("create_customer_order", {
+            p_customer_name: customerName,
+            p_phone: phone,
+            p_governorate: governorate,
+            p_area: area,
+            p_address: address,
+            p_notes: notes,
+            p_items: items
+        });
+
+        if (error) throw error;
+
+        if (!data || data.success !== true) {
+            throw new Error(data?.message || "Could not place your order.");
+        }
+
+        message.style.color = "#28745b";
+        message.textContent = t("orderSuccess") + data.orderId;
+
+        cart = [];
+        renderCart();
+        document.getElementById("checkoutForm").reset();
+
+        await loadProducts();
+        await loadMyOrders();
+
+    } catch (error) {
+        console.error("Order error:", error);
+        message.style.color = "#b22";
+        message.textContent = friendlyError(error.message);
+    } finally {
+        button.disabled = false;
+        button.textContent = t("placeOrder");
+    }
+});
+
+// MY ORDERS
+
+function toggleOrders() {
+    const section = document.getElementById("ordersSection");
+    const cartSection = document.getElementById("cartSection");
+
+    cartSection.style.display = "none";
+
+    const isVisible = section.style.display === "block";
+    section.style.display = isVisible ? "none" : "block";
+
+    if (!isVisible) {
+        loadMyOrders();
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+}
+
+function formatOrderStatus(status) {
+    const value = String(status || "Pending").toLowerCase();
+
+    const keys = {
+        pending:"pending",
+        confirmed:"confirmed",
+        processing:"processing",
+        delivered:"delivered",
+        cancelled:"cancelled"
+    };
+
+    return t(keys[value] || "pending");
+}
+
+function safeDate(value) {
+    if (!value) return "—";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return date.toLocaleString(currentLanguage === "ar" ? "ar-EG" : "en-US");
+}
+
+async function loadMyOrders() {
+    const container = document.getElementById("ordersList");
+    container.textContent = t("loading");
+
+    try {
+        const { data: { user }, error: userError } = await db.auth.getUser();
+
+        if (userError || !user) {
+            container.textContent = t("noUserOrders");
             return;
         }
 
-        const button = document.getElementById("placeOrderButton");
-        const message = document.getElementById("orderMessage");
+        const { data: orders, error } = await db
+            .from("orders")
+            .select("*")
+            .eq("user_id", user.id)
+            .order("created_at", { ascending: false });
 
-        const customerName =
-            document.getElementById("customerName").value.trim();
+        if (error) throw error;
 
-        const phone =
-            document.getElementById("customerPhone").value.trim();
+        container.replaceChildren();
 
-        const governorate =
-            document.getElementById("governorate").value.trim();
-
-        const area =
-            document.getElementById("area").value.trim();
-
-        const address =
-            document.getElementById("address").value.trim();
-
-        const notes =
-            document.getElementById("notes").value.trim();
-
-        if (
-            customerName.length < 2 ||
-            phone.length < 7 ||
-            phone.length > 20 ||
-            !/^[0-9+\s()-]+$/.test(phone) ||
-            governorate.length < 2 ||
-            area.length < 2 ||
-            address.length < 5 ||
-            notes.length > 500
-        ) {
-
-            message.style.color = "#b22";
-            message.textContent =
-                "Please check your order information.";
-
+        if (!orders || orders.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "empty";
+            empty.textContent = t("noOrders");
+            container.appendChild(empty);
             return;
         }
 
-        button.disabled = true;
-        button.textContent = "Sending Order...";
+        const orderIds = orders.map(order => order.id);
 
-        message.style.color = "#555";
-        message.textContent = "Please wait...";
+        let orderItems = [];
 
-        try {
+        if (orderIds.length > 0) {
+            const { data: items, error: itemsError } = await db
+                .from("order_items")
+                .select("*")
+                .in("order_id", orderIds);
 
-            const items = cart.map(item => ({
-                productId: item.productId,
-                quantity: item.quantity
-            }));
+            if (itemsError) {
+                console.warn("Could not load order items:", itemsError);
+            } else {
+                orderItems = items || [];
+            }
+        }
 
-            const { data, error } = await db.rpc(
-                "create_customer_order",
-                {
-                    p_customer_name: customerName,
-                    p_phone: phone,
-                    p_governorate: governorate,
-                    p_area: area,
-                    p_address: address,
-                    p_notes: notes,
-                    p_items: items
-                }
+        orders.forEach(order => {
+            const card = document.createElement("div");
+            card.className = "order-card";
+
+            const header = document.createElement("div");
+            header.className = "order-card-header";
+
+            const title = document.createElement("h3");
+            title.textContent = t("orderNumber") + " #" + order.id;
+
+            const status = document.createElement("span");
+            status.className = "order-status";
+            status.textContent = formatOrderStatus(order.status);
+
+            header.append(title, status);
+
+            const meta = document.createElement("div");
+            meta.className = "order-meta";
+
+            const date = document.createElement("div");
+            date.textContent = t("orderDate") + ": " + safeDate(order.created_at);
+
+            const total = document.createElement("div");
+            const totalValue = Number(
+                order.total ?? order.total_amount ?? order.grand_total ?? 0
             );
 
-            if (error) throw error;
+            total.textContent = t("orderTotal") + ": " +
+                (Number.isFinite(totalValue) ? totalValue.toFixed(2) : "0.00") +
+                " EGP";
 
-            if (!data || data.success !== true) {
-                throw new Error(
-                    data?.message || "Could not place your order."
-                );
+            meta.append(date, total);
+
+            const itemsBox = document.createElement("div");
+            itemsBox.className = "order-items";
+
+            const heading = document.createElement("strong");
+            heading.textContent = t("orderItems") + ":";
+            itemsBox.appendChild(heading);
+
+            const thisOrderItems = orderItems.filter(
+                item => String(item.order_id) === String(order.id)
+            );
+
+            if (thisOrderItems.length) {
+                thisOrderItems.forEach(item => {
+                    const line = document.createElement("div");
+                    const itemName =
+                        item.product_name || item.name || item.product_title || "Product";
+                    const quantity = Number(item.quantity) || 1;
+                    const itemPrice = Number(item.price ?? item.unit_price ?? 0);
+
+                    line.textContent = itemName + " × " + quantity +
+                        " — " + itemPrice.toFixed(2) + " EGP";
+
+                    itemsBox.appendChild(line);
+                });
+            } else {
+                const line = document.createElement("div");
+                line.textContent = "—";
+                itemsBox.appendChild(line);
             }
 
-            message.style.color = "#28745b";
+            card.append(header, meta, itemsBox);
+            container.appendChild(card);
+        });
 
-            message.textContent =
-                "Your order was placed successfully! Order number: " +
-                data.orderId;
-
-            cart = [];
-
-            renderCart();
-
-            document.getElementById("checkoutForm").reset();
-
-            await loadProducts();
-
-        } catch (error) {
-
-            console.error("Order error:", error);
-
-            message.style.color = "#b22";
-            message.textContent = friendlyError(error.message);
-
-        } finally {
-
-            button.disabled = false;
-            button.textContent = "Place Order";
-        }
+    } catch (error) {
+        console.error("My orders error:", error);
+        container.textContent = t("orderLoadError");
     }
-);
+}
 
-// ============================================
-// ERROR MESSAGES
-// ============================================
+// ERRORS
 
 function friendlyError(error) {
-
     const text = String(error || "");
 
-    if (text.includes("INVALID_CUSTOMER_INFORMATION")) {
-        return "Please check your name, phone number and address.";
-    }
+    if (text.includes("INVALID_CUSTOMER_INFORMATION")) return t("invalidCustomer");
 
     if (
         text.includes("INVALID_CART") ||
         text.includes("INVALID_CART_ITEM")
-    ) {
-        return "Your cart contains invalid items. Please refresh and try again.";
-    }
+    ) return t("invalidCart");
 
-    if (text.includes("PRODUCT_NOT_FOUND")) {
-        return "One of the products is no longer available. Please refresh.";
-    }
+    if (text.includes("PRODUCT_NOT_FOUND")) return t("productMissing");
+    if (text.includes("INSUFFICIENT_STOCK")) return t("insufficientStock");
+    if (text.includes("MAXIMUM_QUANTITY_EXCEEDED")) return t("maxQuantity");
+    if (text.includes("Invalid login credentials")) return t("incorrectLogin");
+    if (text.includes("User already registered")) return t("accountAlready");
+    if (text.includes("Password should be")) return t("passwordLength");
+    if (text.includes("Failed to fetch")) return t("connectionError");
 
-    if (text.includes("INSUFFICIENT_STOCK")) {
-        return "There is not enough stock for one of the products. Please refresh your cart.";
-    }
-
-    if (text.includes("MAXIMUM_QUANTITY_EXCEEDED")) {
-        return "The maximum quantity for one product is 99.";
-    }
-
-    if (text.includes("Invalid login credentials")) {
-        return "Incorrect email or password.";
-    }
-
-    if (text.includes("User already registered")) {
-        return "This email is already registered. Please log in.";
-    }
-
-    if (text.includes("Password should be")) {
-        return "Your password does not meet the required length.";
-    }
-
-    if (text.includes("Failed to fetch")) {
-        return "Connection problem. Please check your internet and try again.";
-    }
-
-    return text || "Something went wrong. Please try again.";
+    return text || t("genericError");
 }
 
-// ============================================
 // STARTUP
-// ============================================
 
+setLanguage(currentLanguage);
 checkAccount();
 loadProducts();
 renderCart();
-
 </script>
 
 </body>
