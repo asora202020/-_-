@@ -703,3 +703,970 @@ const words = {
     dashboardTitle:"Dukan Elbnat | Dashboard"
   }
 };
+let currentLanguage = localStorage.getItem("ownerLanguage") || "ar";
+
+if (currentLanguage !== "ar" && currentLanguage !== "en") {
+  currentLanguage = "ar";
+}
+
+function t(key) {
+  return words[currentLanguage]?.[key] ?? words.ar[key] ?? key;
+}
+
+function translateStatic() {
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    if (words[currentLanguage]?.[key]) {
+      element.textContent = t(key);
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+    const key = element.dataset.i18nPlaceholder;
+    if (words[currentLanguage]?.[key]) {
+      element.placeholder = t(key);
+    }
+  });
+
+  const languageButton = $("languageBtn");
+  if (languageButton) {
+    languageButton.textContent =
+      currentLanguage === "ar" ? "English" : "العربية";
+  }
+}
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "ar" ? "en" : "ar";
+  localStorage.setItem("ownerLanguage", currentLanguage);
+  translateStatic();
+  refresh();
+}
+
+const statuses = {
+  pending: "pending",
+  processing: "processing",
+  shipped: "shipped",
+  delivered: "delivered",
+  cancelled: "cancelled"
+};
+
+function notify(message, type = "success") {
+  const notification = $("notification");
+
+  if (!notification) {
+    alert(message);
+    return;
+  }
+
+  notification.textContent = message;
+  notification.className = "notification " + type;
+  notification.classList.add("show");
+
+  clearTimeout(notification.timer);
+
+  notification.timer = setTimeout(() => {
+    notification.classList.remove("show");
+  }, 3000);
+}
+
+function showError(error) {
+  console.error(error);
+
+  const message =
+    error?.message ||
+    (currentLanguage === "ar"
+      ? "حدث خطأ غير متوقع."
+      : "An unexpected error occurred.");
+
+  notify(message, "error");
+}
+
+function imageUrl(path) {
+  if (!path) return "";
+
+  if (
+    path.startsWith("http://") ||
+    path.startsWith("https://") ||
+    path.startsWith("data:")
+  ) {
+    return path;
+  }
+
+  const { data } = db.storage.from("products").getPublicUrl(path);
+  return data?.publicUrl || "";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+function formatPrice(value) {
+  return Number(value || 0).toLocaleString(
+    currentLanguage === "ar" ? "ar-EG" : "en-US"
+  );
+}
+
+/* =========================
+   OWNER CHECK
+========================= */
+
+async function checkOwner() {
+  let authResult;
+
+  try {
+    authResult = await withTimeout(db.auth.getUser(), 15000);
+  } catch (error) {
+    throw new Error(
+      "تعذر الاتصال بنظام تسجيل الدخول: " + error.message
+    );
+  }
+
+  const user = authResult.data?.user;
+
+  if (authResult.error || !user) {
+    location.replace("index.html");
+    return false;
+  }
+
+  let profileResult;
+
+  try {
+    profileResult = await withTimeout(
+      db.from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .single(),
+      15000
+    );
+  } catch (error) {
+    throw new Error(
+      "تعذر التحقق من صلاحيات الحساب: " + error.message
+    );
+  }
+
+  if (
+    profileResult.error ||
+    !profileResult.data ||
+    profileResult.data.role !== "owner"
+  ) {
+    document.body.innerHTML = `
+      <div style="text-align:center;padding:80px 20px;font-family:Arial;direction:rtl">
+        <h2>${t("noPermission")}</h2>
+        <button onclick="location.href='index.html'">
+          الرجوع للمتجر
+        </button>
+      </div>
+    `;
+    return false;
+  }
+
+  return true;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+async function loadDashboard() {
+  const [ordersResult, productsResult] = await Promise.all([
+    withTimeout(
+      db.from("orders").select("id,total,status,created_at"),
+      15000
+    ),
+    withTimeout(
+      db.from("products").select("id,stock"),
+      15000
+    )
+  ]);
+
+  if (ordersResult.error) throw ordersResult.error;
+  if (productsResult.error) throw productsResult.error;
+
+  const orders = ordersResult.data || [];
+  const products = productsResult.data || [];
+
+  const totalSales = orders
+    .filter(order => order.status !== "cancelled")
+    .reduce((sum, order) => sum + Number(order.total || 0), 0);
+
+  const pendingOrders = orders.filter(
+    order => order.status === "pending"
+  ).length;
+
+  const lowStock = products.filter(
+    product => Number(product.stock || 0) <= 5
+  ).length;
+
+  if ($("totalOrders")) {
+    $("totalOrders").textContent = orders.length;
+  }
+
+  if ($("totalProducts")) {
+    $("totalProducts").textContent = products.length;
+  }
+
+  if ($("totalSales")) {
+    $("totalSales").textContent = formatPrice(totalSales);
+  }
+
+  if ($("pendingOrders")) {
+    $("pendingOrders").textContent = pendingOrders;
+  }
+
+  if ($("lowStock")) {
+    $("lowStock").textContent = lowStock;
+  }
+}
+
+/* =========================
+   ORDERS
+========================= */
+
+async function loadOrders() {
+  const container = $("ordersList");
+  if (!container) return;
+
+  container.innerHTML = `<p>${t("loadingOrders")}</p>`;
+
+  const { data, error } = await withTimeout(
+    db.from("orders")
+      .select("*")
+      .order("created_at", { ascending: false }),
+    15000
+  );
+
+  if (error) throw error;
+
+  if (!data || data.length === 0) {
+    container.innerHTML = `<p>${t("noOrders")}</p>`;
+    return;
+  }
+
+  container.innerHTML = data.map(order => {
+    const status = statuses[order.status] || "pending";
+
+    return `
+      <div class="order-card">
+        <div class="order-info">
+          <h3>${escapeHTML(order.customer_name || "")}</h3>
+
+          <p>
+            ${t("phone")}:
+            ${escapeHTML(order.phone || "")}
+          </p>
+
+          <p>
+            ${t("address")}:
+            ${escapeHTML(order.address || "")}
+          </p>
+
+          <p>
+            ${t("governorate")}:
+            ${escapeHTML(order.governorate || "")}
+          </p>
+
+          <p>
+            ${t("area")}:
+            ${escapeHTML(order.area || "")}
+          </p>
+
+          <p>
+            ${t("total")}:
+            ${formatPrice(order.total)}
+          </p>
+
+          <p>
+            ${new Date(order.created_at).toLocaleString(
+              currentLanguage === "ar" ? "ar-EG" : "en-US"
+            )}
+          </p>
+        </div>
+
+        <div class="order-actions">
+          <select
+            onchange="changeOrderStatus('${order.id}', this.value)"
+            aria-label="Order status"
+          >
+            <option value="pending" ${status === "pending" ? "selected" : ""}>
+              ${t("pending")}
+            </option>
+
+            <option value="processing" ${status === "processing" ? "selected" : ""}>
+              ${t("processing")}
+            </option>
+
+            <option value="shipped" ${status === "shipped" ? "selected" : ""}>
+              ${t("shipped")}
+            </option>
+
+            <option value="delivered" ${status === "delivered" ? "selected" : ""}>
+              ${t("delivered")}
+            </option>
+
+            <option value="cancelled" ${status === "cancelled" ? "selected" : ""}>
+              ${t("cancelled")}
+            </option>
+          </select>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+async function changeOrderStatus(orderId, status) {
+  if (!Object.values(statuses).includes(status)) return;
+
+  const { error } = await withTimeout(
+    db.rpc("update_order_status", {
+      p_order_id: orderId,
+      p_status: status
+    }),
+    15000
+  );
+
+  if (error) {
+    showError(error);
+    return;
+  }
+
+  notify(t("statusUpdated"));
+  await loadOrders();
+  await loadDashboard();
+}
+
+/* =========================
+   PRODUCTS
+========================= */
+
+async function loadProducts() {
+  const container = $("productsList");
+  if (!container) return;
+
+  container.innerHTML = `<p>${t("loadingProducts")}</p>`;
+
+  const { data, error } = await withTimeout(
+    db.from("products")
+      .select("*")
+      .order("id", { ascending: false }),
+    15000
+  );
+
+  if (error) throw error;
+
+  if (!data || data.length === 0) {
+    container.innerHTML = `<p>${t("noProducts")}</p>`;
+    return;
+  }
+
+  container.innerHTML = data.map(product => {
+    const photo = imageUrl(product.image);
+
+    return `
+      <div class="product-card">
+        ${
+          photo
+            ? `<img src="${escapeHTML(photo)}" alt="${escapeHTML(product.name)}">`
+            : `<div class="no-image">${t("noImage")}</div>`
+        }
+
+        <div class="product-info">
+          <h3>${escapeHTML(product.name)}</h3>
+
+          <p>${escapeHTML(product.description || "")}</p>
+
+          <p>
+            ${t("price")}:
+            ${formatPrice(product.price)}
+          </p>
+
+          <p>
+            ${t("stock")}:
+            ${Number(product.stock || 0)}
+          </p>
+        </div>
+
+        <div class="product-actions">
+          <button onclick="editProduct('${product.id}')">
+            ${t("edit")}
+          </button>
+
+          <button onclick="deleteProduct('${product.id}')">
+            ${t("delete")}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function showTab(tabName) {
+  document.querySelectorAll(".tab-content").forEach(tab => {
+    tab.style.display = "none";
+  });
+
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  const selectedTab = $(tabName);
+
+  if (selectedTab) {
+    selectedTab.style.display = "block";
+  }
+
+  const selectedButton = document.querySelector(
+    `[data-tab="${tabName}"]`
+  );
+
+  if (selectedButton) {
+    selectedButton.classList.add("active");
+  }
+
+  if (tabName === "orders") loadOrders().catch(showError);
+  if (tabName === "products") loadProducts().catch(showError);
+  if (tabName === "dashboard") loadDashboard().catch(showError);
+  if (tabName === "promotions") loadPromotions().catch(showError);
+  if (tabName === "messages") loadMessages().catch(showError);
+}
+
+/* =========================
+   PRODUCT IMAGE PREVIEW
+========================= */
+
+function previewImage(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    notify(t("invalidImage"), "error");
+    event.target.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    notify(t("imageTooLarge"), "error");
+    event.target.value = "";
+    return;
+  }
+
+  if (previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+  }
+
+  previewUrl = URL.createObjectURL(file);
+  currentImage = file;
+
+  const preview = $("imagePreview");
+
+  if (preview) {
+    preview.src = previewUrl;
+    preview.style.display = "block";
+  }
+}
+
+/* =========================
+   ADD / EDIT PRODUCT
+========================= */
+
+function openAddProduct() {
+  editingId = null;
+  currentImage = null;
+
+  if ($("productForm")) {
+    $("productForm").reset();
+  }
+
+  if ($("productModal")) {
+    $("productModal").style.display = "flex";
+  }
+
+  if ($("productModalTitle")) {
+    $("productModalTitle").textContent = t("addProduct");
+  }
+
+  if ($("imagePreview")) {
+    $("imagePreview").src = "";
+    $("imagePreview").style.display = "none";
+  }
+}
+
+function closeProductModal() {
+  if ($("productModal")) {
+    $("productModal").style.display = "none";
+  }
+
+  if (previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
+  }
+
+  currentImage = null;
+}
+
+async function editProduct(productId) {
+  const { data, error } = await withTimeout(
+    db.from("products")
+      .select("*")
+      .eq("id", productId)
+      .single(),
+    15000
+  );
+
+  if (error) {
+    showError(error);
+    return;
+  }
+
+  editingId = productId;
+  currentImage = null;
+
+  $("productName").value = data.name || "";
+  $("productDescription").value = data.description || "";
+  $("productPrice").value = data.price ?? "";
+  $("productOldPrice").value = data.old_price ?? "";
+  $("productStock").value = data.stock ?? "";
+
+  if ($("imagePreview")) {
+    const photo = imageUrl(data.image);
+
+    $("imagePreview").src = photo;
+    $("imagePreview").style.display = photo ? "block" : "none";
+  }
+
+  if ($("productModalTitle")) {
+    $("productModalTitle").textContent = t("editProduct");
+  }
+
+  if ($("productModal")) {
+    $("productModal").style.display = "flex";
+  }
+}
+
+async function uploadImage(file) {
+  const extension = file.name.split(".").pop() || "jpg";
+  const fileName =
+    Date.now() + "-" +
+    Math.random().toString(36).slice(2) +
+    "." + extension;
+
+  const { data, error } = await withTimeout(
+    db.storage.from("products").upload(
+      fileName,
+      file,
+      {
+        cacheControl: "3600",
+        upsert: false
+      }
+    ),
+    30000
+  );
+
+  if (error) throw error;
+
+  return data.path;
+}
+
+async function submitProduct(event) {
+  event.preventDefault();
+
+  const button = $("saveProductBtn");
+
+  if (button) button.disabled = true;
+
+  try {
+    const name = $("productName").value.trim();
+    const description = $("productDescription").value.trim();
+    const price = Number($("productPrice").value);
+    const oldPriceValue = $("productOldPrice").value;
+    const stock = Number($("productStock").value);
+
+    if (!name || !Number.isFinite(price) || price < 0) {
+      throw new Error(t("invalidProduct"));
+    }
+
+    if (!Number.isFinite(stock) || stock < 0) {
+      throw new Error(t("invalidProduct"));
+    }
+
+    const productData = {
+      name,
+      description,
+      price,
+      old_price: oldPriceValue === ""
+        ? null
+        : Number(oldPriceValue),
+      stock
+    };
+
+    if (
+      productData.old_price !== null &&
+      (
+        !Number.isFinite(productData.old_price) ||
+        productData.old_price < 0
+      )
+    ) {
+      throw new Error(t("invalidProduct"));
+    }
+
+    if (currentImage) {
+      productData.image = await uploadImage(currentImage);
+    }
+
+    let result;
+
+    if (editingId) {
+      result = await withTimeout(
+        db.from("products")
+          .update(productData)
+          .eq("id", editingId),
+        15000
+      );
+    } else {
+      result = await withTimeout(
+        db.from("products")
+          .insert(productData),
+        15000
+      );
+    }
+
+    if (result.error) throw result.error;
+
+    notify(t("productSaved"));
+    closeProductModal();
+
+    await loadProducts();
+    await loadDashboard();
+
+  } catch (error) {
+    showError(error);
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+async function deleteProduct(productId) {
+  if (!confirm(t("confirmDeleteMessage"))) return;
+
+  const { error } = await withTimeout(
+    db.from("products")
+      .delete()
+      .eq("id", productId),
+    15000
+  );
+
+  if (error) {
+    showError(error);
+    return;
+  }
+
+  notify(t("productDeleted"));
+
+  await loadProducts();
+  await loadDashboard();
+}
+
+/* =========================
+   PROMOTIONS
+========================= */
+
+async function loadPromotions() {
+  const container = $("promotionsList");
+  if (!container) return;
+
+  container.innerHTML = `<p>${t("loading")}</p>`;
+
+  const { data, error } = await withTimeout(
+    db.from("promotions")
+      .select("*")
+      .order("created_at", { ascending: false }),
+    15000
+  );
+
+  if (error) throw error;
+
+  if (!data || data.length === 0) {
+    container.innerHTML = `<p>${t("noPromotions")}</p>`;
+    return;
+  }
+
+  container.innerHTML = data.map(promotion => `
+    <div class="promotion-card">
+      <h3>${escapeHTML(promotion.title)}</h3>
+
+      <p>${escapeHTML(promotion.description || "")}</p>
+
+      <p>
+        ${escapeHTML(promotion.promotion_type || "")}
+      </p>
+
+      <label>
+        <input
+          type="checkbox"
+          ${promotion.is_active ? "checked" : ""}
+          onchange="togglePromotion('${promotion.id}', this.checked)"
+        >
+        ${t("active")}
+      </label>
+
+      <button onclick="deletePromotion('${promotion.id}')">
+        ${t("delete")}
+      </button>
+    </div>
+  `).join("");
+}
+
+async function addPromotion(event) {
+  event.preventDefault();
+
+  const title = $("promotionTitle").value.trim();
+  const description = $("promotionDescription").value.trim();
+  const type = $("promotionType").value;
+
+  if (!title) {
+    notify(t("invalidPromotion"), "error");
+    return;
+  }
+
+  const { error } = await withTimeout(
+    db.from("promotions").insert({
+      title,
+      description,
+      promotion_type: type,
+      is_active: true
+    }),
+    15000
+  );
+
+  if (error) {
+    showError(error);
+    return;
+  }
+
+  $("promotionForm").reset();
+
+  notify(t("promotionSaved"));
+  await loadPromotions();
+}
+
+async function togglePromotion(id, isActive) {
+  const { error } = await withTimeout(
+    db.from("promotions")
+      .update({ is_active: isActive })
+      .eq("id", id),
+    15000
+  );
+
+  if (error) {
+    showError(error);
+    return;
+  }
+
+  notify(t("promotionUpdated"));
+}
+
+async function deletePromotion(id) {
+  if (!confirm(t("confirmDeleteMessage"))) return;
+
+  const { error } = await withTimeout(
+    db.from("promotions")
+      .delete()
+      .eq("id", id),
+    15000
+  );
+
+  if (error) {
+    showError(error);
+    return;
+  }
+
+  notify(t("promotionDeleted"));
+  await loadPromotions();
+}
+
+/* =========================
+   SITE MESSAGES
+========================= */
+
+async function loadMessages() {
+  const container = $("messagesList");
+  if (!container) return;
+
+  container.innerHTML = `<p>${t("loading")}</p>`;
+
+  const { data, error } = await withTimeout(
+    db.from("site_messages")
+      .select("*")
+      .order("created_at", { ascending: false }),
+    15000
+  );
+
+  if (error) throw error;
+
+  if (!data || data.length === 0) {
+    container.innerHTML = `<p>${t("noMessages")}</p>`;
+    return;
+  }
+
+  container.innerHTML = data.map(message => `
+    <div class="message-card">
+      <p>${escapeHTML(message.message)}</p>
+
+      <label>
+        <input
+          type="checkbox"
+          ${message.is_active ? "checked" : ""}
+          onchange="toggleMessage('${message.id}', this.checked)"
+        >
+        ${t("active")}
+      </label>
+
+      <button onclick="deleteMessage('${message.id}')">
+        ${t("delete")}
+      </button>
+    </div>
+  `).join("");
+}
+
+async function addMessage(event) {
+  event.preventDefault();
+
+  const message = $("siteMessageInput").value.trim();
+
+  if (!message) {
+    notify(t("invalidMessage"), "error");
+    return;
+  }
+
+  const { error } = await withTimeout(
+    db.from("site_messages").insert({
+      message,
+      is_active: true
+    }),
+    15000
+  );
+
+  if (error) {
+    showError(error);
+    return;
+  }
+
+  $("messageForm").reset();
+
+  notify(t("messageSaved"));
+  await loadMessages();
+}
+
+async function toggleMessage(id, isActive) {
+  const { error } = await withTimeout(
+    db.from("site_messages")
+      .update({ is_active: isActive })
+      .eq("id", id),
+    15000
+  );
+
+  if (error) {
+    showError(error);
+    return;
+  }
+
+  notify(t("messageUpdated"));
+}
+
+async function deleteMessage(id) {
+  if (!confirm(t("confirmDeleteMessage"))) return;
+
+  const { error } = await withTimeout(
+    db.from("site_messages")
+      .delete()
+      .eq("id", id),
+    15000
+  );
+
+  if (error) {
+    showError(error);
+    return;
+  }
+
+  notify(t("messageDeleted"));
+  await loadMessages();
+}
+
+/* =========================
+   REFRESH / LOGOUT
+========================= */
+
+async function refresh() {
+  await loadDashboard();
+
+  const activeTab = document.querySelector(
+    ".tab-content[style*='block']"
+  );
+
+  if (!activeTab) return;
+
+  if (activeTab.id === "orders") {
+    await loadOrders();
+  } else if (activeTab.id === "products") {
+    await loadProducts();
+  } else if (activeTab.id === "promotions") {
+    await loadPromotions();
+  } else if (activeTab.id === "messages") {
+    await loadMessages();
+  }
+}
+
+async function logout() {
+  const { error } = await withTimeout(
+    db.auth.signOut(),
+    15000
+  );
+
+  if (error) {
+    showError(error);
+    return;
+  }
+
+  location.replace("index.html");
+}
+
+/* =========================
+   START
+========================= */
+
+async function start() {
+  translateStatic();
+
+  if ($("ordersList")) {
+    $("ordersList").textContent = t("loadingOrders");
+  }
+
+  if ($("productsList")) {
+    $("productsList").textContent = t("loadingProducts");
+  }
+
+  try {
+    const allowed = await checkOwner();
+
+    if (!allowed) return;
+
+    await refresh();
+
+  } catch (error) {
+    console.error("Owner Dashboard Error:", error);
+    showError(error);
+  }
+}
+
+start();
+</script>
+</body>
+</html>
