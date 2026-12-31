@@ -8,103 +8,99 @@
 
 <style>
 :root{
---purple:#54208a;
---purple2:#7d35a5;
---pink:#e64aa5;
---blue:#3978df;
---ink:#29145f;
---muted:#776b91;
---line:#e8def4;
---bg:#f7f5ff;
---shadow:0 8px 22px rgba(79,42,133,.12)
+  --purple:#54208a;
+  --purple2:#7d35a5;
+  --pink:#e64aa5;
+  --blue:#3978df;
+  --ink:#29145f;
+  --muted:#776b91;
+  --line:#e8def4;
+  --bg:#f7f5ff;
+  --shadow:0 8px 22px rgba(79,42,133,.12)
 }
 *{box-sizing:border-box}
 body{
-margin:0;font-family:Arial,Tahoma,sans-serif;
-background:var(--bg);color:var(--ink);min-height:100vh
+  margin:0;font-family:Arial,Tahoma,sans-serif;
+  background:var(--bg);color:var(--ink);min-height:100vh
 }
 button{
-border:0;border-radius:13px;padding:11px 16px;
-cursor:pointer;font:inherit;font-weight:700;transition:.2s
+  border:0;border-radius:13px;padding:11px 16px;
+  cursor:pointer;font:inherit;font-weight:700;transition:.2s
 }
 button:hover{transform:translateY(-2px);filter:brightness(.98)}
 button:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .topbar{
-min-height:78px;background:#fff;border-bottom:1px solid var(--line);
-display:flex;align-items:center;justify-content:space-between;
-padding:12px 3%;gap:15px;position:sticky;top:0;z-index:5;
-box-shadow:0 3px 14px #4c24820c
+  min-height:78px;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 3%;gap:15px;position:sticky;top:0;z-index:5;
+  box-shadow:0 3px 14px #4c24820c
 }
 .brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:900;color:var(--purple)}
 .brand-icon{
-width:48px;height:48px;border-radius:16px;
-background:linear-gradient(135deg,#f8c8e8,#d9c7ff);
-display:grid;place-items:center;font-size:26px
+  width:48px;height:48px;border-radius:16px;
+  background:linear-gradient(135deg,#f8c8e8,#d9c7ff);
+  display:grid;place-items:center;font-size:26px
 }
 .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .owner-name{color:var(--ink);font-size:15px}
 .logout{background:#ead7fa;color:var(--purple);border-radius:30px;padding:13px 22px}
 .home-btn{background:#e5efff;color:#315db0;border-radius:30px}
 .lang-btn{
-background:linear-gradient(110deg,#4e7fe0,#9c42b0);
-color:#fff;border-radius:30px;padding:12px 18px;
-white-space:nowrap
+  background:linear-gradient(110deg,#4e7fe0,#9c42b0);
+  color:#fff;border-radius:30px;padding:12px 18px;white-space:nowrap
 }
 .layout{
-max-width:1600px;margin:18px auto;padding:0 25px;
-display:grid;grid-template-columns:225px minmax(0,1fr);gap:20px
+  max-width:1600px;margin:18px auto;padding:0 25px;
+  display:grid;grid-template-columns:225px minmax(0,1fr);gap:20px
 }
 .sidebar{
-background:#fff;border:1px solid var(--line);border-radius:23px;
-padding:14px 12px;height:max-content;min-height:calc(100vh - 115px);
-position:sticky;top:96px;box-shadow:var(--shadow)
+  background:#fff;border:1px solid var(--line);border-radius:23px;
+  padding:14px 12px;height:max-content;min-height:calc(100vh - 115px);
+  position:sticky;top:96px;box-shadow:var(--shadow)
 }
 .side-caption{font-size:13px;color:#a08eb8;font-weight:800;padding:9px 13px 14px}
 .side-link{
-width:100%;display:flex;align-items:center;gap:12px;text-align:right;
-background:transparent;color:var(--ink);padding:14px 13px;
-margin:4px 0;border-radius:14px
+  width:100%;display:flex;align-items:center;gap:12px;text-align:right;
+  background:transparent;color:var(--ink);padding:14px 13px;
+  margin:4px 0;border-radius:14px
 }
 .side-link.active,.side-link:hover{
-background:linear-gradient(110deg,#4c83e7,#ad43ad);
-color:#fff;box-shadow:0 5px 12px #7342b533
+  background:linear-gradient(110deg,#4c83e7,#ad43ad);
+  color:#fff;box-shadow:0 5px 12px #7342b533
 }
 .side-link span{font-size:21px;width:27px;text-align:center}
 .side-foot{
-margin:25px 5px 4px;padding:18px 10px;background:#fbf1fb;
-border-radius:16px;color:var(--purple2);font-size:13px;
-line-height:1.9;text-align:center;border-top:1px solid #ead9f3
+  margin:25px 5px 4px;padding:18px 10px;background:#fbf1fb;
+  border-radius:16px;color:var(--purple2);font-size:13px;
+  line-height:1.9;text-align:center;border-top:1px solid #ead9f3
 }
 .main{min-width:0}
 .welcome{
-position:relative;overflow:hidden;
-background:linear-gradient(110deg,#d9e8ff 0%,#f8e2f7 53%,#f9d6ed 100%);
-border:1px solid #ead8f4;border-radius:24px;color:var(--ink);
-padding:34px 38px;min-height:190px;display:flex;
-align-items:center;justify-content:space-between;gap:20px;
-box-shadow:var(--shadow)
+  position:relative;overflow:hidden;
+  background:linear-gradient(110deg,#d9e8ff 0%,#f8e2f7 53%,#f9d6ed 100%);
+  border:1px solid #ead8f4;border-radius:24px;color:var(--ink);
+  padding:34px 38px;min-height:190px;display:flex;
+  align-items:center;justify-content:space-between;gap:20px;
+  box-shadow:var(--shadow)
 }
 .welcome:after{
-content:'♡';position:absolute;left:27%;top:-60px;
-font-size:210px;color:#fff8;transform:rotate(-15deg)
+  content:'♡';position:absolute;left:27%;top:-60px;
+  font-size:210px;color:#fff8;transform:rotate(-15deg)
 }
 .welcome h1{margin:0 0 12px;font-size:30px;color:#301568}
 .welcome p{margin:0;color:#57357f;line-height:1.9;font-size:16px}
 .welcome-mark{font-size:72px;opacity:.95;padding:8px 24px;z-index:1}
-#notice{
-margin:15px 0;padding:13px 16px;border-radius:13px;display:none;
-line-height:1.7
-}
+#notice{margin:15px 0;padding:13px 16px;border-radius:13px;display:none;line-height:1.7}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}
 .stat,.panel{
-background:#fff;border:1px solid var(--line);
-border-radius:20px;box-shadow:var(--shadow)
+  background:#fff;border:1px solid var(--line);
+  border-radius:20px;box-shadow:var(--shadow)
 }
 .stat{padding:20px;display:flex;align-items:center;gap:15px}
 .stat-icon{
-width:55px;height:55px;flex:0 0 55px;border-radius:50%;
-background:linear-gradient(135deg,#e2f3ed,#c5efdf);
-display:grid;place-items:center;font-size:25px
+  width:55px;height:55px;flex:0 0 55px;border-radius:50%;
+  background:linear-gradient(135deg,#e2f3ed,#c5efdf);
+  display:grid;place-items:center;font-size:25px
 }
 .stat:nth-child(2) .stat-icon{background:linear-gradient(135deg,#e1efff,#c7dcff)}
 .stat:nth-child(3) .stat-icon{background:linear-gradient(135deg,#f5e2ff,#e7c8fa)}
@@ -114,15 +110,15 @@ display:grid;place-items:center;font-size:25px
 .section-heading h2{font-size:20px;margin:0;color:var(--purple)}
 .quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:20px}
 .quick-action{
-background:linear-gradient(110deg,#e85aa9,#7e42b4);
-border:0;border-radius:17px;padding:18px;text-align:right;color:#fff;
-display:flex;align-items:center;gap:13px;box-shadow:0 6px 14px #7c3d9b30
+  background:linear-gradient(110deg,#e85aa9,#7e42b4);
+  border:0;border-radius:17px;padding:18px;text-align:right;color:#fff;
+  display:flex;align-items:center;gap:13px;box-shadow:0 6px 14px #7c3d9b30
 }
 .quick-action:nth-child(2){background:linear-gradient(110deg,#6799ee,#7043b4)}
 .quick-action:nth-child(3){background:linear-gradient(110deg,#3c75d4,#263d9a)}
 .quick-action .q-icon{
-width:45px;height:45px;border-radius:13px;background:#ffffff2b;
-display:grid;place-items:center;font-size:23px;flex-shrink:0
+  width:45px;height:45px;border-radius:13px;background:#ffffff2b;
+  display:grid;place-items:center;font-size:23px;flex-shrink:0
 }
 .quick-action small{display:block;color:#fff;font-weight:400;margin-top:5px;opacity:.9}
 .tabs{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 16px}
@@ -131,9 +127,9 @@ display:grid;place-items:center;font-size:23px;flex-shrink:0
 .panel{padding:23px;margin-bottom:20px;overflow-x:auto}
 .panel h2{font-size:20px;margin:0 0 18px;color:var(--purple)}
 input,textarea,select{
-width:100%;padding:12px 13px;margin:7px 0 14px;
-border:1px solid #e3d8ef;border-radius:12px;font:inherit;
-background:#fff;color:var(--ink);outline:none
+  width:100%;padding:12px 13px;margin:7px 0 14px;
+  border:1px solid #e3d8ef;border-radius:12px;font:inherit;
+  background:#fff;color:var(--ink);outline:none
 }
 input:focus,textarea:focus,select:focus{border-color:#a36bd0;box-shadow:0 0 0 3px #f3e8fc}
 textarea{min-height:85px;resize:vertical}
@@ -144,8 +140,8 @@ textarea{min-height:85px;resize:vertical}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 label{font-size:14px;font-weight:700;color:#594079}
 table{
-width:100%;border-collapse:separate;border-spacing:0;min-width:650px;
-border:1px solid var(--line);border-radius:13px;overflow:hidden
+  width:100%;border-collapse:separate;border-spacing:0;min-width:650px;
+  border:1px solid var(--line);border-radius:13px;overflow:hidden
 }
 th,td{text-align:right;padding:14px 12px;border-bottom:1px solid #f0eaf6;vertical-align:middle}
 th{color:#4b2a7c;font-size:13px;background:#eee8fa}
@@ -156,61 +152,60 @@ tr:last-child td{border-bottom:0}
 .empty{text-align:center;padding:32px;color:var(--muted);background:#fbf8ff;border-radius:13px}
 .product-image{width:65px;height:65px;object-fit:cover;border-radius:12px;background:#eee}
 .preview{
-width:150px;height:150px;object-fit:contain;border:1px solid var(--line);
-border-radius:14px;padding:5px;margin:5px 0 15px;background:#faf7ff
+  width:150px;height:150px;object-fit:contain;border:1px solid var(--line);
+  border-radius:14px;padding:5px;margin:5px 0 15px;background:#faf7ff
 }
 .image-note{font-size:13px;color:var(--muted);margin-top:-8px;margin-bottom:12px}
 .promo{
-margin:18px 0 4px;padding:20px 23px;border-radius:18px;
-background:linear-gradient(110deg,#dceaff,#f9e1f5);
-display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--purple)
+  margin:18px 0 4px;padding:20px 23px;border-radius:18px;
+  background:linear-gradient(110deg,#dceaff,#f9e1f5);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--purple)
 }
 .promo strong{display:block;margin-bottom:5px}
 .promo p{margin:0;color:var(--muted);font-size:13px}
 .hint{
-background:#f8f2ff;border:1px solid #eadcf7;border-radius:12px;
-padding:12px;color:#72558f;font-size:13px;line-height:1.8;margin:8px 0 15px
+  background:#f8f2ff;border:1px solid #eadcf7;border-radius:12px;
+  padding:12px;color:#72558f;font-size:13px;line-height:1.8;margin:8px 0 15px
 }
 .check-line{display:flex;align-items:center;gap:9px;margin:5px 0 14px}
 .check-line input{width:auto;margin:0}
-.mobile-tabs{display:none}
 
 @media(max-width:900px){
-.layout{grid-template-columns:190px minmax(0,1fr);gap:14px;padding:0 14px}
-.stats{gap:10px}.stat{padding:15px;gap:10px}
-.stat strong{font-size:23px}.quick-actions{gap:9px}
-.quick-action{padding:13px}.welcome{padding:27px}
+  .layout{grid-template-columns:190px minmax(0,1fr);gap:14px;padding:0 14px}
+  .stats{gap:10px}.stat{padding:15px;gap:10px}
+  .stat strong{font-size:23px}.quick-actions{gap:9px}
+  .quick-action{padding:13px}.welcome{padding:27px}
 }
 @media(max-width:650px){
-.topbar{min-height:65px;padding:9px 13px}
-.brand{font-size:17px;gap:8px}
-.brand-icon{width:39px;height:39px}
-.owner-name{display:none}
-.logout,.home-btn,.lang-btn{padding:10px 12px;font-size:12px}
-.top-actions{gap:6px}
-.layout{display:block;margin:13px auto;padding:0 11px}
-.sidebar{
-position:static;min-height:0;margin-bottom:13px;padding:8px;
-overflow-x:auto;white-space:nowrap
-}
-.side-caption,.side-foot{display:none}
-.side-link{display:inline-flex;width:auto;margin:0 2px;padding:10px 12px;font-size:13px}
-.side-link span{width:auto}
-.welcome{padding:22px 18px;min-height:145px}
-.welcome h1{font-size:21px}.welcome p{font-size:13px}
-.welcome-mark{font-size:43px;padding:0}
-.stats{grid-template-columns:1fr;gap:9px;margin:14px 0}
-.stat{padding:13px 15px}
-.stat-icon{width:43px;height:43px;flex-basis:43px}
-.quick-actions{grid-template-columns:1fr}
-.quick-action{padding:13px}
-.panel{padding:15px;margin-bottom:14px}
-.form-grid{grid-template-columns:1fr;gap:0}
-.section-heading{margin-top:20px}
-.promo{align-items:flex-start;flex-direction:column}
-.tabs{gap:6px}
-.tabs button{flex:1;padding:10px 8px;font-size:13px}
-.welcome-mark{display:none}
+  .topbar{min-height:65px;padding:9px 13px}
+  .brand{font-size:17px;gap:8px}
+  .brand-icon{width:39px;height:39px}
+  .owner-name{display:none}
+  .logout,.home-btn,.lang-btn{padding:10px 12px;font-size:12px}
+  .top-actions{gap:6px}
+  .layout{display:block;margin:13px auto;padding:0 11px}
+  .sidebar{
+    position:static;min-height:0;margin-bottom:13px;padding:8px;
+    overflow-x:auto;white-space:nowrap
+  }
+  .side-caption,.side-foot{display:none}
+  .side-link{display:inline-flex;width:auto;margin:0 2px;padding:10px 12px;font-size:13px}
+  .side-link span{width:auto}
+  .welcome{padding:22px 18px;min-height:145px}
+  .welcome h1{font-size:21px}.welcome p{font-size:13px}
+  .welcome-mark{font-size:43px;padding:0}
+  .stats{grid-template-columns:1fr;gap:9px;margin:14px 0}
+  .stat{padding:13px 15px}
+  .stat-icon{width:43px;height:43px;flex-basis:43px}
+  .quick-actions{grid-template-columns:1fr}
+  .quick-action{padding:13px}
+  .panel{padding:15px;margin-bottom:14px}
+  .form-grid{grid-template-columns:1fr;gap:0}
+  .section-heading{margin-top:20px}
+  .promo{align-items:flex-start;flex-direction:column}
+  .tabs{gap:6px}
+  .tabs button{flex:1;padding:10px 8px;font-size:13px}
+  .welcome-mark{display:none}
 }
 </style>
 </head>
@@ -219,148 +214,172 @@ overflow-x:auto;white-space:nowrap
 <header class="topbar">
   <div class="brand">
     <div class="brand-icon">🛍️</div>
-    <span>دكان البنات</span>
+    <span data-i18n="storeName">دكان البنات</span>
   </div>
+
   <div class="top-actions">
     <button class="lang-btn" id="languageBtn" type="button">🌐 English</button>
-    <button class="home-btn" onclick="location.href='index.html'">⌂ الرجوع للصفحة الرئيسية</button>
+    <button class="home-btn" data-i18n="homeBtn" onclick="location.href='index.html'">⌂ الرجوع للصفحة الرئيسية</button>
     <span class="owner-name">👤 <b>asora202020</b></span>
-    <button class="logout" id="logoutBtn">تسجيل الخروج ↪</button>
+    <button class="logout" id="logoutBtn" data-i18n="logout">تسجيل الخروج ↪</button>
   </div>
 </header>
 
 <div class="layout">
-<aside class="sidebar">
-  <div class="side-caption">القائمة الرئيسية</div>
-  <button class="side-link active" data-tab="orders"><span>⌂</span> الرئيسية والطلبات</button>
-  <button class="side-link" data-tab="products"><span>▦</span> المنتجات والخصومات</button>
-  <button class="side-link" data-tab="add"><span>＋</span> إضافة منتج</button>
-  <button class="side-link" data-tab="promotions"><span>🎁</span> العروض والهدايا</button>
-  <button class="side-link" data-tab="messages"><span>💬</span> رسائل الموقع</button>
-  <div class="side-foot">♥<br><b>دكان البنات</b><br>دايماً معك ✨</div>
-</aside>
+  <aside class="sidebar">
+    <div class="side-caption" data-i18n="mainMenu">القائمة الرئيسية</div>
+    <button class="side-link active" data-tab="orders"><span>⌂</span><span data-i18n="dashboardOrders">الرئيسية والطلبات</span></button>
+    <button class="side-link" data-tab="products"><span>▦</span><span data-i18n="productsDiscounts">المنتجات والخصومات</span></button>
+    <button class="side-link" data-tab="add"><span>＋</span><span data-i18n="addProduct">إضافة منتج</span></button>
+    <button class="side-link" data-tab="promotions"><span>🎁</span><span data-i18n="offersGifts">العروض والهدايا</span></button>
+    <button class="side-link" data-tab="messages"><span>💬</span><span data-i18n="websiteMessages">رسائل الموقع</span></button>
+    <div class="side-foot">♥<br><b data-i18n="storeName">دكان البنات</b><br><span data-i18n="alwaysWithYou">دايماً معك ✨</span></div>
+  </aside>
 
-<main class="main">
-<section class="welcome">
-  <div>
-    <h1>مرحباً بك في لوحة التحكم</h1>
-    <p>أدر متجرك بكل سهولة واحترافية، وتابع المنتجات والطلبات والعروض والرسائل من مكان واحد.</p>
-  </div>
-  <div class="welcome-mark">👑 🛍️</div>
-</section>
+  <main class="main">
+    <section class="welcome">
+      <div>
+        <h1 data-i18n="welcomeTitle">مرحباً بك في لوحة التحكم</h1>
+        <p data-i18n="welcomeText">أدر متجرك بكل سهولة واحترافية، وتابع المنتجات والطلبات والعروض والرسائل من مكان واحد.</p>
+      </div>
+      <div class="welcome-mark">👑 🛍️</div>
+    </section>
 
-<div id="notice"></div>
+    <div id="notice"></div>
 
-<section class="stats">
-  <div class="stat"><div class="stat-icon">📦</div><div><h3>إجمالي المنتجات</h3><strong id="productCount">0</strong></div></div>
-  <div class="stat"><div class="stat-icon">🧾</div><div><h3>إجمالي الطلبات</h3><strong id="orderCount">0</strong></div></div>
-  <div class="stat"><div class="stat-icon">⏳</div><div><h3>الطلبات المعلقة</h3><strong id="pendingCount">0</strong></div></div>
-</section>
+    <section class="stats">
+      <div class="stat"><div class="stat-icon">📦</div><div><h3 data-i18n="totalProducts">إجمالي المنتجات</h3><strong id="productCount">0</strong></div></div>
+      <div class="stat"><div class="stat-icon">🧾</div><div><h3 data-i18n="totalOrders">إجمالي الطلبات</h3><strong id="orderCount">0</strong></div></div>
+      <div class="stat"><div class="stat-icon">⏳</div><div><h3 data-i18n="pendingOrders">الطلبات المعلقة</h3><strong id="pendingCount">0</strong></div></div>
+    </section>
 
-<div class="section-heading"><h2>إدارة المتجر</h2></div>
-<div class="quick-actions">
-  <button class="quick-action" data-tab="add"><span class="q-icon">＋</span><span>إضافة منتج<small>أضف منتجاً جديداً للمتجر</small></span></button>
-  <button class="quick-action" data-tab="products"><span class="q-icon">▦</span><span>إدارة المنتجات<small>تعديل المنتجات والخصومات</small></span></button>
-  <button class="quick-action" data-tab="orders"><span class="q-icon">🧾</span><span>عرض الطلبات<small>راجع الطلبات وحدّث حالتها</small></span></button>
+    <div class="section-heading"><h2 data-i18n="storeManagement">إدارة المتجر</h2></div>
+
+    <div class="quick-actions">
+      <button class="quick-action" data-tab="add">
+        <span class="q-icon">＋</span>
+        <span><span data-i18n="addProduct">إضافة منتج</span><small data-i18n="addProductHint">أضف منتجاً جديداً للمتجر</small></span>
+      </button>
+      <button class="quick-action" data-tab="products">
+        <span class="q-icon">▦</span>
+        <span><span data-i18n="manageProducts">إدارة المنتجات</span><small data-i18n="editProductsHint">تعديل المنتجات والخصومات</small></span>
+      </button>
+      <button class="quick-action" data-tab="orders">
+        <span class="q-icon">🧾</span>
+        <span><span data-i18n="viewOrders">عرض الطلبات</span><small data-i18n="reviewOrdersHint">راجع الطلبات وحدّث حالتها</small></span>
+      </button>
+    </div>
+
+    <nav class="tabs">
+      <button class="active" data-tab="orders" data-i18n="orders">الطلبات</button>
+      <button data-tab="products" data-i18n="products">المنتجات</button>
+      <button data-tab="add" data-i18n="addProduct">إضافة منتج</button>
+      <button data-tab="promotions" data-i18n="offers">العروض</button>
+      <button data-tab="messages" data-i18n="messages">الرسائل</button>
+    </nav>
+
+    <section id="orders" class="panel">
+      <h2 data-i18n="manageOrders">إدارة الطلبات</h2>
+      <div id="ordersList">جاري تحميل الطلبات...</div>
+    </section>
+
+    <section id="products" class="panel hidden">
+      <h2 data-i18n="productsDiscounts">المنتجات والخصومات</h2>
+      <div class="hint" data-i18n="discountHint">لتفعيل خصم على منتج، اضغط تعديل واكتب السعر الحالي بعد الخصم والسعر القديم قبل الخصم. سيظهر الخصم في قسم العروض بالموقع.</div>
+      <div id="productsList">جاري تحميل المنتجات...</div>
+    </section>
+
+    <section id="add" class="panel hidden">
+      <h2 id="formTitle" data-i18n="newProduct">إضافة منتج جديد</h2>
+      <form id="productForm">
+        <label for="productName" data-i18n="productName">اسم المنتج</label>
+        <input id="productName" maxlength="120" required>
+
+        <label for="productDescription" data-i18n="productDescription">وصف المنتج</label>
+        <textarea id="productDescription"></textarea>
+
+        <div class="form-grid">
+          <div><label for="productPrice" data-i18n="currentPrice">السعر الحالي</label><input id="productPrice" type="number" min="0.01" step="0.01" required></div>
+          <div><label for="productOldPrice" data-i18n="oldPriceOptional">السعر قبل الخصم (اختياري)</label><input id="productOldPrice" type="number" min="0.01" step="0.01"></div>
+        </div>
+
+        <label for="productStock" data-i18n="stockQuantity">الكمية في المخزون</label>
+        <input id="productStock" type="number" min="0" step="1" required>
+
+        <label for="productImage" data-i18n="productImage">صورة المنتج</label>
+        <input id="productImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+        <p class="image-note" data-i18n="imageNote">الصيغ المدعومة JPG وPNG وWEBP وGIF. الحد الأقصى 5 ميجابايت.</p>
+        <img id="imagePreview" class="preview hidden" alt="معاينة صورة المنتج">
+
+        <div class="actions">
+          <button class="primary" type="submit" id="saveProductBtn" data-i18n="saveProduct">حفظ المنتج</button>
+          <button class="secondary hidden" type="button" id="cancelEditBtn" data-i18n="cancelEdit">إلغاء التعديل</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="promotions" class="panel hidden">
+      <h2 data-i18n="manageOffers">🎁 إدارة العروض والهدايا</h2>
+      <div class="hint" data-i18n="offersHint">أنشئ عروضًا مثل: اشتري 3 تيشيرتات وخد واحد هدية، أو الشحن مجاني. العروض المنشورة ستظهر للزوار بعد ربط الصفحة الرئيسية بها.</div>
+
+      <form id="promotionForm">
+        <input type="hidden" id="promotionId">
+        <label for="promotionTitle" data-i18n="offerTitle">عنوان العرض</label>
+        <input id="promotionTitle" maxlength="150" placeholder="مثال: اشتري 3 وخد الرابع هدية" required>
+
+        <label for="promotionDescription" data-i18n="offerDetails">تفاصيل العرض</label>
+        <textarea id="promotionDescription" maxlength="1000" placeholder="اكتب تفاصيل العرض وشروطه إن وجدت"></textarea>
+
+        <label for="promotionType" data-i18n="offerType">نوع العرض</label>
+        <select id="promotionType" required>
+          <option value="general" data-i18n="generalOffer">عرض عام</option>
+          <option value="gift" data-i18n="freeGift">هدية مجانية</option>
+          <option value="quantity" data-i18n="quantityOffer">عرض كمية ومنتجات</option>
+          <option value="free_shipping" data-i18n="freeShipping">شحن مجاني</option>
+        </select>
+
+        <label class="check-line"><input type="checkbox" id="promotionActive" checked><span data-i18n="publishOfferNow">نشر العرض مباشرة</span></label>
+        <div class="actions">
+          <button class="primary" type="submit" id="savePromotionBtn" data-i18n="saveOffer">حفظ العرض</button>
+          <button class="secondary hidden" type="button" id="cancelPromotionBtn" data-i18n="cancelEdit">إلغاء التعديل</button>
+        </div>
+      </form>
+
+      <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+      <h2 data-i18n="currentOffers">العروض الحالية</h2>
+      <div id="promotionsList">جاري تحميل العروض...</div>
+    </section>
+
+    <section id="messages" class="panel hidden">
+      <h2 data-i18n="websiteMessages">💬 رسائل الموقع</h2>
+      <div class="hint" data-i18n="messagesHint">اكتب رسالة للزوار مثل إعلان عن وصول منتجات جديدة أو تنبيه مهم. الرسالة النشطة ستظهر على الصفحة الرئيسية بعد ربطها بها.</div>
+
+      <form id="messageForm">
+        <input type="hidden" id="messageId">
+        <label for="siteMessage" data-i18n="messageText">نص الرسالة</label>
+        <textarea id="siteMessage" maxlength="1000" placeholder="اكتب رسالتك للزوار هنا..." required></textarea>
+
+        <label class="check-line"><input type="checkbox" id="messageActive" checked><span data-i18n="publishMessage">نشر الرسالة</span></label>
+        <div class="actions">
+          <button class="primary" type="submit" id="saveMessageBtn" data-i18n="publishMessage">نشر الرسالة</button>
+          <button class="secondary hidden" type="button" id="cancelMessageBtn" data-i18n="cancelEdit">إلغاء التعديل</button>
+        </div>
+      </form>
+
+      <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+      <h2 data-i18n="currentMessages">الرسائل الحالية</h2>
+      <div id="messagesList">جاري تحميل الرسائل...</div>
+    </section>
+
+    <div class="promo">
+      <div><strong data-i18n="storeInOnePlace">متجرك في مكان واحد 💜</strong><p data-i18n="keepTrack">تابع المنتجات والطلبات والعروض والرسائل باستمرار.</p></div>
+      <button class="secondary" data-tab="products" data-i18n="manageProductsArrow">إدارة المنتجات ←</button>
+    </div>
+  </main>
 </div>
 
-<nav class="tabs">
-  <button class="active" data-tab="orders">الطلبات</button>
-  <button data-tab="products">المنتجات</button>
-  <button data-tab="add">إضافة منتج</button>
-  <button data-tab="promotions">العروض</button>
-  <button data-tab="messages">الرسائل</button>
-</nav>
-
-<section id="orders" class="panel">
-  <h2>إدارة الطلبات</h2>
-  <div id="ordersList">جاري تحميل الطلبات...</div>
-</section>
-
-<section id="products" class="panel hidden">
-  <h2>المنتجات والخصومات</h2>
-  <div class="hint">لتفعيل خصم على منتج، اضغط تعديل واكتب السعر الحالي بعد الخصم والسعر القديم قبل الخصم. سيظهر الخصم في قسم العروض بالموقع.</div>
-  <div id="productsList">جاري تحميل المنتجات...</div>
-</section>
-
-<section id="add" class="panel hidden">
-  <h2 id="formTitle">إضافة منتج جديد</h2>
-  <form id="productForm">
-    <label for="productName">اسم المنتج</label>
-    <input id="productName" maxlength="120" required>
-    <label for="productDescription">وصف المنتج</label>
-    <textarea id="productDescription"></textarea>
-    <div class="form-grid">
-      <div><label for="productPrice">السعر الحالي</label><input id="productPrice" type="number" min="0.01" step="0.01" required></div>
-      <div><label for="productOldPrice">السعر قبل الخصم (اختياري)</label><input id="productOldPrice" type="number" min="0.01" step="0.01"></div>
-    </div>
-    <label for="productStock">الكمية في المخزون</label>
-    <input id="productStock" type="number" min="0" step="1" required>
-    <label for="productImage">صورة المنتج</label>
-    <input id="productImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
-    <p class="image-note">الصيغ المدعومة JPG وPNG وWEBP وGIF. الحد الأقصى 5 ميجابايت.</p>
-    <img id="imagePreview" class="preview hidden" alt="معاينة صورة المنتج">
-    <div class="actions">
-      <button class="primary" type="submit" id="saveProductBtn">حفظ المنتج</button>
-      <button class="secondary hidden" type="button" id="cancelEditBtn">إلغاء التعديل</button>
-    </div>
-  </form>
-</section>
-
-<section id="promotions" class="panel hidden">
-  <h2>🎁 إدارة العروض والهدايا</h2>
-  <div class="hint">أنشئ عروضًا مثل: اشتري 3 تيشيرتات وخد واحد هدية، أو الشحن مجاني. العروض المنشورة ستظهر للزوار بعد ربط الصفحة الرئيسية بها.</div>
-  <form id="promotionForm">
-    <input type="hidden" id="promotionId">
-    <label for="promotionTitle">عنوان العرض</label>
-    <input id="promotionTitle" maxlength="150" placeholder="مثال: اشتري 3 وخد الرابع هدية" required>
-    <label for="promotionDescription">تفاصيل العرض</label>
-    <textarea id="promotionDescription" maxlength="1000" placeholder="اكتب تفاصيل العرض وشروطه إن وجدت"></textarea>
-    <label for="promotionType">نوع العرض</label>
-    <select id="promotionType" required>
-      <option value="general">عرض عام</option>
-      <option value="gift">هدية مجانية</option>
-      <option value="quantity">عرض كمية ومنتجات</option>
-      <option value="free_shipping">شحن مجاني</option>
-    </select>
-    <label class="check-line"><input type="checkbox" id="promotionActive" checked> نشر العرض مباشرة</label>
-    <div class="actions">
-      <button class="primary" type="submit" id="savePromotionBtn">حفظ العرض</button>
-      <button class="secondary hidden" type="button" id="cancelPromotionBtn">إلغاء التعديل</button>
-    </div>
-  </form>
-  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-  <h2>العروض الحالية</h2>
-  <div id="promotionsList">جاري تحميل العروض...</div>
-</section>
-
-<section id="messages" class="panel hidden">
-  <h2>💬 رسائل الموقع</h2>
-  <div class="hint">اكتب رسالة للزوار مثل إعلان عن وصول منتجات جديدة أو تنبيه مهم. الرسالة النشطة ستظهر على الصفحة الرئيسية بعد ربطها بها.</div>
-  <form id="messageForm">
-    <input type="hidden" id="messageId">
-    <label for="siteMessage">نص الرسالة</label>
-    <textarea id="siteMessage" maxlength="1000" placeholder="اكتب رسالتك للزوار هنا..." required></textarea>
-    <label class="check-line"><input type="checkbox" id="messageActive" checked> نشر الرسالة</label>
-    <div class="actions">
-      <button class="primary" type="submit" id="saveMessageBtn">نشر الرسالة</button>
-      <button class="secondary hidden" type="button" id="cancelMessageBtn">إلغاء التعديل</button>
-    </div>
-  </form>
-  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-  <h2>الرسائل الحالية</h2>
-  <div id="messagesList">جاري تحميل الرسائل...</div>
-</section>
-
-<div class="promo">
-  <div><strong>متجرك في مكان واحد 💜</strong><p>تابع المنتجات والطلبات والعروض والرسائل باستمرار.</p></div>
-  <button class="secondary" data-tab="products">إدارة المنتجات ←</button>
-</div>
-
-</main>
-</div>
 <script>
-const SUPABASE_URL = "https://becuafpoqspaeeifvbze.supabase.co";
+  const SUPABASE_URL = "https://becuafpoqspaeeifvbze.supabase.co";
 const SUPABASE_KEY = "sb_publishable_QaqPAmSUQOh8fgYOOxy-6g_SEK9nfHF";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -371,235 +390,340 @@ let currentImage = null;
 let previewUrl = null;
 let busy = false;
 
-/* ===============================
-   نظام اللغتين
-================================ */
+const words = {
+  ar: {
+    storeName:"دكان البنات",
+    homeBtn:"⌂ الرجوع للصفحة الرئيسية",
+    logout:"تسجيل الخروج ↪",
+    mainMenu:"القائمة الرئيسية",
+    dashboardOrders:"الرئيسية والطلبات",
+    productsDiscounts:"المنتجات والخصومات",
+    addProduct:"إضافة منتج",
+    offersGifts:"العروض والهدايا",
+    websiteMessages:"رسائل الموقع",
+    alwaysWithYou:"دايماً معك ✨",
+    welcomeTitle:"مرحباً بك في لوحة التحكم",
+    welcomeText:"أدر متجرك بكل سهولة واحترافية، وتابع المنتجات والطلبات والعروض والرسائل من مكان واحد.",
+    totalProducts:"إجمالي المنتجات",
+    totalOrders:"إجمالي الطلبات",
+    pendingOrders:"الطلبات المعلقة",
+    storeManagement:"إدارة المتجر",
+    addProductHint:"أضف منتجاً جديداً للمتجر",
+    manageProducts:"إدارة المنتجات",
+    editProductsHint:"تعديل المنتجات والخصومات",
+    viewOrders:"عرض الطلبات",
+    reviewOrdersHint:"راجع الطلبات وحدّث حالتها",
+    orders:"الطلبات",
+    products:"المنتجات",
+    offers:"العروض",
+    messages:"الرسائل",
+    manageOrders:"إدارة الطلبات",
+    loadingOrders:"جاري تحميل الطلبات...",
+    loadingProducts:"جاري تحميل المنتجات...",
+    loadingOffers:"جاري تحميل العروض...",
+    loadingMessages:"جاري تحميل الرسائل...",
+    noOrders:"لا توجد طلبات حتى الآن.",
+    noProducts:"لا توجد منتجات حتى الآن.",
+    noOffers:"لا توجد عروض حتى الآن.",
+    noMessages:"لا توجد رسائل حتى الآن.",
+    discountHint:"لتفعيل خصم على منتج، اضغط تعديل واكتب السعر الحالي بعد الخصم والسعر القديم قبل الخصم. سيظهر الخصم في قسم العروض بالموقع.",
+    newProduct:"إضافة منتج جديد",
+    productName:"اسم المنتج",
+    productDescription:"وصف المنتج",
+    currentPrice:"السعر الحالي",
+    oldPriceOptional:"السعر قبل الخصم (اختياري)",
+    stockQuantity:"الكمية في المخزون",
+    productImage:"صورة المنتج",
+    imageNote:"الصيغ المدعومة JPG وPNG وWEBP وGIF. الحد الأقصى 5 ميجابايت.",
+    saveProduct:"حفظ المنتج",
+    cancelEdit:"إلغاء التعديل",
+    manageOffers:"🎁 إدارة العروض والهدايا",
+    offersHint:"أنشئ عروضًا مثل: اشتري 3 تيشيرتات وخد واحد هدية، أو الشحن مجاني. العروض المنشورة ستظهر للزوار بعد ربط الصفحة الرئيسية بها.",
+    offerTitle:"عنوان العرض",
+    offerDetails:"تفاصيل العرض",
+    offerType:"نوع العرض",
+    generalOffer:"عرض عام",
+    freeGift:"هدية مجانية",
+    quantityOffer:"عرض كمية ومنتجات",
+    freeShipping:"شحن مجاني",
+    publishOfferNow:"نشر العرض مباشرة",
+    saveOffer:"حفظ العرض",
+    currentOffers:"العروض الحالية",
+    messagesHint:"اكتب رسالة للزوار مثل إعلان عن وصول منتجات جديدة أو تنبيه مهم. الرسالة النشطة ستظهر على الصفحة الرئيسية بعد ربطها بها.",
+    messageText:"نص الرسالة",
+    publishMessage:"نشر الرسالة",
+    currentMessages:"الرسائل الحالية",
+    storeInOnePlace:"متجرك في مكان واحد 💜",
+    keepTrack:"تابع المنتجات والطلبات والعروض والرسائل باستمرار.",
+    manageProductsArrow:"إدارة المنتجات ←",
+    orderNumber:"رقم الطلب",
+    customer:"العميل",
+    phone:"الهاتف",
+    address:"العنوان",
+    total:"الإجمالي",
+    status:"الحالة",
+    edit:"تعديل",
+    save:"حفظ",
+    image:"الصورة",
+    product:"المنتج",
+    oldPrice:"السعر القديم",
+    stock:"المخزون",
+    actions:"الإجراءات",
+    noImage:"لا توجد صورة",
+    delete:"حذف",
+    offer:"العرض",
+    type:"النوع",
+    published:"منشور",
+    inactive:"متوقف",
+    publishedFemale:"منشورة",
+    inactiveFemale:"متوقفة",
+    disable:"إيقاف",
+    publish:"نشر",
+    pending:"قيد الانتظار",
+    confirmed:"تم التأكيد",
+    processing:"قيد التجهيز",
+    delivered:"تم التسليم",
+    cancelled:"ملغي",
+    unsupportedImage:"نوع الصورة غير مدعوم.",
+    imageTooLarge:"حجم الصورة أكبر من 5 ميجابايت.",
+    editProduct:"تعديل المنتج",
+    saveChanges:"حفظ التعديلات",
+    saving:"جاري الحفظ...",
+    invalidProduct:"راجع البيانات. يجب أن يكون السعر القديم أكبر من السعر الحالي عند وجود خصم.",
+    orderUpdated:"تم تحديث حالة الطلب.",
+    orderUpdateFailed:"تعذر تحديث حالة الطلب.",
+    confirmDeleteProduct:"هل تريد حذف هذا المنتج؟",
+    productDeleted:"تم حذف المنتج.",
+    productUpdated:"تم تعديل المنتج.",
+    productAdded:"تمت إضافة المنتج.",
+    unexpectedError:"حدث خطأ غير متوقع.",
+    enterOfferTitle:"اكتب عنوان العرض أولاً.",
+    offerUpdated:"تم تعديل العرض.",
+    offerAdded:"تم نشر العرض.",
+    offerDisabled:"تم إيقاف العرض.",
+    confirmDeleteOffer:"هل تريد حذف هذا العرض؟",
+    offerDeleted:"تم حذف العرض.",
+    enterMessage:"اكتب نص الرسالة أولاً.",
+    messageUpdated:"تم تعديل الرسالة.",
+    messageAdded:"تم نشر الرسالة.",
+    messageDisabled:"تم إيقاف الرسالة.",
+    confirmDeleteMessage:"هل تريد حذف هذه الرسالة؟",
+    messageDeleted:"تم حذف الرسالة.",
+    noPermission:"ليس لديك صلاحية دخول لوحة الإدارة.",
+    imagePreview:"معاينة صورة المنتج",
+    offerExample:"مثال: اشتري 3 وخد الرابع هدية",
+    offerPlaceholder:"اكتب تفاصيل العرض وشروطه إن وجدت",
+    messagePlaceholder:"اكتب رسالتك للزوار هنا...",
+    englishButton:"🌐 English",
+    arabicButton:"🌐 العربية",
+    dashboardTitle:"Dukan Elbnat | Dashboard"
+  },
 
-const translations = {
-  "دكان البنات": "Dukan Elbnat",
-  "🌐 English": "🌐 العربية",
-  "🌐 العربية": "🌐 English",
-  "⌂ الرجوع للصفحة الرئيسية": "⌂ Back to Home",
-  "تسجيل الخروج ↪": "Log Out ↪",
-  "القائمة الرئيسية": "Main Menu",
-  "الرئيسية والطلبات": "Dashboard & Orders",
-  "المنتجات والخصومات": "Products & Discounts",
-  "إضافة منتج": "Add Product",
-  "العروض والهدايا": "Offers & Gifts",
-  "رسائل الموقع": "Website Messages",
-  "دايماً معك ✨": "Always With You ✨",
-  "مرحباً بك في لوحة التحكم": "Welcome to Your Dashboard",
-  "أدر متجرك بكل سهولة واحترافية، وتابع المنتجات والطلبات والعروض والرسائل من مكان واحد.": "Manage your store easily and professionally. Track products, orders, offers, and messages in one place.",
-  "إجمالي المنتجات": "Total Products",
-  "إجمالي الطلبات": "Total Orders",
-  "الطلبات المعلقة": "Pending Orders",
-  "إدارة المتجر": "Store Management",
-  "أضف منتجاً جديداً للمتجر": "Add a new product to your store",
-  "إدارة المنتجات": "Manage Products",
-  "تعديل المنتجات والخصومات": "Edit products and discounts",
-  "عرض الطلبات": "View Orders",
-  "راجع الطلبات وحدّث حالتها": "Review orders and update their status",
-  "الطلبات": "Orders",
-  "المنتجات": "Products",
-  "العروض": "Offers",
-  "الرسائل": "Messages",
-  "إدارة الطلبات": "Manage Orders",
-  "جاري تحميل الطلبات...": "Loading orders...",
-  "جاري تحميل المنتجات...": "Loading products...",
-  "جاري تحميل العروض...": "Loading offers...",
-  "جاري تحميل الرسائل...": "Loading messages...",
-  "لا توجد طلبات حتى الآن.": "No orders yet.",
-  "لا توجد منتجات حتى الآن.": "No products yet.",
-  "لا توجد عروض حتى الآن.": "No offers yet.",
-  "لا توجد رسائل حتى الآن.": "No messages yet.",
-  "لتفعيل خصم على منتج، اضغط تعديل واكتب السعر الحالي بعد الخصم والسعر القديم قبل الخصم. سيظهر الخصم في قسم العروض بالموقع.": "To add a discount, click Edit and enter the current discounted price and the original price. The discount will appear in the store's offers section.",
-  "إضافة منتج جديد": "Add New Product",
-  "اسم المنتج": "Product Name",
-  "وصف المنتج": "Product Description",
-  "السعر الحالي": "Current Price",
-  "السعر قبل الخصم (اختياري)": "Original Price (Optional)",
-  "الكمية في المخزون": "Stock Quantity",
-  "صورة المنتج": "Product Image",
-  "الصيغ المدعومة JPG وPNG وWEBP وGIF. الحد الأقصى 5 ميجابايت.": "Supported formats: JPG, PNG, WEBP, GIF. Maximum size: 5 MB.",
-  "معاينة صورة المنتج": "Product Image Preview",
-  "حفظ المنتج": "Save Product",
-  "إلغاء التعديل": "Cancel Editing",
-  "🎁 إدارة العروض والهدايا": "🎁 Manage Offers & Gifts",
-  "أنشئ عروضًا مثل: اشتري 3 تيشيرتات وخد واحد هدية، أو الشحن مجاني. العروض المنشورة ستظهر للزوار بعد ربط الصفحة الرئيسية بها.": "Create offers such as Buy 3 T-shirts and Get 1 Free, or Free Shipping. Published offers will appear to visitors once connected to the home page.",
-  "عنوان العرض": "Offer Title",
-  "مثال: اشتري 3 وخد الرابع هدية": "Example: Buy 3 and Get the 4th Free",
-  "تفاصيل العرض": "Offer Details",
-  "اكتب تفاصيل العرض وشروطه إن وجدت": "Enter offer details and conditions, if any",
-  "نوع العرض": "Offer Type",
-  "عرض عام": "General Offer",
-  "هدية مجانية": "Free Gift",
-  "عرض كمية ومنتجات": "Quantity Offer",
-  "شحن مجاني": "Free Shipping",
-  "نشر العرض مباشرة": "Publish Offer Immediately",
-  "حفظ العرض": "Save Offer",
-  "العروض الحالية": "Current Offers",
-  "💬 رسائل الموقع": "💬 Website Messages",
-  "اكتب رسالة للزوار مثل إعلان عن وصول منتجات جديدة أو تنبيه مهم. الرسالة النشطة ستظهر على الصفحة الرئيسية بعد ربطها بها.": "Write a message for visitors, such as announcing new products or an important notice. Active messages will appear on the home page once connected.",
-  "نص الرسالة": "Message Text",
-  "اكتب رسالتك للزوار هنا...": "Write your message to visitors here...",
-  "نشر الرسالة": "Publish Message",
-  "الرسائل الحالية": "Current Messages",
-  "متجرك في مكان واحد 💜": "Your Store in One Place 💜",
-  "تابع المنتجات والطلبات والعروض والرسائل باستمرار.": "Keep track of products, orders, offers, and messages.",
-  "إدارة المنتجات ←": "Manage Products ←",
-
-  "رقم الطلب": "Order ID",
-  "العميل": "Customer",
-  "الهاتف": "Phone",
-  "العنوان": "Address",
-  "الإجمالي": "Total",
-  "الحالة": "Status",
-  "تعديل": "Edit",
-  "حفظ": "Save",
-  "الصورة": "Image",
-  "المنتج": "Product",
-  "السعر القديم": "Old Price",
-  "المخزون": "Stock",
-  "الإجراءات": "Actions",
-  "لا توجد صورة": "No Image",
-  "حذف": "Delete",
-  "العرض": "Offer",
-  "النوع": "Type",
-  "منشور": "Published",
-  "متوقف": "Inactive",
-  "إيقاف": "Disable",
-  "نشر": "Publish",
-  "منشورة": "Published",
-  "متوقفة": "Inactive",
-
-  "قيد الانتظار": "Pending",
-  "تم التأكيد": "Confirmed",
-  "قيد التجهيز": "Processing",
-  "تم التسليم": "Delivered",
-  "ملغي": "Cancelled",
-
-  "نوع الصورة غير مدعوم.": "Unsupported image format.",
-  "حجم الصورة أكبر من 5 ميجابايت.": "Image size exceeds 5 MB.",
-  "تعديل المنتج": "Edit Product",
-  "حفظ التعديلات": "Save Changes",
-  "جاري الحفظ...": "Saving...",
-  "راجع البيانات. يجب أن يكون السعر القديم أكبر من السعر الحالي عند وجود خصم.": "Please check the data. The original price must be greater than the current price when applying a discount.",
-  "تم تحديث حالة الطلب.": "Order status updated.",
-  "تعذر تحديث حالة الطلب.": "Could not update order status.",
-  "هل تريد حذف هذا المنتج؟": "Do you want to delete this product?",
-  "تم حذف المنتج.": "Product deleted.",
-  "تم تعديل المنتج.": "Product updated.",
-  "تمت إضافة المنتج.": "Product added successfully.",
-  "حدث خطأ غير متوقع.": "An unexpected error occurred.",
-  "اكتب عنوان العرض أولاً.": "Please enter the offer title first.",
-  "تم تعديل العرض.": "Offer updated.",
-  "تم نشر العرض.": "Offer published.",
-  "تم إيقاف العرض.": "Offer disabled.",
-  "هل تريد حذف هذا العرض؟": "Do you want to delete this offer?",
-  "تم حذف العرض.": "Offer deleted.",
-  "اكتب نص الرسالة أولاً.": "Please enter the message first.",
-  "تم تعديل الرسالة.": "Message updated.",
-  "تم نشر الرسالة.": "Message published.",
-  "تم إيقاف الرسالة.": "Message disabled.",
-  "هل تريد حذف هذه الرسالة؟": "Do you want to delete this message?",
-  "تم حذف الرسالة.": "Message deleted.",
-  "ليس لديك صلاحية دخول لوحة الإدارة.": "You do not have permission to access the admin dashboard."
+  en: {
+    storeName:"Dukan Elbnat",
+    homeBtn:"⌂ Back to Home",
+    logout:"Log Out ↪",
+    mainMenu:"Main Menu",
+    dashboardOrders:"Dashboard & Orders",
+    productsDiscounts:"Products & Discounts",
+    addProduct:"Add Product",
+    offersGifts:"Offers & Gifts",
+    websiteMessages:"Website Messages",
+    alwaysWithYou:"Always With You ✨",
+    welcomeTitle:"Welcome to Your Dashboard",
+    welcomeText:"Manage your store easily and professionally. Track products, orders, offers, and messages in one place.",
+    totalProducts:"Total Products",
+    totalOrders:"Total Orders",
+    pendingOrders:"Pending Orders",
+    storeManagement:"Store Management",
+    addProductHint:"Add a new product to your store",
+    manageProducts:"Manage Products",
+    editProductsHint:"Edit products and discounts",
+    viewOrders:"View Orders",
+    reviewOrdersHint:"Review orders and update their status",
+    orders:"Orders",
+    products:"Products",
+    offers:"Offers",
+    messages:"Messages",
+    manageOrders:"Manage Orders",
+    loadingOrders:"Loading orders...",
+    loadingProducts:"Loading products...",
+    loadingOffers:"Loading offers...",
+    loadingMessages:"Loading messages...",
+    noOrders:"No orders yet.",
+    noProducts:"No products yet.",
+    noOffers:"No offers yet.",
+    noMessages:"No messages yet.",
+    discountHint:"To add a discount, click Edit and enter the current discounted price and the original price. The discount will appear in the store's offers section.",
+    newProduct:"Add New Product",
+    productName:"Product Name",
+    productDescription:"Product Description",
+    currentPrice:"Current Price",
+    oldPriceOptional:"Original Price (Optional)",
+    stockQuantity:"Stock Quantity",
+    productImage:"Product Image",
+    imageNote:"Supported formats: JPG, PNG, WEBP, GIF. Maximum size: 5 MB.",
+    saveProduct:"Save Product",
+    cancelEdit:"Cancel Editing",
+    manageOffers:"🎁 Manage Offers & Gifts",
+    offersHint:"Create offers such as Buy 3 T-shirts and Get 1 Free, or Free Shipping. Published offers will appear to visitors once connected to the home page.",
+    offerTitle:"Offer Title",
+    offerDetails:"Offer Details",
+    offerType:"Offer Type",
+    generalOffer:"General Offer",
+    freeGift:"Free Gift",
+    quantityOffer:"Quantity Offer",
+    freeShipping:"Free Shipping",
+    publishOfferNow:"Publish Offer Immediately",
+    saveOffer:"Save Offer",
+    messagesHint:"Write a message for visitors, such as announcing new products or an important notice. Active messages will appear on the home page once connected.",
+    messageText:"Message Text",
+    publishMessage:"Publish Message",
+    currentMessages:"Current Messages",
+    storeInOnePlace:"Your Store in One Place 💜",
+    keepTrack:"Keep track of products, orders, offers, and messages.",
+    manageProductsArrow:"Manage Products ←",
+    orderNumber:"Order ID",
+    customer:"Customer",
+    phone:"Phone",
+    address:"Address",
+    total:"Total",
+    status:"Status",
+    edit:"Edit",
+    save:"Save",
+    image:"Image",
+    product:"Product",
+    oldPrice:"Old Price",
+    stock:"Stock",
+    actions:"Actions",
+    noImage:"No Image",
+    delete:"Delete",
+    offer:"Offer",
+    type:"Type",
+    published:"Published",
+    inactive:"Inactive",
+    publishedFemale:"Published",
+    inactiveFemale:"Inactive",
+    disable:"Disable",
+    publish:"Publish",
+    pending:"Pending",
+    confirmed:"Confirmed",
+    processing:"Processing",
+    delivered:"Delivered",
+    cancelled:"Cancelled",
+    unsupportedImage:"Unsupported image format.",
+    imageTooLarge:"Image size exceeds 5 MB.",
+    editProduct:"Edit Product",
+    saveChanges:"Save Changes",
+    saving:"Saving...",
+    invalidProduct:"Please check the data. The original price must be greater than the current price when applying a discount.",
+    orderUpdated:"Order status updated.",
+    orderUpdateFailed:"Could not update order status.",
+    confirmDeleteProduct:"Do you want to delete this product?",
+    productDeleted:"Product deleted.",
+    productUpdated:"Product updated.",
+    productAdded:"Product added successfully.",
+    unexpectedError:"An unexpected error occurred.",
+    enterOfferTitle:"Please enter the offer title first.",
+    offerUpdated:"Offer updated.",
+    offerAdded:"Offer published.",
+    offerDisabled:"Offer disabled.",
+    confirmDeleteOffer:"Do you want to delete this offer?",
+    offerDeleted:"Offer deleted.",
+    enterMessage:"Please enter the message first.",
+    messageUpdated:"Message updated.",
+    messageAdded:"Message published.",
+    messageDisabled:"Message disabled.",
+    confirmDeleteMessage:"Do you want to delete this message?",
+    messageDeleted:"Message deleted.",
+    noPermission:"You do not have permission to access the admin dashboard.",
+    imagePreview:"Product Image Preview",
+    offerExample:"Example: Buy 3 and Get the 4th Free",
+    offerPlaceholder:"Enter offer details and conditions, if any",
+    messagePlaceholder:"Write your message to visitors here...",
+    englishButton:"🌐 English",
+    arabicButton:"🌐 العربية",
+    dashboardTitle:"Dukan Elbnat | Dashboard"
+  }
 };
-
-const reverseTranslations = Object.fromEntries(
-  Object.entries(translations).map(([ar, en]) => [en, ar])
-);
 
 let currentLanguage = localStorage.getItem("ownerLanguage") || "ar";
 
-function translateText(text) {
-  const trimmed = text.trim();
-  if (!trimmed) return text;
-
-  const translated = currentLanguage === "en"
-    ? translations[trimmed]
-    : reverseTranslations[trimmed];
-
-  if (!translated) return text;
-
-  return text.replace(trimmed, translated);
+if (currentLanguage !== "ar" && currentLanguage !== "en") {
+  currentLanguage = "ar";
 }
 
-function translatePage() {
+function t(key) {
+  return words[currentLanguage][key] || words.ar[key] || key;
+}
+
+function translateStatic() {
   document.documentElement.lang = currentLanguage;
   document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
 
-  document.querySelectorAll("body *").forEach(element => {
-    element.childNodes.forEach(node => {
-      if (node.nodeType === Node.TEXT_NODE) {
-        node.textContent = translateText(node.textContent);
-      }
-    });
-
-    if (element.hasAttribute("placeholder")) {
-      element.setAttribute(
-        "placeholder",
-        translateText(element.getAttribute("placeholder"))
-      );
-    }
-
-    if (element.hasAttribute("alt")) {
-      element.setAttribute(
-        "alt",
-        translateText(element.getAttribute("alt"))
-      );
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    if (words[currentLanguage][key]) {
+      element.textContent = t(key);
     }
   });
 
   $("languageBtn").textContent =
-    currentLanguage === "ar" ? "🌐 English" : "🌐 العربية";
+    currentLanguage === "ar" ? t("englishButton") : t("arabicButton");
 
-  document.title = currentLanguage === "ar"
-    ? "دكان البنات | لوحة التحكم"
-    : "Dukan Elbnat | Dashboard";
+  $("productImage").setAttribute("aria-label", t("productImage"));
+  $("imagePreview").alt = t("imagePreview");
+
+  $("promotionTitle").placeholder = t("offerExample");
+  $("promotionDescription").placeholder = t("offerPlaceholder");
+  $("siteMessage").placeholder = t("messagePlaceholder");
+
+  document.title = t("dashboardTitle");
 }
 
 $("languageBtn").addEventListener("click", () => {
   currentLanguage = currentLanguage === "ar" ? "en" : "ar";
   localStorage.setItem("ownerLanguage", currentLanguage);
-  translatePage();
-});
 
-const languageObserver = new MutationObserver(() => {
-  translatePage();
-});
+  translateStatic();
 
-languageObserver.observe(document.body, {
-  childList: true,
-  subtree: true,
-  characterData: true
-});
+  loadOrders().catch(showError);
+  loadProducts().catch(showError);
 
-/* ===============================
-   الحالات
-================================ */
+  if (!$("promotions").classList.contains("hidden")) {
+    loadPromotions().catch(showError);
+  }
+
+  if (!$("messages").classList.contains("hidden")) {
+    loadMessages().catch(showError);
+  }
+});
 
 const statuses = {
-  Pending: "قيد الانتظار",
-  Confirmed: "تم التأكيد",
-  Processing: "قيد التجهيز",
-  Delivered: "تم التسليم",
-  Cancelled: "ملغي"
+  Pending: "pending",
+  Confirmed: "confirmed",
+  Processing: "processing",
+  Delivered: "delivered",
+  Cancelled: "cancelled"
 };
 
-function notify(message, error = false) {
+function notify(messageKey, error = false) {
   const box = $("notice");
-  box.textContent = message;
+  box.textContent = t(messageKey);
   box.style.display = "block";
   box.style.background = error ? "#ffe8e8" : "#e3eee7";
   box.style.color = error ? "#a52a2a" : "#164d37";
-  translatePage();
-  window.scrollTo({top: 0, behavior: "smooth"});
+  window.scrollTo({top:0, behavior:"smooth"});
 }
 
 function showError(error) {
   console.error(error);
-  notify(error.message || "حدث خطأ غير متوقع.", true);
+  const box = $("notice");
+  box.textContent = error.message || t("unexpectedError");
+  box.style.display = "block";
+  box.style.background = "#ffe8e8";
+  box.style.color = "#a52a2a";
+  window.scrollTo({top:0, behavior:"smooth"});
 }
 
 function imageUrl(path) {
@@ -608,19 +732,17 @@ function imageUrl(path) {
   return db.storage.from("products").getPublicUrl(path).data.publicUrl;
 }
 
-/* ===============================
-   التحقق من صلاحية المالك
-================================ */
+/* التحقق من صلاحية المالك */
 
 async function checkOwner() {
-  const {data: authData, error: authError} = await db.auth.getUser();
+  const {data:authData, error:authError} = await db.auth.getUser();
 
   if (authError || !authData.user) {
     location.href = "index.html";
     return false;
   }
 
-  const {data: profile, error: profileError} = await db
+  const {data:profile, error:profileError} = await db
     .from("profiles")
     .select("role")
     .eq("id", authData.user.id)
@@ -628,23 +750,20 @@ async function checkOwner() {
 
   if (profileError || !profile || profile.role !== "owner") {
     document.body.innerHTML =
-      "<h2 style='text-align:center;margin:80px'>ليس لديك صلاحية دخول لوحة الإدارة.</h2>";
-    translatePage();
+      `<h2 style="text-align:center;margin:80px">${t("noPermission")}</h2>`;
     return false;
   }
 
   return true;
 }
 
-/* ===============================
-   الإحصائيات
-================================ */
+/* الإحصائيات */
 
 async function loadDashboard() {
   const [products, orders, pending] = await Promise.all([
-    db.from("products").select("id", {count: "exact", head: true}),
-    db.from("orders").select("id", {count: "exact", head: true}),
-    db.from("orders").select("id", {count: "exact", head: true}).eq("status", "Pending")
+    db.from("products").select("id", {count:"exact", head:true}),
+    db.from("orders").select("id", {count:"exact", head:true}),
+    db.from("orders").select("id", {count:"exact", head:true}).eq("status","Pending")
   ]);
 
   if (products.error) throw products.error;
@@ -656,15 +775,13 @@ async function loadDashboard() {
   $("pendingCount").textContent = pending.count ?? 0;
 }
 
-/* ===============================
-   تحميل الطلبات
-================================ */
+/* الطلبات */
 
 async function loadOrders() {
-  const {data: orders, error} = await db
+  const {data:orders, error} = await db
     .from("orders")
     .select("*")
-    .order("created_at", {ascending: false});
+    .order("created_at", {ascending:false});
 
   if (error) throw error;
 
@@ -672,23 +789,24 @@ async function loadOrders() {
   container.replaceChildren();
 
   if (!orders || !orders.length) {
-    container.innerHTML = '<div class="empty">لا توجد طلبات حتى الآن.</div>';
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = t("noOrders");
+    container.appendChild(empty);
     return;
   }
 
   const table = document.createElement("table");
   table.innerHTML = `
-    <thead>
-      <tr>
-        <th>رقم الطلب</th>
-        <th>العميل</th>
-        <th>الهاتف</th>
-        <th>العنوان</th>
-        <th>الإجمالي</th>
-        <th>الحالة</th>
-        <th>تعديل</th>
-      </tr>
-    </thead>
+    <thead><tr>
+      <th>${t("orderNumber")}</th>
+      <th>${t("customer")}</th>
+      <th>${t("phone")}</th>
+      <th>${t("address")}</th>
+      <th>${t("total")}</th>
+      <th>${t("status")}</th>
+      <th>${t("edit")}</th>
+    </tr></thead>
     <tbody></tbody>
   `;
 
@@ -700,6 +818,7 @@ async function loadOrders() {
     function cell(value) {
       const td = document.createElement("td");
       td.textContent = value ?? "";
+      td.dir = "auto";
       return td;
     }
 
@@ -714,12 +833,10 @@ async function loadOrders() {
     const statusCell = document.createElement("td");
     const select = document.createElement("select");
 
-    Object.entries(statuses).forEach(([value, label]) => {
+    Object.entries(statuses).forEach(([value, key]) => {
       const option = document.createElement("option");
       option.value = value;
-      option.textContent = currentLanguage === "ar"
-        ? label
-        : translations[label] || label;
+      option.textContent = t(key);
       option.selected = order.status === value;
       select.appendChild(option);
     });
@@ -729,22 +846,24 @@ async function loadOrders() {
     const actionCell = document.createElement("td");
     const save = document.createElement("button");
     save.className = "primary";
-    save.textContent = currentLanguage === "ar" ? "حفظ" : "Save";
+    save.textContent = t("save");
 
     save.addEventListener("click", async () => {
       save.disabled = true;
+
       try {
         const {data, error} = await db.rpc("update_order_status", {
-          p_order_id: order.id,
-          p_status: select.value
+          p_order_id:order.id,
+          p_status:select.value
         });
 
         if (error) throw error;
+
         if (data && data.success === false) {
-          throw new Error(data.message || "تعذر تحديث حالة الطلب.");
+          throw new Error(t("orderUpdateFailed"));
         }
 
-        notify("تم تحديث حالة الطلب.");
+        notify("orderUpdated");
         await refresh();
       } catch (error) {
         showError(error);
@@ -759,18 +878,15 @@ async function loadOrders() {
   });
 
   container.appendChild(table);
-  translatePage();
 }
 
-/* ===============================
-   تحميل المنتجات
-================================ */
+/* المنتجات */
 
 async function loadProducts() {
-  const {data: products, error} = await db
+  const {data:products, error} = await db
     .from("products")
     .select("*")
-    .order("id", {ascending: false});
+    .order("id", {ascending:false});
 
   if (error) throw error;
 
@@ -778,22 +894,23 @@ async function loadProducts() {
   container.replaceChildren();
 
   if (!products || !products.length) {
-    container.innerHTML = '<div class="empty">لا توجد منتجات حتى الآن.</div>';
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = t("noProducts");
+    container.appendChild(empty);
     return;
   }
 
   const table = document.createElement("table");
   table.innerHTML = `
-    <thead>
-      <tr>
-        <th>الصورة</th>
-        <th>المنتج</th>
-        <th>السعر الحالي</th>
-        <th>السعر القديم</th>
-        <th>المخزون</th>
-        <th>الإجراءات</th>
-      </tr>
-    </thead>
+    <thead><tr>
+      <th>${t("image")}</th>
+      <th>${t("product")}</th>
+      <th>${t("currentPrice")}</th>
+      <th>${t("oldPrice")}</th>
+      <th>${t("stock")}</th>
+      <th>${t("actions")}</th>
+    </tr></thead>
     <tbody></tbody>
   `;
 
@@ -807,15 +924,16 @@ async function loadProducts() {
       const img = document.createElement("img");
       img.className = "product-image";
       img.src = imageUrl(product.image);
-      img.alt = product.name || "صورة المنتج";
+      img.alt = product.name || t("productImage");
       imageCell.appendChild(img);
     } else {
-      imageCell.textContent = "لا توجد صورة";
+      imageCell.textContent = t("noImage");
     }
 
     function cell(value) {
       const td = document.createElement("td");
       td.textContent = value ?? "";
+      td.dir = "auto";
       return td;
     }
 
@@ -833,32 +951,31 @@ async function loadProducts() {
 
     const edit = document.createElement("button");
     edit.className = "secondary";
-    edit.textContent = "تعديل";
+    edit.textContent = t("edit");
     edit.addEventListener("click", () => editProduct(product));
 
     const remove = document.createElement("button");
     remove.className = "danger";
-    remove.textContent = "حذف";
+    remove.textContent = t("delete");
 
     remove.addEventListener("click", async () => {
-      if (!confirm(currentLanguage === "ar"
-        ? "هل تريد حذف هذا المنتج؟"
-        : "Do you want to delete this product?")) return;
+      if (!confirm(t("confirmDeleteProduct"))) return;
 
       remove.disabled = true;
+
       try {
-        const {error} = await db.from("products").delete().eq("id", product.id);
+        const {error} = await db.from("products").delete().eq("id",product.id);
         if (error) throw error;
 
         if (product.image && !/^https?:\/\//i.test(product.image)) {
-          const {error: storageError} = await db.storage
+          const {error:storageError} = await db.storage
             .from("products")
             .remove([product.image]);
 
           if (storageError) console.error(storageError);
         }
 
-        notify("تم حذف المنتج.");
+        notify("productDeleted");
         await refresh();
       } catch (error) {
         showError(error);
@@ -867,22 +984,19 @@ async function loadProducts() {
       }
     });
 
-    group.append(edit, remove);
+    group.append(edit,remove);
     actions.appendChild(group);
     tr.appendChild(actions);
     tbody.appendChild(tr);
   });
 
   container.appendChild(table);
-  translatePage();
 }
 
-/* ===============================
-   التنقل بين الأقسام
-================================ */
+/* التنقل بين الأقسام */
 
 function showTab(tab) {
-  ["orders", "products", "add", "promotions", "messages"].forEach(name => {
+  ["orders","products","add","promotions","messages"].forEach(name => {
     $(name).classList.toggle("hidden", name !== tab);
   });
 
@@ -898,15 +1012,14 @@ document.querySelectorAll("[data-tab]").forEach(button => {
   button.addEventListener("click", () => showTab(button.dataset.tab));
 });
 
-/* ===============================
-   معاينة الصور
-================================ */
+/* معاينة الصور */
 
 function clearPreview() {
   if (previewUrl) {
     URL.revokeObjectURL(previewUrl);
     previewUrl = null;
   }
+
   $("imagePreview").src = "";
   $("imagePreview").classList.add("hidden");
 }
@@ -914,19 +1027,20 @@ function clearPreview() {
 $("productImage").addEventListener("change", () => {
   const file = $("productImage").files[0];
   clearPreview();
+
   if (!file) return;
 
-  const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+  const allowedTypes = ["image/jpeg","image/png","image/webp","image/gif"];
 
   if (!allowedTypes.includes(file.type)) {
     $("productImage").value = "";
-    notify("نوع الصورة غير مدعوم.", true);
+    notify("unsupportedImage",true);
     return;
   }
 
   if (file.size > 5 * 1024 * 1024) {
     $("productImage").value = "";
-    notify("حجم الصورة أكبر من 5 ميجابايت.", true);
+    notify("imageTooLarge",true);
     return;
   }
 
@@ -935,19 +1049,18 @@ $("productImage").addEventListener("change", () => {
   $("imagePreview").classList.remove("hidden");
 });
 
-/* ===============================
-   إضافة وتعديل المنتجات
-================================ */
+/* إضافة وتعديل المنتجات */
 
 function resetForm() {
   editingId = null;
   currentImage = null;
+
   $("productForm").reset();
   clearPreview();
-  $("formTitle").textContent = "إضافة منتج جديد";
-  $("saveProductBtn").textContent = "حفظ المنتج";
+
+  $("formTitle").textContent = t("newProduct");
+  $("saveProductBtn").textContent = t("saveProduct");
   $("cancelEditBtn").classList.add("hidden");
-  translatePage();
 }
 
 function editProduct(product) {
@@ -968,29 +1081,29 @@ function editProduct(product) {
     $("imagePreview").classList.remove("hidden");
   }
 
-  $("formTitle").textContent = "تعديل المنتج";
-  $("saveProductBtn").textContent = "حفظ التعديلات";
+  $("formTitle").textContent = t("editProduct");
+  $("saveProductBtn").textContent = t("saveChanges");
   $("cancelEditBtn").classList.remove("hidden");
-  translatePage();
+
   showTab("add");
 }
 
-$("cancelEditBtn").addEventListener("click", resetForm);
+$("cancelEditBtn").addEventListener("click",resetForm);
 
 async function uploadImage(file) {
-  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const safeName = file.name.replace(/[^a-zA-Z0-9.\_-]/g,"_");
   const path = `${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
 
-  const {error} = await db.storage.from("products").upload(path, file, {
-    contentType: file.type,
-    upsert: false
+  const {error} = await db.storage.from("products").upload(path,file,{
+    contentType:file.type,
+    upsert:false
   });
 
   if (error) throw error;
   return path;
 }
 
-$("productForm").addEventListener("submit", async event => {
+$("productForm").addEventListener("submit",async event => {
   event.preventDefault();
   if (busy) return;
 
@@ -1008,20 +1121,20 @@ $("productForm").addEventListener("submit", async event => {
     !Number.isInteger(stock) || stock < 0 ||
     (oldPrice !== null && (!Number.isFinite(oldPrice) || oldPrice <= price))
   ) {
-    notify("راجع البيانات. يجب أن يكون السعر القديم أكبر من السعر الحالي عند وجود خصم.", true);
+    notify("invalidProduct",true);
     return;
   }
 
   busy = true;
   const button = $("saveProductBtn");
   button.disabled = true;
-  button.textContent = "جاري الحفظ...";
-  translatePage();
+  button.textContent = t("saving");
 
   let uploadedPath = null;
 
   try {
     let imagePath = currentImage;
+
     if (imageFile) {
       uploadedPath = await uploadImage(imageFile);
       imagePath = uploadedPath;
@@ -1031,14 +1144,15 @@ $("productForm").addEventListener("submit", async event => {
       name,
       description,
       price,
-      old_price: oldPrice,
+      old_price:oldPrice,
       stock,
-      image: imagePath
+      image:imagePath
     };
 
     let result;
+
     if (editingId) {
-      result = await db.from("products").update(productData).eq("id", editingId);
+      result = await db.from("products").update(productData).eq("id",editingId);
     } else {
       result = await db.from("products").insert(productData);
     }
@@ -1046,11 +1160,11 @@ $("productForm").addEventListener("submit", async event => {
     if (result.error) throw result.error;
 
     if (imageFile && currentImage && !/^https?:\/\//i.test(currentImage)) {
-      const {error: oldImageError} = await db.storage.from("products").remove([currentImage]);
+      const {error:oldImageError} = await db.storage.from("products").remove([currentImage]);
       if (oldImageError) console.error(oldImageError);
     }
 
-    notify(editingId ? "تم تعديل المنتج." : "تمت إضافة المنتج.");
+    notify(editingId ? "productUpdated" : "productAdded");
     resetForm();
     await refresh();
     showTab("products");
@@ -1059,26 +1173,23 @@ $("productForm").addEventListener("submit", async event => {
     if (uploadedPath) {
       await db.storage.from("products").remove([uploadedPath]);
     }
+
     showError(error);
   } finally {
     busy = false;
     button.disabled = false;
-    button.textContent = editingId ? "حفظ التعديلات" : "حفظ المنتج";
-    translatePage();
+    button.textContent = editingId ? t("saveChanges") : t("saveProduct");
   }
 });
 
-/* ===============================
-   إدارة العروض
-================================ */
+/* العروض */
 
 function resetPromotionForm() {
   $("promotionForm").reset();
   $("promotionId").value = "";
   $("promotionActive").checked = true;
-  $("savePromotionBtn").textContent = "حفظ العرض";
+  $("savePromotionBtn").textContent = t("saveOffer");
   $("cancelPromotionBtn").classList.add("hidden");
-  translatePage();
 }
 
 function editPromotion(promo) {
@@ -1087,27 +1198,26 @@ function editPromotion(promo) {
   $("promotionDescription").value = promo.description || "";
   $("promotionType").value = promo.promotion_type || "general";
   $("promotionActive").checked = !!promo.is_active;
-  $("savePromotionBtn").textContent = "حفظ التعديلات";
+  $("savePromotionBtn").textContent = t("saveChanges");
   $("cancelPromotionBtn").classList.remove("hidden");
-  translatePage();
-  window.scrollTo({top: 0, behavior: "smooth"});
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-$("cancelPromotionBtn").addEventListener("click", resetPromotionForm);
+$("cancelPromotionBtn").addEventListener("click",resetPromotionForm);
 
-$("promotionForm").addEventListener("submit", async event => {
+$("promotionForm").addEventListener("submit",async event => {
   event.preventDefault();
 
   const id = $("promotionId").value;
   const payload = {
-    title: $("promotionTitle").value.trim(),
-    description: $("promotionDescription").value.trim(),
-    promotion_type: $("promotionType").value,
-    is_active: $("promotionActive").checked
+    title:$("promotionTitle").value.trim(),
+    description:$("promotionDescription").value.trim(),
+    promotion_type:$("promotionType").value,
+    is_active:$("promotionActive").checked
   };
 
   if (!payload.title) {
-    notify("اكتب عنوان العرض أولاً.", true);
+    notify("enterOfferTitle",true);
     return;
   }
 
@@ -1118,14 +1228,14 @@ $("promotionForm").addEventListener("submit", async event => {
     let result;
 
     if (id) {
-      result = await db.from("promotions").update(payload).eq("id", id);
+      result = await db.from("promotions").update(payload).eq("id",id);
     } else {
       result = await db.from("promotions").insert(payload);
     }
 
     if (result.error) throw result.error;
 
-    notify(id ? "تم تعديل العرض." : "تم نشر العرض.");
+    notify(id ? "offerUpdated" : "offerAdded");
     resetPromotionForm();
     await loadPromotions();
 
@@ -1137,10 +1247,10 @@ $("promotionForm").addEventListener("submit", async event => {
 });
 
 async function loadPromotions() {
-  const {data, error} = await db
+  const {data,error} = await db
     .from("promotions")
     .select("*")
-    .order("created_at", {ascending: false});
+    .order("created_at",{ascending:false});
 
   if (error) throw error;
 
@@ -1148,30 +1258,31 @@ async function loadPromotions() {
   container.replaceChildren();
 
   if (!data || !data.length) {
-    container.innerHTML = '<div class="empty">لا توجد عروض حتى الآن.</div>';
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = t("noOffers");
+    container.appendChild(empty);
     return;
   }
 
   const table = document.createElement("table");
   table.innerHTML = `
-    <thead>
-      <tr>
-        <th>العرض</th>
-        <th>النوع</th>
-        <th>الحالة</th>
-        <th>الإجراءات</th>
-      </tr>
-    </thead>
+    <thead><tr>
+      <th>${t("offer")}</th>
+      <th>${t("type")}</th>
+      <th>${t("status")}</th>
+      <th>${t("actions")}</th>
+    </tr></thead>
     <tbody></tbody>
   `;
 
   const tbody = table.querySelector("tbody");
 
   const typeNames = {
-    general: "عرض عام",
-    gift: "هدية مجانية",
-    quantity: "عرض كمية",
-    free_shipping: "شحن مجاني"
+    general:"generalOffer",
+    gift:"freeGift",
+    quantity:"quantityOffer",
+    free_shipping:"freeShipping"
   };
 
   data.forEach(promo => {
@@ -1180,13 +1291,14 @@ async function loadPromotions() {
     function cell(value) {
       const td = document.createElement("td");
       td.textContent = value ?? "";
+      td.dir = "auto";
       return td;
     }
 
     tr.append(
       cell(promo.title),
-      cell(typeNames[promo.promotion_type] || promo.promotion_type),
-      cell(promo.is_active ? "منشور" : "متوقف")
+      cell(t(typeNames[promo.promotion_type]) || promo.promotion_type),
+      cell(promo.is_active ? t("published") : t("inactive"))
     );
 
     const actions = document.createElement("td");
@@ -1195,21 +1307,24 @@ async function loadPromotions() {
 
     const edit = document.createElement("button");
     edit.className = "secondary";
-    edit.textContent = "تعديل";
-    edit.addEventListener("click", () => editPromotion(promo));
+    edit.textContent = t("edit");
+    edit.addEventListener("click",() => editPromotion(promo));
 
     const toggle = document.createElement("button");
     toggle.className = "blue-btn";
-    toggle.textContent = promo.is_active ? "إيقاف" : "نشر";
+    toggle.textContent = promo.is_active ? t("disable") : t("publish");
 
-    toggle.addEventListener("click", async () => {
+    toggle.addEventListener("click",async () => {
       toggle.disabled = true;
+
       try {
         const {error} = await db.from("promotions")
-          .update({is_active: !promo.is_active})
-          .eq("id", promo.id);
+          .update({is_active:!promo.is_active})
+          .eq("id",promo.id);
+
         if (error) throw error;
-        notify(promo.is_active ? "تم إيقاف العرض." : "تم نشر العرض.");
+
+        notify(promo.is_active ? "offerDisabled" : "offerAdded");
         await loadPromotions();
       } catch (error) {
         showError(error);
@@ -1220,17 +1335,18 @@ async function loadPromotions() {
 
     const remove = document.createElement("button");
     remove.className = "danger";
-    remove.textContent = "حذف";
-    remove.addEventListener("click", async () => {
-      if (!confirm(currentLanguage === "ar"
-        ? "هل تريد حذف هذا العرض؟"
-        : "Do you want to delete this offer?")) return;
+    remove.textContent = t("delete");
+
+    remove.addEventListener("click",async () => {
+      if (!confirm(t("confirmDeleteOffer"))) return;
 
       remove.disabled = true;
+
       try {
-        const {error} = await db.from("promotions").delete().eq("id", promo.id);
+        const {error} = await db.from("promotions").delete().eq("id",promo.id);
         if (error) throw error;
-        notify("تم حذف العرض.");
+
+        notify("offerDeleted");
         await loadPromotions();
       } catch (error) {
         showError(error);
@@ -1239,52 +1355,47 @@ async function loadPromotions() {
       }
     });
 
-    group.append(edit, toggle, remove);
+    group.append(edit,toggle,remove);
     actions.appendChild(group);
     tr.appendChild(actions);
     tbody.appendChild(tr);
   });
 
   container.appendChild(table);
-  translatePage();
 }
 
-/* ===============================
-   إدارة رسائل الموقع
-================================ */
+/* رسائل الموقع */
 
 function resetMessageForm() {
   $("messageForm").reset();
   $("messageId").value = "";
   $("messageActive").checked = true;
-  $("saveMessageBtn").textContent = "نشر الرسالة";
+  $("saveMessageBtn").textContent = t("publishMessage");
   $("cancelMessageBtn").classList.add("hidden");
-  translatePage();
 }
 
 function editMessage(message) {
   $("messageId").value = message.id;
   $("siteMessage").value = message.message || "";
   $("messageActive").checked = !!message.is_active;
-  $("saveMessageBtn").textContent = "حفظ التعديلات";
+  $("saveMessageBtn").textContent = t("saveChanges");
   $("cancelMessageBtn").classList.remove("hidden");
-  translatePage();
-  window.scrollTo({top: 0, behavior: "smooth"});
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-$("cancelMessageBtn").addEventListener("click", resetMessageForm);
+$("cancelMessageBtn").addEventListener("click",resetMessageForm);
 
-$("messageForm").addEventListener("submit", async event => {
+$("messageForm").addEventListener("submit",async event => {
   event.preventDefault();
 
   const id = $("messageId").value;
   const payload = {
-    message: $("siteMessage").value.trim(),
-    is_active: $("messageActive").checked
+    message:$("siteMessage").value.trim(),
+    is_active:$("messageActive").checked
   };
 
   if (!payload.message) {
-    notify("اكتب نص الرسالة أولاً.", true);
+    notify("enterMessage",true);
     return;
   }
 
@@ -1295,14 +1406,14 @@ $("messageForm").addEventListener("submit", async event => {
     let result;
 
     if (id) {
-      result = await db.from("site_messages").update(payload).eq("id", id);
+      result = await db.from("site_messages").update(payload).eq("id",id);
     } else {
       result = await db.from("site_messages").insert(payload);
     }
 
     if (result.error) throw result.error;
 
-    notify(id ? "تم تعديل الرسالة." : "تم نشر الرسالة.");
+    notify(id ? "messageUpdated" : "messageAdded");
     resetMessageForm();
     await loadMessages();
 
@@ -1314,10 +1425,10 @@ $("messageForm").addEventListener("submit", async event => {
 });
 
 async function loadMessages() {
-  const {data, error} = await db
+  const {data,error} = await db
     .from("site_messages")
     .select("*")
-    .order("created_at", {ascending: false});
+    .order("created_at",{ascending:false});
 
   if (error) throw error;
 
@@ -1325,19 +1436,20 @@ async function loadMessages() {
   container.replaceChildren();
 
   if (!data || !data.length) {
-    container.innerHTML = '<div class="empty">لا توجد رسائل حتى الآن.</div>';
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = t("noMessages");
+    container.appendChild(empty);
     return;
   }
 
   const table = document.createElement("table");
   table.innerHTML = `
-    <thead>
-      <tr>
-        <th>الرسالة</th>
-        <th>الحالة</th>
-        <th>الإجراءات</th>
-      </tr>
-    </thead>
+    <thead><tr>
+      <th>${t("messageText")}</th>
+      <th>${t("status")}</th>
+      <th>${t("actions")}</th>
+    </tr></thead>
     <tbody></tbody>
   `;
 
@@ -1348,9 +1460,10 @@ async function loadMessages() {
 
     const textCell = document.createElement("td");
     textCell.textContent = message.message || "";
+    textCell.dir = "auto";
 
     const statusCell = document.createElement("td");
-    statusCell.textContent = message.is_active ? "منشورة" : "متوقفة";
+    statusCell.textContent = message.is_active ? t("publishedFemale") : t("inactiveFemale");
 
     const actions = document.createElement("td");
     const group = document.createElement("div");
@@ -1358,21 +1471,24 @@ async function loadMessages() {
 
     const edit = document.createElement("button");
     edit.className = "secondary";
-    edit.textContent = "تعديل";
-    edit.addEventListener("click", () => editMessage(message));
+    edit.textContent = t("edit");
+    edit.addEventListener("click",() => editMessage(message));
 
     const toggle = document.createElement("button");
     toggle.className = "blue-btn";
-    toggle.textContent = message.is_active ? "إيقاف" : "نشر";
+    toggle.textContent = message.is_active ? t("disable") : t("publish");
 
-    toggle.addEventListener("click", async () => {
+    toggle.addEventListener("click",async () => {
       toggle.disabled = true;
+
       try {
         const {error} = await db.from("site_messages")
-          .update({is_active: !message.is_active})
-          .eq("id", message.id);
+          .update({is_active:!message.is_active})
+          .eq("id",message.id);
+
         if (error) throw error;
-        notify(message.is_active ? "تم إيقاف الرسالة." : "تم نشر الرسالة.");
+
+        notify(message.is_active ? "messageDisabled" : "messageAdded");
         await loadMessages();
       } catch (error) {
         showError(error);
@@ -1383,18 +1499,18 @@ async function loadMessages() {
 
     const remove = document.createElement("button");
     remove.className = "danger";
-    remove.textContent = "حذف";
+    remove.textContent = t("delete");
 
-    remove.addEventListener("click", async () => {
-      if (!confirm(currentLanguage === "ar"
-        ? "هل تريد حذف هذه الرسالة؟"
-        : "Do you want to delete this message?")) return;
+    remove.addEventListener("click",async () => {
+      if (!confirm(t("confirmDeleteMessage"))) return;
 
       remove.disabled = true;
+
       try {
-        const {error} = await db.from("site_messages").delete().eq("id", message.id);
+        const {error} = await db.from("site_messages").delete().eq("id",message.id);
         if (error) throw error;
-        notify("تم حذف الرسالة.");
+
+        notify("messageDeleted");
         await loadMessages();
       } catch (error) {
         showError(error);
@@ -1403,21 +1519,18 @@ async function loadMessages() {
       }
     });
 
-    group.append(edit, toggle, remove);
+    group.append(edit,toggle,remove);
     actions.appendChild(group);
-    tr.append(textCell, statusCell, actions);
+    tr.append(textCell,statusCell,actions);
     tbody.appendChild(tr);
   });
 
   container.appendChild(table);
-  translatePage();
 }
 
-/* ===============================
-   تسجيل الخروج والتشغيل
-================================ */
+/* تسجيل الخروج والتشغيل */
 
-$("logoutBtn").addEventListener("click", async () => {
+$("logoutBtn").addEventListener("click",async () => {
   const button = $("logoutBtn");
   button.disabled = true;
 
@@ -1442,13 +1555,12 @@ async function refresh() {
 
 async function start() {
   try {
-    translatePage();
+    translateStatic();
 
     const allowed = await checkOwner();
     if (!allowed) return;
 
     await refresh();
-    translatePage();
 
   } catch (error) {
     showError(error);
