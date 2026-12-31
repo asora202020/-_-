@@ -178,30 +178,42 @@ async function api(url, options={}) {
         ...options.headers
     };
 
-    const response = await fetch(url, {
-        credentials: "same-origin",
-        ...options,
-        headers
-    });
+const response = await fetch(url, {
+    credentials: "same-origin",
+    ...options,
+    headers
+});
 
-    const data = await response.json().catch(() => ({}));
+const contentType = response.headers.get("content-type") || "";
+let data = {};
 
-    if (response.status === 401) {
-        location.href = "/";
-        throw new Error("يجب تسجيل الدخول أولاً.");
-    }
+if (contentType.includes("application/json")) {
+    data = await response.json();
+} else {
+    const errorText = await response.text();
+    console.error("Server response:", errorText);
 
-    if (response.status === 403) {
-        document.body.innerHTML =
-            "<h2 style='text-align:center;margin:80px'>ليس لديك صلاحية دخول لوحة الإدارة.</h2>";
-        throw new Error("تم رفض الوصول.");
-    }
+    throw new Error(
+        "السيرفر أرسل صفحة HTML بدل JSON. راجع رابط الطلب والسيرفر."
+    );
+}
 
-    if (!response.ok || data.success === false) {
-        throw new Error(data.message || "حدث خطأ.");
-    }
+if (response.status === 401) {
+    location.href = "/";
+    throw new Error("يجب تسجيل الدخول أولاً.");
+}
 
-    return data;
+if (response.status === 403) {
+    document.body.innerHTML =
+        "<h2 style='text-align:center;margin:80px'>ليس لديك صلاحية دخول لوحة الإدارة.</h2>";
+    throw new Error("تم رفض الوصول.");
+}
+
+if (!response.ok || data.success === false) {
+    throw new Error(data.message || "حدث خطأ.");
+}
+
+return data;
 }
 
 async function loadDashboard() {
