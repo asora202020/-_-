@@ -343,6 +343,8 @@ ar:{
  imageError:"تعذر رفع الصورة. تأكد من إعداد Storage وصلاحياته.",
  upload:"جاري الحفظ...",orderStatusError:"تعذر تحديث حالة الطلب.",
  noImage:"بدون صورة",chooseStatus:"اختر الحالة",saving:"جاري الحفظ..."
+ noMessage:"لا توجد رسالة",
+ delete:"حذف",
 },
 en:{
  brand:"Dukan Elbnat",dashboard:"Owner Dashboard",mainMenu:"MAIN MENU",
@@ -377,6 +379,8 @@ en:{
  imageError:"Image upload failed. Check Storage and its permissions.",
  upload:"Saving...",orderStatusError:"Could not update order status.",
  noImage:"No image",chooseStatus:"Choose status",saving:"Saving..."
+ noMessage:"No message",
+ delete:"Delete",
 }
 };
 
@@ -626,14 +630,14 @@ tbody.innerHTML=filtered.map(o=>{
    <td>${escapeHTML(o.customer_name)}</td>
    <td>${escapeHTML(o.phone)}</td>
    <td style="white-space:normal;min-width:180px">${escapeHTML(address)}</td>
-   <td style="white-space:normal;min-width:150px">${note ? escapeHTML(note) : "لا توجد رسالة"}</td>
+   <td style="white-space:normal;min-width:150px">${note ? escapeHTML(note) : t("noMessage")}</td>
    <td>${formatMoney(o.total)}</td>
    <td><span class="status ${current==="pending"?"pending":"active"}">${statusLabel(current)}</span></td>
    <td>
     <select aria-label="${t("status")}" onchange="changeOrderStatus('${escapeHTML(o.id)}',this.value)">
      ${orderStatuses.map(s=>`<option value="${s}" ${s===current?"selected":""}>${statusLabel(s)}</option>`).join("")}
     </select>
-    <button class="btn btn-danger btn-small" onclick="deleteOrder('${escapeHTML(o.id)}')">حذف</button>
+    <button class="btn btn-danger btn-small" onclick="deleteOrder('${escapeHTML(o.id)}')">${t("delete")}</button>
    </td>
   </tr>`;
  }).join("");
