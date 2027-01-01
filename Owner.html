@@ -326,6 +326,8 @@ td .actions{display:flex;gap:6px;align-items:center}
 </section>
 </main>
 </div>
+
+<script>
 "use strict";
 
 /* إعداد Supabase */
@@ -579,8 +581,9 @@ async function loadCategories(){
   if(error) throw error;
 
   categories=data||[];
-  renderCategories();
-  fillCategorySelect();
+renderCategories();
+fillCategorySelect();
+renderProducts();
  }catch(e){
   showError(e);
   if(box){
@@ -1480,5 +1483,3 @@ start();
 </script>
 </body>
 </html>
-
-<script>
