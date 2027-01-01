@@ -641,14 +641,51 @@ tbody.innerHTML=filtered.map(o=>{
 
 async function changeOrderStatus(id,status){
  if(!orderStatuses.includes(status)) return;
+
  try{
-  const {error}=await db.rpc("update_order_status",{p_order_id:id,p_status:status});
+  const {data,error}=await db
+   .from("orders")
+   .update({status:status})
+   .eq("id",id)
+   .select("id,status")
+   .maybeSingle();
+
   if(error) throw error;
+  if(!data) throw new Error("لم يتم تحديث الطلب. تحقق من صلاحيات Supabase.");
+
   const item=orders.find(o=>String(o.id)===String(id));
-  if(item) item.status=status;
+  if(item) item.status=data.status;
+
   renderOrders();
   showNotice("success",t("updated"));
- }catch(e){showError(e);showNotice("error",t("orderStatusError"));await loadOrders()}
+
+ }catch(e){
+  showError(e);
+  await loadOrders();
+ }
+}
+async function deleteOrder(id){
+ if(!confirm("هل أنت متأكد من حذف الطلب؟")) return;
+
+ try{
+  const {data,error}=await db
+   .from("orders")
+   .delete()
+   .eq("id",id)
+   .select("id")
+   .maybeSingle();
+
+  if(error) throw error;
+  if(!data) throw new Error("تعذر حذف الطلب. تحقق من صلاحيات Supabase.");
+
+  orders=orders.filter(o=>String(o.id)!==String(id));
+  renderOrders();
+  updateStats();
+  showNotice("success","تم حذف الطلب بنجاح");
+
+ }catch(e){
+  showError(e);
+ }
 }
 
 /* العروض */
