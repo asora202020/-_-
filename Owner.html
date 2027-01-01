@@ -128,24 +128,46 @@ td .actions{display:flex;gap:6px;align-items:center}
 <body>
 <div class="overlay" id="overlay"></div>
 <div class="app">
+
 <aside class="sidebar" id="sidebar">
  <div class="brand">
   <h2 data-i18n="brand">Diedoo Store</h2>
   <p data-i18n="dashboard">لوحة تحكم المالك</p>
  </div>
+
  <div class="nav-title" data-i18n="mainMenu">القائمة الرئيسية</div>
- <button class="nav-btn active" data-tab="home"><span class="nav-icon">🏠</span><span data-i18n="home">الرئيسية</span></button>
- <button class="nav-btn" data-tab="products"><span class="nav-icon">🛍️</span><span data-i18n="products">المنتجات</span></button>
-  <button class="nav-btn" data-tab="categories">
-  <span class="nav-icon">📂</span>
-  <span data-i18n="categories">الأقسام</span>
-</button>
- <button class="nav-btn" data-tab="orders"><span class="nav-icon">📦</span><span data-i18n="orders">الطلبات</span></button>
- <button class="nav-btn" data-tab="offers"><span class="nav-icon">🎁</span><span data-i18n="offers">العروض</span></button>
- <button class="nav-btn" data-tab="messages"><span class="nav-icon">💬</span><span data-i18n="messages">رسائل الموقع</span></button>
+
+ <button class="nav-btn active" data-tab="home">
+  <span class="nav-icon">🏠</span><span data-i18n="home">الرئيسية</span>
+ </button>
+
+ <button class="nav-btn" data-tab="products">
+  <span class="nav-icon">🛍️</span><span data-i18n="products">المنتجات</span>
+ </button>
+
+ <button class="nav-btn" data-tab="categories">
+  <span class="nav-icon">📂</span><span data-i18n="categories">الأقسام</span>
+ </button>
+
+ <button class="nav-btn" data-tab="orders">
+  <span class="nav-icon">📦</span><span data-i18n="orders">الطلبات</span>
+ </button>
+
+ <button class="nav-btn" data-tab="offers">
+  <span class="nav-icon">🎁</span><span data-i18n="offers">العروض</span>
+ </button>
+
+ <button class="nav-btn" data-tab="messages">
+  <span class="nav-icon">💬</span><span data-i18n="messages">رسائل الموقع</span>
+ </button>
+
  <div class="sidebar-bottom">
-  <button class="nav-btn" id="homeBtn"><span class="nav-icon">🌐</span><span data-i18n="store">عرض المتجر</span></button>
-  <button class="nav-btn" id="logoutBtn"><span class="nav-icon">🚪</span><span data-i18n="logout">تسجيل الخروج</span></button>
+  <button class="nav-btn" id="homeBtn">
+   <span class="nav-icon">🌐</span><span data-i18n="store">عرض المتجر</span>
+  </button>
+  <button class="nav-btn" id="logoutBtn">
+   <span class="nav-icon">🚪</span><span data-i18n="logout">تسجيل الخروج</span>
+  </button>
  </div>
 </aside>
 
@@ -158,7 +180,9 @@ td .actions{display:flex;gap:6px;align-items:center}
    <p data-i18n="subtitle">إدارة Diedoo Store من مكان واحد</p>
   </div>
  </div>
- <div class="top-actions"><button class="lang-btn" id="languageBtn">English</button></div>
+ <div class="top-actions">
+  <button class="lang-btn" id="languageBtn">English</button>
+ </div>
 </header>
 
 <div class="notice error" id="errorNotice"></div>
@@ -166,13 +190,32 @@ td .actions{display:flex;gap:6px;align-items:center}
 
 <section class="content-section active" id="tab-home">
  <div class="stats-grid">
-  <div class="stat-card"><div class="stat-icon">🛍️</div><h3 data-i18n="totalProducts">إجمالي المنتجات</h3><strong id="statProducts">0</strong></div>
-  <div class="stat-card"><div class="stat-icon">📦</div><h3 data-i18n="totalOrders">إجمالي الطلبات</h3><strong id="statOrders">0</strong></div>
-  <div class="stat-card"><div class="stat-icon">🎁</div><h3 data-i18n="activeOffers">العروض النشطة</h3><strong id="statOffers">0</strong></div>
-  <div class="stat-card"><div class="stat-icon">💬</div><h3 data-i18n="activeMessages">الرسائل النشطة</h3><strong id="statMessages">0</strong></div>
+  <div class="stat-card">
+   <div class="stat-icon">🛍️</div>
+   <h3 data-i18n="totalProducts">إجمالي المنتجات</h3>
+   <strong id="statProducts">0</strong>
+  </div>
+  <div class="stat-card">
+   <div class="stat-icon">📦</div>
+   <h3 data-i18n="totalOrders">إجمالي الطلبات</h3>
+   <strong id="statOrders">0</strong>
+  </div>
+  <div class="stat-card">
+   <div class="stat-icon">🎁</div>
+   <h3 data-i18n="activeOffers">العروض النشطة</h3>
+   <strong id="statOffers">0</strong>
+  </div>
+  <div class="stat-card">
+   <div class="stat-icon">💬</div>
+   <h3 data-i18n="activeMessages">الرسائل النشطة</h3>
+   <strong id="statMessages">0</strong>
+  </div>
  </div>
+
  <div class="panel">
-  <div class="panel-head"><h2 data-i18n="quickActions">إدارة المتجر</h2></div>
+  <div class="panel-head">
+   <h2 data-i18n="quickActions">إدارة المتجر</h2>
+  </div>
   <p class="muted" data-i18n="homeDescription">استخدم القائمة الجانبية للانتقال إلى أقسام المتجر.</p>
   <div class="form-actions">
    <button class="btn btn-primary" data-tab="products" data-i18n="manageProducts">إدارة المنتجات</button>
@@ -183,92 +226,76 @@ td .actions{display:flex;gap:6px;align-items:center}
 </section>
 
 <section class="content-section" id="tab-products">
-  <div class="panel">
-  <div class="panel-head">
-   <div><h2 data-i18n="productManagement">
-
-
-  <form id="categoryForm">
-   <input type="hidden" id="categoryId">
-   <div class="form-grid">
-    <div class="field"><label data-i18n="categoryNameAr">اسم القسم بالعربي</label><input id="categoryNameAr" required maxlength="100"></div>
-    <div class="field"><label data-i18n="categoryNameEn">اسم القسم بالإنجليزي</label><input id="categoryNameEn" maxlength="100"></div>
-   </div>
-   <div class="form-actions">
-    <button class="btn btn-primary" type="submit" id="saveCategoryBtn" data-i18n="saveCategory">حفظ القسم</button>
-    <button class="btn btn-secondary" type="button" id="cancelCategoryBtn" data-i18n="cancel">إلغاء</button>
-   </div>
-  </form>
-  <div class="divider"></div>
-  <div id="categoriesList"><div class="empty-state">...</div></div>
- </div>
 
  <div class="panel">
   <div class="panel-head">
-   <div><h2 data-i18n="productManagement">إدارة المنتجات</h2><p class="muted" data-i18n="productHint">إضافة وتعديل وحذف منتجات المتجر</p></div>
+   <div>
+    <h2 data-i18n="productManagement">إدارة المنتجات</h2>
+    <p class="muted" data-i18n="productHint">إضافة وتعديل وحذف منتجات المتجر</p>
+   </div>
    <button class="btn btn-primary" id="newProductBtn" data-i18n="newProduct">+ منتج جديد</button>
   </div>
-  <div id="productFormBox" style="display:none">
-  <div class="divider"></div>
-  <h3 id="productFormTitle" data-i18n="addProduct">إضافة منتج</h3>
 
-  <form id="productForm">
+  <div id="productFormBox" style="display:none">
+   <div class="divider"></div>
+   <h3 id="productFormTitle" data-i18n="addProduct">إضافة منتج</h3>
+
+   <form id="productForm">
     <input type="hidden" id="productId">
 
     <div class="form-grid">
+     <div class="field">
+      <label data-i18n="productName">اسم المنتج</label>
+      <input id="productName" required maxlength="150">
+     </div>
 
-      <div class="field">
-        <label data-i18n="productName">اسم المنتج</label>
-        <input id="productName" required maxlength="150">
-      </div>
+     <div class="field">
+      <label data-i18n="category">القسم</label>
+      <select id="productCategory">
+       <option value="">—</option>
+      </select>
+     </div>
 
-      <div class="field">
-        <label data-i18n="category">القسم</label>
-        <select id="productCategory">
-          <option value="">—</option>
-        </select>
-      </div>
+     <div class="field">
+      <label data-i18n="price">السعر</label>
+      <input id="productPrice" type="number" min="0" step="0.01" required>
+     </div>
 
-      <div class="field">
-        <label data-i18n="price">السعر</label>
-        <input id="productPrice" type="number" min="0" step="0.01" required>
-      </div>
+     <div class="field">
+      <label data-i18n="oldPrice">السعر القديم</label>
+      <input id="productOldPrice" type="number" min="0" step="0.01">
+     </div>
 
-      <div class="field">
-        <label data-i18n="oldPrice">السعر القديم</label>
-        <input id="productOldPrice" type="number" min="0" step="0.01">
-      </div>
+     <div class="field">
+      <label data-i18n="stock">المخزون</label>
+      <input id="productStock" type="number" min="0" step="1" required>
+     </div>
 
-      <div class="field">
-        <label data-i18n="stock">المخزون</label>
-        <input id="productStock" type="number" min="0" step="1" required>
-      </div>
+     <div class="field full">
+      <label data-i18n="description">وصف المنتج</label>
+      <textarea id="productDescription"></textarea>
+     </div>
 
-      <div class="field full">
-        <label data-i18n="description">وصف المنتج</label>
-        <textarea id="productDescription"></textarea>
-      </div>
+     <div class="field full">
+      <label data-i18n="productImage">صورة المنتج</label>
+      <input id="productImage" type="file" accept="image/*">
+      <small class="video-hint" data-i18n="imageHint">اختار صورة من جهازك</small>
+      <img id="imagePreview" class="preview-image" alt="Product preview">
+     </div>
 
-      <div class="field full">
-        <label>صورة المنتج</label>
-        <input id="productImage" type="file" accept="image/*">
-        <small class="video-hint">اختار صورة من جهازك</small>
-        <img id="imagePreview" class="preview-image" alt="Product preview">
-      </div>
+     <div class="field full">
+      <label data-i18n="productVideo">ملف الفيديو الأول (اختياري)</label>
+      <input id="productVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime">
+      <small id="videoCurrentHint" class="video-hint"></small>
+     </div>
 
-      <div class="field full">
-        <label>ملف الفيديو الأول (اختياري)</label>
-        <input id="productVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime">
-        <small id="videoCurrentHint" class="video-hint"></small>
-      </div>
-
-      <div class="field full">
-        <label>ملف الفيديو الثاني (اختياري)</label>
-        <input id="productVideoFile2" type="file" accept="video/mp4,video/webm,video/quicktime">
-        <small id="videoCurrentHint2" class="video-hint"></small>
-      </div>
-
+     <div class="field full">
+      <label data-i18n="productVideo2">ملف الفيديو الثاني (اختياري)</label>
+      <input id="productVideoFile2" type="file" accept="video/mp4,video/webm,video/quicktime">
+      <small id="videoCurrentHint2" class="video-hint"></small>
+     </div>
     </div>
+
     <div class="form-actions">
      <button class="btn btn-primary" type="submit" id="saveProductBtn" data-i18n="save">حفظ</button>
      <button class="btn btn-secondary" type="button" id="cancelProductBtn" data-i18n="cancel">إلغاء</button>
@@ -278,125 +305,188 @@ td .actions{display:flex;gap:6px;align-items:center}
  </div>
 
  <div class="panel">
-  <div class="panel-head"><h2 data-i18n="allProducts">كل المنتجات</h2></div>
+  <div class="panel-head">
+   <h2 data-i18n="allProducts">كل المنتجات</h2>
+  </div>
+
   <div class="toolbar">
    <input class="search-input" id="productSearch" placeholder="ابحث عن منتج...">
    <button class="btn btn-secondary" id="refreshProductsBtn" data-i18n="refresh">تحديث</button>
   </div>
-  <div class="table-wrap"><table>
-   <thead><tr>
-    <th data-i18n="product">المنتج</th>
-    <th data-i18n="category">القسم</th>
-    <th data-i18n="price">السعر</th>
-    <th data-i18n="oldPrice">السعر القديم</th>
-    <th data-i18n="stock">المخزون</th>
-    <th data-i18n="video">الفيديو</th>
-    <th data-i18n="actions">الإجراءات</th>
-   </tr></thead>
-   <tbody id="productsTable"><tr><td colspan="7" class="empty-state">...</td></tr></tbody>
-  </table></div>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th data-i18n="product">المنتج</th>
+      <th data-i18n="category">القسم</th>
+      <th data-i18n="price">السعر</th>
+      <th data-i18n="oldPrice">السعر القديم</th>
+      <th data-i18n="stock">المخزون</th>
+      <th data-i18n="video">الفيديو</th>
+      <th data-i18n="actions">الإجراءات</th>
+     </tr>
+    </thead>
+    <tbody id="productsTable">
+     <tr><td colspan="7" class="empty-state">...</td></tr>
+    </tbody>
+   </table>
+  </div>
  </div>
 </section>
+
 <section class="content-section" id="tab-categories">
-  <div class="panel">
-    <div class="panel-head">
-      <div>
-        <h2 data-i18n="categoryManagement">إدارة الأقسام</h2>
-        <p class="muted" data-i18n="categoryHint">أنشئ أقسام المتجر ونظم المنتجات بداخلها</p>
-      </div>
-    </div>
-
-    <form id="categoryForm">
-      <input type="hidden" id="categoryId">
-      <div class="form-grid">
-        <div class="field">
-          <label data-i18n="categoryNameAr">اسم القسم بالعربي</label>
-          <input id="categoryNameAr" required maxlength="100">
-        </div>
-        <div class="field">
-          <label data-i18n="categoryNameEn">اسم القسم بالإنجليزي</label>
-          <input id="categoryNameEn" maxlength="100">
-        </div>
-      </div>
-      <div class="form-actions">
-        <button class="btn btn-primary" type="submit" id="saveCategoryBtn" data-i18n="saveCategory">حفظ القسم</button>
-        <button class="btn btn-secondary" type="button" id="cancelCategoryBtn" data-i18n="cancel">إلغاء</button>
-      </div>
-    </form>
-
-    <div class="divider"></div>
-    <div id="categoriesList">
-      <div class="empty-state">...</div>
-    </div>
+ <div class="panel">
+  <div class="panel-head">
+   <div>
+    <h2 data-i18n="categoryManagement">إدارة الأقسام</h2>
+    <p class="muted" data-i18n="categoryHint">أنشئ أقسام المتجر ونظم المنتجات بداخلها</p>
+   </div>
   </div>
+
+  <form id="categoryForm">
+   <input type="hidden" id="categoryId">
+
+   <div class="form-grid">
+    <div class="field">
+     <label data-i18n="categoryNameAr">اسم القسم بالعربي</label>
+     <input id="categoryNameAr" required maxlength="100">
+    </div>
+    <div class="field">
+     <label data-i18n="categoryNameEn">اسم القسم بالإنجليزي</label>
+     <input id="categoryNameEn" maxlength="100">
+    </div>
+   </div>
+
+   <div class="form-actions">
+    <button class="btn btn-primary" type="submit" id="saveCategoryBtn" data-i18n="saveCategory">حفظ القسم</button>
+    <button class="btn btn-secondary" type="button" id="cancelCategoryBtn" data-i18n="cancel">إلغاء</button>
+   </div>
+  </form>
+
+  <div class="divider"></div>
+  <div id="categoriesList">
+   <div class="empty-state">...</div>
+  </div>
+ </div>
 </section>
+
 <section class="content-section" id="tab-orders">
  <div class="panel">
   <div class="panel-head">
-   <div><h2 data-i18n="orderManagement">إدارة الطلبات</h2><p class="muted" data-i18n="orderHint">مراجعة بيانات العملاء وتحديث حالة الطلب</p></div>
+   <div>
+    <h2 data-i18n="orderManagement">إدارة الطلبات</h2>
+    <p class="muted" data-i18n="orderHint">مراجعة بيانات العملاء وتحديث حالة الطلب</p>
+   </div>
    <button class="btn btn-secondary" id="refreshOrdersBtn" data-i18n="refresh">تحديث</button>
   </div>
-  <div class="toolbar"><input class="search-input" id="orderSearch" placeholder="ابحث بالاسم أو الهاتف..."></div>
-  <div class="table-wrap"><table>
-   <thead><tr>
-    <th data-i18n="customer">العميل</th>
-    <th data-i18n="phone">الهاتف</th>
-    <th data-i18n="address">العنوان</th>
-    <th data-i18n="note">رسالة العميل</th>
-    <th data-i18n="total">الإجمالي</th>
-    <th data-i18n="status">الحالة</th>
-    <th data-i18n="actions">الإجراءات</th>
-   </tr></thead>
-   <tbody id="ordersTable"><tr><td colspan="7" class="empty-state">...</td></tr></tbody>
-  </table></div>
+
+  <div class="toolbar">
+   <input class="search-input" id="orderSearch" placeholder="ابحث بالاسم أو الهاتف...">
+  </div>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th data-i18n="customer">العميل</th>
+      <th data-i18n="phone">الهاتف</th>
+      <th data-i18n="address">العنوان</th>
+      <th data-i18n="note">رسالة العميل</th>
+      <th data-i18n="total">الإجمالي</th>
+      <th data-i18n="status">الحالة</th>
+      <th data-i18n="actions">الإجراءات</th>
+     </tr>
+    </thead>
+    <tbody id="ordersTable">
+     <tr><td colspan="7" class="empty-state">...</td></tr>
+    </tbody>
+   </table>
+  </div>
  </div>
 </section>
 
 <section class="content-section" id="tab-offers">
  <div class="panel">
-  <div class="panel-head"><div><h2 data-i18n="offerManagement">إدارة العروض</h2><p class="muted" data-i18n="offerHint">أنشئ عروضًا ترويجية لمتجرك</p></div></div>
+  <div class="panel-head">
+   <div>
+    <h2 data-i18n="offerManagement">إدارة العروض</h2>
+    <p class="muted" data-i18n="offerHint">أنشئ عروضًا ترويجية لمتجرك</p>
+   </div>
+  </div>
+
   <form id="offerForm">
    <input type="hidden" id="offerId">
+
    <div class="form-grid">
-    <div class="field"><label data-i18n="offerTitle">عنوان العرض</label><input id="offerTitle" required maxlength="150"></div>
-    <div class="field"><label data-i18n="offerType">نوع العرض</label>
+    <div class="field">
+     <label data-i18n="offerTitle">عنوان العرض</label>
+     <input id="offerTitle" required maxlength="150">
+    </div>
+
+    <div class="field">
+     <label data-i18n="offerType">نوع العرض</label>
      <select id="offerType" required>
       <option value="buy3get1" data-i18n="buy3get1">اشتري 3 وخد 1 هدية</option>
       <option value="free_shipping" data-i18n="freeShipping">شحن مجاني</option>
       <option value="custom" data-i18n="customOffer">عرض آخر</option>
      </select>
     </div>
-    <div class="field full"><label data-i18n="offerDescription">وصف العرض</label><textarea id="offerDescription" required></textarea></div>
+
+    <div class="field full">
+     <label data-i18n="offerDescription">وصف العرض</label>
+     <textarea id="offerDescription" required></textarea>
+    </div>
    </div>
+
    <div class="form-actions">
     <button class="btn btn-primary" type="submit" id="saveOfferBtn" data-i18n="saveOffer">حفظ العرض</button>
     <button class="btn btn-secondary" type="button" id="cancelOfferBtn" data-i18n="cancel">إلغاء</button>
    </div>
   </form>
  </div>
+
  <div class="panel">
-  <div class="panel-head"><h2 data-i18n="allOffers">كل العروض</h2><button class="btn btn-secondary" id="refreshOffersBtn" data-i18n="refresh">تحديث</button></div>
+  <div class="panel-head">
+   <h2 data-i18n="allOffers">كل العروض</h2>
+   <button class="btn btn-secondary" id="refreshOffersBtn" data-i18n="refresh">تحديث</button>
+  </div>
   <div id="offersList"><div class="empty-state">...</div></div>
  </div>
 </section>
 
 <section class="content-section" id="tab-messages">
  <div class="panel">
-  <div class="panel-head"><div><h2 data-i18n="messageManagement">إدارة رسائل الموقع</h2><p class="muted" data-i18n="messageHint">رسائل وإعلانات تظهر لزوار المتجر</p></div></div>
+  <div class="panel-head">
+   <div>
+    <h2 data-i18n="messageManagement">إدارة رسائل الموقع</h2>
+    <p class="muted" data-i18n="messageHint">رسائل وإعلانات تظهر لزوار المتجر</p>
+   </div>
+  </div>
+
   <form id="messageForm">
    <input type="hidden" id="messageId">
-   <div class="field"><label data-i18n="messageText">نص الرسالة</label><textarea id="messageText" required maxlength="500"></textarea></div>
+   <div class="field">
+    <label data-i18n="messageText">نص الرسالة</label>
+    <textarea id="messageText" required maxlength="500"></textarea>
+   </div>
+
    <div class="form-actions">
     <button class="btn btn-primary" type="submit" id="saveMessageBtn" data-i18n="saveMessage">حفظ الرسالة</button>
     <button class="btn btn-secondary" type="button" id="cancelMessageBtn" data-i18n="cancel">إلغاء</button>
    </div>
   </form>
  </div>
+
  <div class="panel">
-  <div class="panel-head"><h2 data-i18n="allMessages">كل الرسائل</h2><button class="btn btn-secondary" id="refreshMessagesBtn" data-i18n="refresh">تحديث</button></div>
+  <div class="panel-head">
+   <h2 data-i18n="allMessages">كل الرسائل</h2>
+   <button class="btn btn-secondary" id="refreshMessagesBtn" data-i18n="refresh">تحديث</button>
+  </div>
   <div id="messagesList"><div class="empty-state">...</div></div>
  </div>
 </section>
+
 </main>
 </div>
 
@@ -422,8 +512,8 @@ let currentVideoUrl2 = "";
 const words = {
 ar:{
  brand:"Diedoo Store",dashboard:"لوحة تحكم المالك",mainMenu:"القائمة الرئيسية",
- home:"الرئيسية",products:"المنتجات",orders:"الطلبات",offers:"العروض",
- messages:"رسائل الموقع",store:"عرض المتجر",logout:"تسجيل الخروج",
+ home:"الرئيسية",categories:"الأقسام",products:"المنتجات",orders:"الطلبات",
+ offers:"العروض",messages:"رسائل الموقع",store:"عرض المتجر",logout:"تسجيل الخروج",
  welcome:"أهلاً بك في لوحة التحكم",subtitle:"إدارة Diedoo Store من مكان واحد",
  totalProducts:"إجمالي المنتجات",totalOrders:"إجمالي الطلبات",
  activeOffers:"العروض النشطة",activeMessages:"الرسائل النشطة",
@@ -439,8 +529,10 @@ ar:{
  newProduct:"+ منتج جديد",addProduct:"إضافة منتج",productName:"اسم المنتج",
  price:"السعر",oldPrice:"السعر القديم",stock:"المخزون",description:"وصف المنتج",
  productImage:"صورة المنتج",imageHint:"اختار صورة من جهازك",
- productVideo:"فيديو المنتج (اختياري)",
- videoHint:"ضع رابط فيديو واتركه فارغًا إذا لم يكن هناك فيديو.",
+ productVideo:"ملف الفيديو الأول (اختياري)",
+ productVideo2:"ملف الفيديو الثاني (اختياري)",
+ existingVideo:"يوجد فيديو محفوظ بالفعل",
+ videoHint:"اختر ملف فيديو أو اتركه فارغًا للاحتفاظ بالفيديو الحالي.",
  video:"الفيديو",hasVideo:"يوجد فيديو",noVideo:"لا يوجد",
  save:"حفظ",cancel:"إلغاء",allProducts:"كل المنتجات",product:"المنتج",actions:"الإجراءات",
  refresh:"تحديث",searchProduct:"ابحث عن منتج...",orderManagement:"إدارة الطلبات",
@@ -463,13 +555,12 @@ ar:{
  upload:"جاري الحفظ...",orderStatusError:"تعذر تحديث حالة الطلب.",
  noImage:"بدون صورة",chooseStatus:"اختر الحالة",saving:"جاري الحفظ...",
  note:"رسالة العميل",noMessage:"لا توجد رسالة",editProduct:"تعديل المنتج",
- productVideo2:"الفيديو الثاني (اختياري)",
- videoInvalid:"رابط الفيديو غير صالح."
+ videoInvalid:"ملف الفيديو غير صالح."
 },
 en:{
  brand:"Diedoo Store",dashboard:"Owner Dashboard",mainMenu:"MAIN MENU",
- home:"Dashboard",products:"Products",orders:"Orders",offers:"Offers",
- messages:"Site Messages",store:"View Store",logout:"Log Out",
+ home:"Dashboard",categories:"Categories",products:"Products",orders:"Orders",
+ offers:"Offers",messages:"Site Messages",store:"View Store",logout:"Log Out",
  welcome:"Welcome to your Dashboard",subtitle:"Manage Diedoo Store from one place",
  totalProducts:"Total Products",totalOrders:"Total Orders",
  activeOffers:"Active Offers",activeMessages:"Active Messages",
@@ -485,8 +576,10 @@ en:{
  newProduct:"+ New Product",addProduct:"Add Product",productName:"Product Name",
  price:"Price",oldPrice:"Old Price",stock:"Stock",description:"Description",
  productImage:"Product Image",imageHint:"Choose an image from your device",
- productVideo:"Product Video (Optional)",
- videoHint:"Enter a video URL or leave it empty if there is no video.",
+ productVideo:"First Video (Optional)",
+ productVideo2:"Second Video (Optional)",
+ existingVideo:"An existing video is saved",
+ videoHint:"Choose a video file or leave empty to keep the current video.",
  video:"Video",hasVideo:"Video added",noVideo:"No video",
  save:"Save",cancel:"Cancel",allProducts:"All Products",product:"Product",actions:"Actions",
  refresh:"Refresh",searchProduct:"Search products...",orderManagement:"Order Management",
@@ -510,8 +603,7 @@ en:{
  upload:"Saving...",orderStatusError:"Could not update order status.",
  noImage:"No image",chooseStatus:"Choose status",saving:"Saving...",
  note:"Customer Note",noMessage:"No message",editProduct:"Edit Product",
- productVideo2:"Second Video (Optional)",
- videoInvalid:"Invalid video URL."
+ videoInvalid:"Invalid video file."
 }
 };
 
@@ -539,9 +631,11 @@ function showNotice(type,message){
  const other=document.getElementById(
   type==="error"?"successNotice":"errorNotice"
  );
+
  other.style.display="none";
  el.textContent=message;
  el.style.display="block";
+
  clearTimeout(el._timer);
  el._timer=setTimeout(()=>el.style.display="none",5000);
 }
@@ -565,8 +659,7 @@ function translateStatic(){
  document.getElementById("languageBtn").textContent=
   currentLanguage==="ar"?"English":"العربية";
 
- document.getElementById("productSearch").placeholder=
-  t("searchProduct");
+ document.getElementById("productSearch").placeholder=t("searchProduct");
 
  document.getElementById("orderSearch").placeholder=
   currentLanguage==="ar"?"ابحث بالاسم أو الهاتف...":"Search by name or phone...";
@@ -596,14 +689,10 @@ function showTab(tab){
  document.getElementById("pageTitle").textContent=
   t(tab==="home"?"welcome":tab);
 
- if(tab==="products"){
+ if(tab==="products" || tab==="categories"){
   loadCategories();
   loadProducts();
  }
- if(tab==="categories"){
-  loadCategories();
-  loadProducts();
-}
  if(tab==="orders") loadOrders();
  if(tab==="offers") loadOffers();
  if(tab==="messages") loadMessages();
@@ -662,9 +751,10 @@ async function loadCategories(){
   if(error) throw error;
 
   categories=data||[];
-renderCategories();
-fillCategorySelect();
-renderProducts();
+  renderCategories();
+  fillCategorySelect();
+  renderProducts();
+
  }catch(e){
   showError(e);
   if(box){
@@ -708,13 +798,9 @@ function renderCategories(){
        </div>
        <div class="actions">
         <button class="btn btn-secondary btn-small"
-         onclick="editCategory('${escapeHTML(c.id)}')">
-         ${t("edit")}
-        </button>
+         onclick="editCategory('${escapeHTML(c.id)}')">${t("edit")}</button>
         <button class="btn btn-danger btn-small"
-         onclick="deleteCategory('${escapeHTML(c.id)}')">
-         ${t("delete")}
-        </button>
+         onclick="deleteCategory('${escapeHTML(c.id)}')">${t("delete")}</button>
        </div>
       </div>
      </div>`;
@@ -793,6 +879,7 @@ function editCategory(id){
  document.getElementById("categoryNameAr").value=category.name_ar||"";
  document.getElementById("categoryNameEn").value=category.name_en||"";
  document.getElementById("saveCategoryBtn").textContent=t("save");
+
  document.getElementById("categoryForm").scrollIntoView({
   behavior:"smooth",block:"center"
  });
@@ -813,15 +900,7 @@ async function deleteCategory(id){
 
   showNotice("success",t("categoryDeleted"));
   await loadCategories();
-await loadProducts();
-
-await Promise.all([
- loadOrders(),
- loadOffers(),
- loadMessages()
-]);
-
-updateStats();
+  await loadProducts();
 
  }catch(e){
   showError(e);
@@ -834,6 +913,8 @@ updateStats();
 
 async function loadProducts(){
  const tbody=document.getElementById("productsTable");
+ if(!tbody) return;
+
  tbody.innerHTML=`<tr><td colspan="7" class="empty-state">...</td></tr>`;
 
  try{
@@ -876,6 +957,7 @@ function renderProducts(){
 
  tbody.innerHTML=filtered.map(p=>{
   const category=categories.find(c=>String(c.id)===String(p.category_id));
+  const hasVideo=Boolean(p.video_url || p.video_url_2);
 
   return `
    <tr>
@@ -892,14 +974,9 @@ function renderProducts(){
     <td>${p.old_price?formatMoney(p.old_price):"—"}</td>
     <td>${escapeHTML(p.stock)}</td>
     <td>
-     ${(() => {
- const hasVideo=Boolean(p.video_url || p.video_url_2);
- return `
-  <span class="status ${hasVideo?"active":"inactive"}">
-   ${hasVideo?t("hasVideo"):t("noVideo")}
-  </span>
- `;
-})()}
+     <span class="status ${hasVideo?"active":"inactive"}">
+      ${hasVideo?t("hasVideo"):t("noVideo")}
+     </span>
     </td>
     <td>
      <div class="actions">
@@ -912,7 +989,6 @@ function renderProducts(){
    </tr>`;
  }).join("");
 }
-
 
 function openProductForm(product=null){
  const box=document.getElementById("productFormBox");
@@ -927,20 +1003,17 @@ function openProductForm(product=null){
  document.getElementById("productStock").value=product?.stock??"";
  document.getElementById("productDescription").value=product?.description||"";
 
- // Keep existing video URLs
  currentVideoUrl=product?.video_url||"";
  currentVideoUrl2=product?.video_url_2||"";
 
- // Clear file inputs
  document.getElementById("productVideoFile").value="";
  document.getElementById("productVideoFile2").value="";
 
- // Show existing video status
  document.getElementById("videoCurrentHint").textContent=
-  currentVideoUrl ? t("existingVideo") : "";
+  currentVideoUrl?t("existingVideo"):"";
 
  document.getElementById("videoCurrentHint2").textContent=
-  currentVideoUrl2 ? t("existingVideo") : "";
+  currentVideoUrl2?t("existingVideo"):"";
 
  fillCategorySelect();
  document.getElementById("productCategory").value=product?.category_id||"";
@@ -962,7 +1035,6 @@ function editProduct(id){
  if(product) openProductForm(product);
 }
 
-
 function closeProductForm(){
  document.getElementById("productFormBox").style.display="none";
  document.getElementById("productForm").reset();
@@ -971,7 +1043,6 @@ function closeProductForm(){
  document.getElementById("imagePreview").src="";
 
  currentImageUrl="";
-
  currentVideoUrl="";
  currentVideoUrl2="";
 
@@ -981,7 +1052,6 @@ function closeProductForm(){
  document.getElementById("productVideoFile").value="";
  document.getElementById("productVideoFile2").value="";
 }
-
 
 async function deleteProduct(id){
  if(!confirm(t("confirmDelete"))) return;
@@ -1020,12 +1090,12 @@ async function uploadProductImage(file){
  return data.publicUrl;
 }
 
-  async function uploadProductVideo(file, slot){
+async function uploadProductVideo(file,slot){
  if(!file){
-  return slot === 2 ? currentVideoUrl2 : currentVideoUrl;
+  return slot===2?currentVideoUrl2:currentVideoUrl;
  }
 
- const allowedTypes = ["video/mp4","video/webm","video/quicktime"];
+ const allowedTypes=["video/mp4","video/webm","video/quicktime"];
 
  if(!allowedTypes.includes(file.type)){
   throw new Error("Please select MP4, WEBM or MOV video.");
@@ -1048,41 +1118,44 @@ async function uploadProductImage(file){
  const {data}=db.storage.from("products").getPublicUrl(filePath);
  return data.publicUrl;
 }
-
-
 async function saveProduct(event){
  event.preventDefault();
 
  const btn=document.getElementById("saveProductBtn");
+ const id=document.getElementById("productId").value;
+
+ const name=document.getElementById("productName").value.trim();
+ const categoryId=document.getElementById("productCategory").value||null;
+ const price=Number(document.getElementById("productPrice").value);
+ const oldPrice=document.getElementById("productOldPrice").value;
+ const stock=Number(document.getElementById("productStock").value);
+ const description=document.getElementById("productDescription").value.trim();
+
+ if(!name || !Number.isFinite(price) || price<0 || !Number.isFinite(stock) || stock<0){
+  showNotice("error",currentLanguage==="ar"?"راجع بيانات المنتج.":"Please check the product details.");
+  return;
+ }
+
  btn.disabled=true;
  btn.textContent=t("saving");
 
  try{
-  const id=document.getElementById("productId").value;
-
-  // Upload product image
-  const file=document.getElementById("productImage").files[0];
-  const image=await uploadProductImage(file);
-
-  // Get selected video files
+  const imageFile=document.getElementById("productImage").files[0];
   const videoFile=document.getElementById("productVideoFile").files[0];
   const videoFile2=document.getElementById("productVideoFile2").files[0];
 
-  // Upload videos or keep existing URLs
+  const image=await uploadProductImage(imageFile);
   const videoUrl=await uploadProductVideo(videoFile,1);
   const videoUrl2=await uploadProductVideo(videoFile2,2);
 
-  const categoryId=document.getElementById("productCategory").value;
-
   const payload={
-   name:document.getElementById("productName").value.trim(),
-   price:Number(document.getElementById("productPrice").value),
-   old_price:document.getElementById("productOldPrice").value===""
-    ?null:Number(document.getElementById("productOldPrice").value),
-   stock:Number(document.getElementById("productStock").value),
-   description:document.getElementById("productDescription").value.trim(),
+   name,
+   category_id:categoryId,
+   price,
+   old_price:oldPrice===""?null:Number(oldPrice),
+   stock,
+   description,
    image:image||null,
-   category_id:categoryId||null,
    video_url:videoUrl||null,
    video_url_2:videoUrl2||null
   };
@@ -1097,8 +1170,8 @@ async function saveProduct(event){
 
   if(result.error) throw result.error;
 
-  closeProductForm();
   showNotice("success",t("saved"));
+  closeProductForm();
   await loadProducts();
 
  }catch(e){
@@ -1109,32 +1182,31 @@ async function saveProduct(event){
  }
 }
 
-
 /* =========================
    الطلبات
 ========================= */
 
 const orderStatuses=[
- "Pending","Confirmed","Processing","Delivered","Cancelled"
+ "Pending","Confirmed","Processing","Shipped","Delivered","Cancelled"
 ];
 
 function statusLabel(status){
- const normalized=String(status||"Pending").toLowerCase();
-
+ const key=String(status||"Pending").toLowerCase();
  const labels={
-  pending:"pending",
-  confirmed:"confirmed",
-  processing:"processing",
-  shipped:"shipped",
-  delivered:"delivered",
-  cancelled:"cancelled"
+  pending:t("pending"),
+  confirmed:t("confirmed"),
+  processing:t("processing"),
+  shipped:t("shipped"),
+  delivered:t("delivered"),
+  cancelled:t("cancelled")
  };
-
- return t(labels[normalized]||status||"pending");
+ return labels[key]||status||t("pending");
 }
 
 async function loadOrders(){
  const tbody=document.getElementById("ordersTable");
+ if(!tbody) return;
+
  tbody.innerHTML=`<tr><td colspan="7" class="empty-state">...</td></tr>`;
 
  try{
@@ -1158,12 +1230,14 @@ function renderOrders(){
  const tbody=document.getElementById("ordersTable");
  if(!tbody) return;
 
- const search=(document.getElementById("orderSearch")?.value||"").toLowerCase();
+ const search=(document.getElementById("orderSearch")?.value||"")
+  .trim().toLowerCase();
 
- const filtered=orders.filter(o=>
-  [o.customer_name,o.phone,o.governorate,o.area,o.address,o.notes,o.note]
-  .some(v=>String(v||"").toLowerCase().includes(search))
- );
+ const filtered=orders.filter(o=>{
+  const customer=o.customer_name||o.name||o.full_name||"";
+  const phone=o.phone||o.customer_phone||"";
+  return `${customer} ${phone}`.toLowerCase().includes(search);
+ });
 
  if(!filtered.length){
   tbody.innerHTML=`<tr><td colspan="7" class="empty-state">${t("noOrders")}</td></tr>`;
@@ -1171,29 +1245,37 @@ function renderOrders(){
  }
 
  tbody.innerHTML=filtered.map(o=>{
-  const address=[o.governorate,o.area,o.address].filter(Boolean).join(" - ");
-  const current=String(o.status||"Pending");
-  const note=o.notes||o.note||"";
+  const customer=o.customer_name||o.name||o.full_name||"—";
+  const phone=o.phone||o.customer_phone||"—";
+  const address=o.address||"—";
+  const note=o.note||o.customer_note||"";
+  const total=o.total??o.total_price??o.grand_total??0;
+  const status=o.status||"Pending";
 
   return `
    <tr>
-    <td>${escapeHTML(o.customer_name)}</td>
-    <td>${escapeHTML(o.phone)}</td>
-    <td style="white-space:normal;min-width:180px">${escapeHTML(address)}</td>
-    <td style="white-space:normal;min-width:150px">${note?escapeHTML(note):t("noMessage")}</td>
-    <td>${formatMoney(o.total)}</td>
-    <td><span class="status ${current.toLowerCase()==="pending"?"pending":"active"}">${statusLabel(current)}</span></td>
+    <td>${escapeHTML(customer)}</td>
+    <td>${escapeHTML(phone)}</td>
+    <td>${escapeHTML(address)}</td>
+    <td>${escapeHTML(note||t("noMessage"))}</td>
+    <td>${formatMoney(total)}</td>
     <td>
-     <select aria-label="${t("status")}"
-      onchange="changeOrderStatus('${escapeHTML(o.id)}',this.value)">
-      ${orderStatuses.map(s=>`
-       <option value="${s}" ${s.toLowerCase()===current.toLowerCase()?"selected":""}>
-        ${statusLabel(s)}
-       </option>
-      `).join("")}
-     </select>
-     <button class="btn btn-danger btn-small"
-      onclick="deleteOrder('${escapeHTML(o.id)}')">${t("delete")}</button>
+     <span class="status">${escapeHTML(statusLabel(status))}</span>
+    </td>
+    <td>
+     <div class="actions">
+      <select aria-label="${t("status")}"
+       onchange="changeOrderStatus('${escapeHTML(o.id)}',this.value)"
+       style="border:1px solid var(--border);border-radius:8px;padding:7px;max-width:135px">
+       ${orderStatuses.map(s=>`
+        <option value="${s}" ${String(status).toLowerCase()===s.toLowerCase()?"selected":""}>
+         ${escapeHTML(statusLabel(s))}
+        </option>
+       `).join("")}
+      </select>
+      <button class="btn btn-danger btn-small"
+       onclick="deleteOrder('${escapeHTML(o.id)}')">${t("delete")}</button>
+     </div>
     </td>
    </tr>`;
  }).join("");
@@ -1203,23 +1285,19 @@ async function changeOrderStatus(id,status){
  if(!orderStatuses.includes(status)) return;
 
  try{
-  const {data,error}=await db.from("orders")
-   .update({status:status})
-   .eq("id",id)
-   .select("id,status")
-   .maybeSingle();
+  const {error}=await db.from("orders")
+   .update({status}).eq("id",id);
 
   if(error) throw error;
-  if(!data) throw new Error("لم يتم تحديث الطلب. تحقق من صلاحيات Supabase.");
 
-  const item=orders.find(o=>String(o.id)===String(id));
-  if(item) item.status=data.status;
+  const order=orders.find(o=>String(o.id)===String(id));
+  if(order) order.status=status;
 
   renderOrders();
   showNotice("success",t("updated"));
 
  }catch(e){
-  showError(e);
+  showNotice("error",t("orderStatusError")+" "+(e.message||""));
   await loadOrders();
  }
 }
@@ -1228,16 +1306,11 @@ async function deleteOrder(id){
  if(!confirm(t("confirmDelete"))) return;
 
  try{
-  const {data,error}=await db.from("orders")
-   .delete().eq("id",id).select("id").maybeSingle();
-
+  const {error}=await db.from("orders").delete().eq("id",id);
   if(error) throw error;
-  if(!data) throw new Error("تعذر حذف الطلب. تحقق من صلاحيات Supabase.");
 
-  orders=orders.filter(o=>String(o.id)!==String(id));
-  renderOrders();
-  updateStats();
   showNotice("success",t("deleted"));
+  await loadOrders();
 
  }catch(e){
   showError(e);
@@ -1249,6 +1322,11 @@ async function deleteOrder(id){
 ========================= */
 
 async function loadOffers(){
+ const box=document.getElementById("offersList");
+ if(!box) return;
+
+ box.innerHTML=`<div class="empty-state">...</div>`;
+
  try{
   const {data,error}=await db.from("promotions")
    .select("*").order("created_at",{ascending:false});
@@ -1261,13 +1339,17 @@ async function loadOffers(){
 
  }catch(e){
   showError(e);
+  box.innerHTML=`<div class="empty-state">${escapeHTML(e.message)}</div>`;
  }
 }
 
 function offerTypeLabel(type){
- if(type==="buy3get1") return t("buy3get1");
- if(type==="free_shipping") return t("freeShipping");
- return t("customOffer");
+ const labels={
+  buy3get1:t("buy3get1"),
+  free_shipping:t("freeShipping"),
+  custom:t("customOffer")
+ };
+ return labels[type]||type||"—";
 }
 
 function renderOffers(){
@@ -1279,51 +1361,60 @@ function renderOffers(){
   return;
  }
 
- box.innerHTML=offers.map(o=>`
-  <div class="offer-card">
-   <div class="card-row">
-    <div>
-     <h3 style="margin:0 0 8px">${escapeHTML(o.title)}</h3>
-     <p class="muted">${escapeHTML(o.description)}</p>
-     <span class="status">${offerTypeLabel(o.promotion_type)}</span>
-     <span class="status ${o.is_active?"active":"inactive"}">
-      ${o.is_active?t("activate"):t("deactivate")}
-     </span>
+ box.innerHTML=offers.map(o=>{
+  const active=o.is_active!==false;
+
+  return `
+   <div class="offer-card">
+    <div class="card-row">
+     <div style="flex:1;min-width:180px">
+      <h3 style="margin:0 0 8px">${escapeHTML(o.title||"")}</h3>
+      <p class="muted">${escapeHTML(offerTypeLabel(o.type))}</p>
+      <p>${escapeHTML(o.description||"")}</p>
+      <span class="status ${active?"active":"inactive"}">
+       ${active?t("activate"):t("deactivate")}
+      </span>
+     </div>
+     <div class="actions">
+      <button class="btn btn-secondary btn-small"
+       onclick="editOffer('${escapeHTML(o.id)}')">${t("edit")}</button>
+      <button class="btn btn-secondary btn-small"
+       onclick="toggleOffer('${escapeHTML(o.id)}')">
+       ${active?t("deactivate"):t("activate")}
+      </button>
+      <button class="btn btn-danger btn-small"
+       onclick="deleteOffer('${escapeHTML(o.id)}')">${t("delete")}</button>
+     </div>
     </div>
-    <div class="actions">
-     <button class="btn btn-secondary btn-small"
-      onclick="editOffer('${escapeHTML(o.id)}')">${t("edit")}</button>
-     <button class="btn btn-secondary btn-small"
-      onclick="toggleOffer('${escapeHTML(o.id)}',${!o.is_active})">
-      ${o.is_active?t("deactivate"):t("activate")}
-     </button>
-     <button class="btn btn-danger btn-small"
-      onclick="deleteOffer('${escapeHTML(o.id)}')">${t("delete")}</button>
-    </div>
-   </div>
-  </div>
- `).join("");
+   </div>`;
+ }).join("");
 }
 
 async function saveOffer(event){
  event.preventDefault();
 
  const id=document.getElementById("offerId").value;
+ const title=document.getElementById("offerTitle").value.trim();
+ const type=document.getElementById("offerType").value;
+ const description=document.getElementById("offerDescription").value.trim();
+ const btn=document.getElementById("saveOfferBtn");
 
- const payload={
-  title:document.getElementById("offerTitle").value.trim(),
-  description:document.getElementById("offerDescription").value.trim(),
-  promotion_type:document.getElementById("offerType").value,
-  is_active:true
- };
+ if(!title||!description) return;
+
+ btn.disabled=true;
 
  try{
+  const payload={title,type,description};
+
   let result;
 
   if(id){
    result=await db.from("promotions").update(payload).eq("id",id);
   }else{
-   result=await db.from("promotions").insert(payload);
+   result=await db.from("promotions").insert({
+    ...payload,
+    is_active:true
+   });
   }
 
   if(result.error) throw result.error;
@@ -1334,21 +1425,24 @@ async function saveOffer(event){
 
  }catch(e){
   showError(e);
+ }finally{
+  btn.disabled=false;
+  btn.textContent=t("saveOffer");
  }
 }
 
 function editOffer(id){
- const o=offers.find(x=>String(x.id)===String(id));
- if(!o) return;
+ const offer=offers.find(o=>String(o.id)===String(id));
+ if(!offer) return;
 
- document.getElementById("offerId").value=o.id;
- document.getElementById("offerTitle").value=o.title||"";
- document.getElementById("offerDescription").value=o.description||"";
- document.getElementById("offerType").value=o.promotion_type||"custom";
+ document.getElementById("offerId").value=offer.id;
+ document.getElementById("offerTitle").value=offer.title||"";
+ document.getElementById("offerType").value=offer.type||"custom";
+ document.getElementById("offerDescription").value=offer.description||"";
+
  document.getElementById("saveOfferBtn").textContent=t("save");
-
  document.getElementById("offerForm").scrollIntoView({
-  behavior:"smooth"
+  behavior:"smooth",block:"center"
  });
 }
 
@@ -1358,15 +1452,18 @@ function resetOfferForm(){
  document.getElementById("saveOfferBtn").textContent=t("saveOffer");
 }
 
-async function toggleOffer(id,active){
+async function toggleOffer(id){
+ const offer=offers.find(o=>String(o.id)===String(id));
+ if(!offer) return;
+
  try{
   const {error}=await db.from("promotions")
-   .update({is_active:active}).eq("id",id);
+   .update({is_active:offer.is_active===false}).eq("id",id);
 
   if(error) throw error;
 
-  showNotice("success",t("updated"));
   await loadOffers();
+  showNotice("success",t("updated"));
 
  }catch(e){
   showError(e);
@@ -1393,6 +1490,11 @@ async function deleteOffer(id){
 ========================= */
 
 async function loadMessages(){
+ const box=document.getElementById("messagesList");
+ if(!box) return;
+
+ box.innerHTML=`<div class="empty-state">...</div>`;
+
  try{
   const {data,error}=await db.from("site_messages")
    .select("*").order("created_at",{ascending:false});
@@ -1405,6 +1507,7 @@ async function loadMessages(){
 
  }catch(e){
   showError(e);
+  box.innerHTML=`<div class="empty-state">${escapeHTML(e.message)}</div>`;
  }
 }
 
@@ -1417,46 +1520,57 @@ function renderMessages(){
   return;
  }
 
- box.innerHTML=messages.map(m=>`
-  <div class="message-card">
-   <div class="card-row">
-    <div style="flex:1;min-width:180px">
-     <p style="margin:0 0 10px;white-space:pre-wrap">${escapeHTML(m.message)}</p>
-     <span class="status ${m.is_active?"active":"inactive"}">
-      ${m.is_active?t("activate"):t("deactivate")}
-     </span>
+ box.innerHTML=messages.map(m=>{
+  const active=m.is_active!==false;
+  const message=m.message||m.text||m.content||"";
+
+  return `
+   <div class="message-card">
+    <div class="card-row">
+     <div style="flex:1;min-width:180px">
+      <p>${escapeHTML(message)}</p>
+      <span class="status ${active?"active":"inactive"}">
+       ${active?t("activate"):t("deactivate")}
+      </span>
+     </div>
+     <div class="actions">
+      <button class="btn btn-secondary btn-small"
+       onclick="editMessage('${escapeHTML(m.id)}')">${t("edit")}</button>
+      <button class="btn btn-secondary btn-small"
+       onclick="toggleMessage('${escapeHTML(m.id)}')">
+       ${active?t("deactivate"):t("activate")}
+      </button>
+      <button class="btn btn-danger btn-small"
+       onclick="deleteMessage('${escapeHTML(m.id)}')">${t("delete")}</button>
+     </div>
     </div>
-    <div class="actions">
-     <button class="btn btn-secondary btn-small"
-      onclick="editMessage('${escapeHTML(m.id)}')">${t("edit")}</button>
-     <button class="btn btn-secondary btn-small"
-      onclick="toggleMessage('${escapeHTML(m.id)}',${!m.is_active})">
-      ${m.is_active?t("deactivate"):t("activate")}
-     </button>
-     <button class="btn btn-danger btn-small"
-      onclick="deleteMessage('${escapeHTML(m.id)}')">${t("delete")}</button>
-    </div>
-   </div>
-  </div>
- `).join("");
+   </div>`;
+ }).join("");
 }
 
 async function saveMessage(event){
  event.preventDefault();
 
  const id=document.getElementById("messageId").value;
- const payload={
-  message:document.getElementById("messageText").value.trim(),
-  is_active:true
- };
+ const message=document.getElementById("messageText").value.trim();
+ const btn=document.getElementById("saveMessageBtn");
+
+ if(!message) return;
+
+ btn.disabled=true;
 
  try{
+  const payload={message};
+
   let result;
 
   if(id){
    result=await db.from("site_messages").update(payload).eq("id",id);
   }else{
-   result=await db.from("site_messages").insert(payload);
+   result=await db.from("site_messages").insert({
+    ...payload,
+    is_active:true
+   });
   }
 
   if(result.error) throw result.error;
@@ -1467,19 +1581,23 @@ async function saveMessage(event){
 
  }catch(e){
   showError(e);
+ }finally{
+  btn.disabled=false;
+  btn.textContent=t("saveMessage");
  }
 }
 
 function editMessage(id){
- const m=messages.find(x=>String(x.id)===String(id));
- if(!m) return;
+ const message=messages.find(m=>String(m.id)===String(id));
+ if(!message) return;
 
- document.getElementById("messageId").value=m.id;
- document.getElementById("messageText").value=m.message||"";
+ document.getElementById("messageId").value=message.id;
+ document.getElementById("messageText").value=
+  message.message||message.text||message.content||"";
+
  document.getElementById("saveMessageBtn").textContent=t("save");
-
  document.getElementById("messageForm").scrollIntoView({
-  behavior:"smooth"
+  behavior:"smooth",block:"center"
  });
 }
 
@@ -1489,15 +1607,18 @@ function resetMessageForm(){
  document.getElementById("saveMessageBtn").textContent=t("saveMessage");
 }
 
-async function toggleMessage(id,active){
+async function toggleMessage(id){
+ const message=messages.find(m=>String(m.id)===String(id));
+ if(!message) return;
+
  try{
   const {error}=await db.from("site_messages")
-   .update({is_active:active}).eq("id",id);
+   .update({is_active:message.is_active===false}).eq("id",id);
 
   if(error) throw error;
 
-  showNotice("success",t("updated"));
   await loadMessages();
+  showNotice("success",t("updated"));
 
  }catch(e){
   showError(e);
@@ -1519,21 +1640,30 @@ async function deleteMessage(id){
  }
 }
 
-/* الإحصائيات */
+/* =========================
+   الإحصائيات
+========================= */
+
 function updateStats(){
  document.getElementById("statProducts").textContent=products.length;
  document.getElementById("statOrders").textContent=orders.length;
+
  document.getElementById("statOffers").textContent=
-  offers.filter(x=>x.is_active).length;
+  offers.filter(o=>o.is_active!==false).length;
+
  document.getElementById("statMessages").textContent=
-  messages.filter(x=>x.is_active).length;
+  messages.filter(m=>m.is_active!==false).length;
 }
 
-/* ربط الأزرار */
-function connectEvents(){
+/* =========================
+   ربط الأحداث
+========================= */
 
- document.querySelectorAll("[data-tab]").forEach(btn=>{
-  btn.addEventListener("click",()=>showTab(btn.dataset.tab));
+function connectEvents(){
+ document.querySelectorAll("[data-tab]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   showTab(button.dataset.tab);
+  });
  });
 
  document.getElementById("languageBtn").addEventListener("click",()=>{
@@ -1549,75 +1679,84 @@ function connectEvents(){
 
  document.getElementById("overlay").addEventListener("click",closeMobileMenu);
 
- document.getElementById("homeBtn").addEventListener("click",()=>{
-  window.location.href="index.html";
+ document.getElementById("newProductBtn").addEventListener("click",()=>{
+  openProductForm();
  });
 
- document.getElementById("logoutBtn").addEventListener("click",async()=>{
-  const {error}=await db.auth.signOut();
-
-  if(error){
-   showError(error);
-   return;
-  }
-
-  window.location.href="index.html";
- });
-
- /* الأقسام */
- document.getElementById("categoryForm").addEventListener("submit",saveCategory);
- document.getElementById("cancelCategoryBtn").addEventListener("click",resetCategoryForm);
-
- /* المنتجات */
- document.getElementById("newProductBtn").addEventListener("click",()=>openProductForm());
  document.getElementById("cancelProductBtn").addEventListener("click",closeProductForm);
+
  document.getElementById("productForm").addEventListener("submit",saveProduct);
+
  document.getElementById("productSearch").addEventListener("input",renderProducts);
- document.getElementById("refreshProductsBtn").addEventListener("click",async()=>{
-  await loadCategories();
-  await loadProducts();
+
+ document.getElementById("refreshProductsBtn").addEventListener("click",()=>{
+  loadProducts();
+  loadCategories();
  });
 
  document.getElementById("productImage").addEventListener("change",event=>{
   const file=event.target.files[0];
-  if(!file) return;
-
   const preview=document.getElementById("imagePreview");
+
+  if(!file){
+   preview.src=currentImageUrl;
+   preview.style.display=currentImageUrl?"block":"none";
+   return;
+  }
+
+  if(!file.type.startsWith("image/")){
+   showNotice("error",t("imageError"));
+   event.target.value="";
+   return;
+  }
+
   preview.src=URL.createObjectURL(file);
   preview.style.display="block";
  });
 
- /* الطلبات */
+ document.getElementById("categoryForm").addEventListener("submit",saveCategory);
+ document.getElementById("cancelCategoryBtn").addEventListener("click",resetCategoryForm);
+
  document.getElementById("refreshOrdersBtn").addEventListener("click",loadOrders);
  document.getElementById("orderSearch").addEventListener("input",renderOrders);
 
- /* العروض */
  document.getElementById("offerForm").addEventListener("submit",saveOffer);
  document.getElementById("cancelOfferBtn").addEventListener("click",resetOfferForm);
  document.getElementById("refreshOffersBtn").addEventListener("click",loadOffers);
 
- /* الرسائل */
  document.getElementById("messageForm").addEventListener("submit",saveMessage);
  document.getElementById("cancelMessageBtn").addEventListener("click",resetMessageForm);
  document.getElementById("refreshMessagesBtn").addEventListener("click",loadMessages);
+
+ document.getElementById("logoutBtn").addEventListener("click",async()=>{
+  if(!confirm(t("confirmDelete"))) return;
+
+  try{
+   const {error}=await db.auth.signOut();
+   if(error) throw error;
+   window.location.href="index.html";
+  }catch(e){
+   showError(e);
+  }
+ });
+
+ document.getElementById("homeBtn").addEventListener("click",()=>{
+  window.location.href="index.html";
+ });
 }
 
-/* بدء لوحة التحكم */
+/* =========================
+   تشغيل لوحة التحكم
+========================= */
+
 async function start(){
  try{
-  if(!window.supabase){
-   document.body.innerHTML=`
-    <div class="login-error">
-     Supabase library could not load. Check your internet connection.
-    </div>`;
-   return;
-  }
-
-  connectEvents();
   translateStatic();
 
-  const isOwner=await checkOwner();
-  if(!isOwner) return;
+  const allowed=await checkOwner();
+  if(!allowed) return;
+
+  connectEvents();
 
   await Promise.all([
    loadCategories(),
@@ -1627,8 +1766,10 @@ async function start(){
    loadMessages()
   ]);
 
- }catch(error){
-  showError(error);
+  updateStats();
+
+ }catch(e){
+  showError(e);
  }
 }
 
