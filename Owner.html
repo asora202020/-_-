@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dukan Elbnat | Owner Dashboard</title>
+<title>Diedoo Store | Owner Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -94,7 +93,7 @@ td .actions{display:flex;gap:6px;align-items:center}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
 .toolbar .search-input{max-width:300px}
 .preview-image{width:100px;height:100px;object-fit:cover;border-radius:12px;border:1px solid var(--border);display:none;margin-top:8px}
-.message-card,.offer-card{border:1px solid var(--border);border-radius:13px;padding:15px;margin-bottom:12px}
+.message-card,.offer-card,.category-card{border:1px solid var(--border);border-radius:13px;padding:15px;margin-bottom:12px}
 .card-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .mobile-menu{display:none}
 .overlay{display:none;position:fixed;inset:0;background:#0007;z-index:15}
@@ -104,6 +103,10 @@ td .actions{display:flex;gap:6px;align-items:center}
 .loading{opacity:.6;pointer-events:none}
 .divider{border-top:1px solid var(--border);margin:20px 0}
 .login-error{max-width:600px;margin:80px auto;padding:25px;background:white;border-radius:16px;text-align:center;box-shadow:var(--shadow)}
+.category-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.category-card h3{margin:0 0 7px;font-size:16px}
+.category-card p{margin:0;color:var(--muted);font-size:12px}
+.video-hint{font-size:12px;color:var(--muted);line-height:1.6}
 @media(max-width:1000px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
  .sidebar{transform:translateX(110%);transition:.25s}
@@ -127,7 +130,7 @@ td .actions{display:flex;gap:6px;align-items:center}
 <div class="app">
 <aside class="sidebar" id="sidebar">
  <div class="brand">
-  <h2 data-i18n="brand">دكان البنات</h2>
+  <h2 data-i18n="brand">Diedoo Store</h2>
   <p data-i18n="dashboard">لوحة تحكم المالك</p>
  </div>
  <div class="nav-title" data-i18n="mainMenu">القائمة الرئيسية</div>
@@ -148,7 +151,7 @@ td .actions{display:flex;gap:6px;align-items:center}
   <button class="icon-btn mobile-menu" id="menuBtn">☰</button>
   <div class="page-heading">
    <h1 id="pageTitle" data-i18n="welcome">أهلاً بك في لوحة التحكم</h1>
-   <p data-i18n="subtitle">إدارة متجر دكان البنات من مكان واحد</p>
+   <p data-i18n="subtitle">إدارة Diedoo Store من مكان واحد</p>
   </div>
  </div>
  <div class="top-actions"><button class="lang-btn" id="languageBtn">English</button></div>
@@ -178,6 +181,26 @@ td .actions{display:flex;gap:6px;align-items:center}
 <section class="content-section" id="tab-products">
  <div class="panel">
   <div class="panel-head">
+   <div><h2 data-i18n="categoryManagement">إدارة الأقسام</h2><p class="muted" data-i18n="categoryHint">أنشئ أقسام المتجر ونظم المنتجات بداخلها</p></div>
+  </div>
+
+  <form id="categoryForm">
+   <input type="hidden" id="categoryId">
+   <div class="form-grid">
+    <div class="field"><label data-i18n="categoryNameAr">اسم القسم بالعربي</label><input id="categoryNameAr" required maxlength="100"></div>
+    <div class="field"><label data-i18n="categoryNameEn">اسم القسم بالإنجليزي</label><input id="categoryNameEn" maxlength="100"></div>
+   </div>
+   <div class="form-actions">
+    <button class="btn btn-primary" type="submit" id="saveCategoryBtn" data-i18n="saveCategory">حفظ القسم</button>
+    <button class="btn btn-secondary" type="button" id="cancelCategoryBtn" data-i18n="cancel">إلغاء</button>
+   </div>
+  </form>
+  <div class="divider"></div>
+  <div id="categoriesList"><div class="empty-state">...</div></div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-head">
    <div><h2 data-i18n="productManagement">إدارة المنتجات</h2><p class="muted" data-i18n="productHint">إضافة وتعديل وحذف منتجات المتجر</p></div>
    <button class="btn btn-primary" id="newProductBtn" data-i18n="newProduct">+ منتج جديد</button>
   </div>
@@ -188,6 +211,7 @@ td .actions{display:flex;gap:6px;align-items:center}
     <input type="hidden" id="productId">
     <div class="form-grid">
      <div class="field"><label data-i18n="productName">اسم المنتج</label><input id="productName" required maxlength="150"></div>
+     <div class="field"><label data-i18n="category">القسم</label><select id="productCategory"><option value="">—</option></select></div>
      <div class="field"><label data-i18n="price">السعر</label><input id="productPrice" type="number" min="0" step="0.01" required></div>
      <div class="field"><label data-i18n="oldPrice">السعر القديم</label><input id="productOldPrice" type="number" min="0" step="0.01"></div>
      <div class="field"><label data-i18n="stock">المخزون</label><input id="productStock" type="number" min="0" step="1" required></div>
@@ -198,6 +222,11 @@ td .actions{display:flex;gap:6px;align-items:center}
       <img id="imagePreview" class="preview-image" alt="Product preview">
       <small class="muted" data-i18n="imageHint">اختار صورة من جهازك</small>
      </div>
+     <div class="field full">
+      <label data-i18n="productVideo">فيديو المنتج (اختياري)</label>
+      <input id="productVideo" type="url" placeholder="https://...">
+      <small class="video-hint" data-i18n="videoHint">ضع رابط فيديو مباشر أو رابط فيديو مدعوم. اتركه فارغًا إذا لم يكن هناك فيديو.</small>
+     </div>
     </div>
     <div class="form-actions">
      <button class="btn btn-primary" type="submit" id="saveProductBtn" data-i18n="save">حفظ</button>
@@ -206,12 +235,24 @@ td .actions{display:flex;gap:6px;align-items:center}
    </form>
   </div>
  </div>
+
  <div class="panel">
   <div class="panel-head"><h2 data-i18n="allProducts">كل المنتجات</h2></div>
-  <div class="toolbar"><input class="search-input" id="productSearch" placeholder="ابحث عن منتج..."><button class="btn btn-secondary" id="refreshProductsBtn" data-i18n="refresh">تحديث</button></div>
+  <div class="toolbar">
+   <input class="search-input" id="productSearch" placeholder="ابحث عن منتج...">
+   <button class="btn btn-secondary" id="refreshProductsBtn" data-i18n="refresh">تحديث</button>
+  </div>
   <div class="table-wrap"><table>
-   <thead><tr><th data-i18n="product">المنتج</th><th data-i18n="price">السعر</th><th data-i18n="oldPrice">السعر القديم</th><th data-i18n="stock">المخزون</th><th data-i18n="actions">الإجراءات</th></tr></thead>
-   <tbody id="productsTable"><tr><td colspan="5" class="empty-state">...</td></tr></tbody>
+   <thead><tr>
+    <th data-i18n="product">المنتج</th>
+    <th data-i18n="category">القسم</th>
+    <th data-i18n="price">السعر</th>
+    <th data-i18n="oldPrice">السعر القديم</th>
+    <th data-i18n="stock">المخزون</th>
+    <th data-i18n="video">الفيديو</th>
+    <th data-i18n="actions">الإجراءات</th>
+   </tr></thead>
+   <tbody id="productsTable"><tr><td colspan="7" class="empty-state">...</td></tr></tbody>
   </table></div>
  </div>
 </section>
@@ -224,22 +265,16 @@ td .actions{display:flex;gap:6px;align-items:center}
   </div>
   <div class="toolbar"><input class="search-input" id="orderSearch" placeholder="ابحث بالاسم أو الهاتف..."></div>
   <div class="table-wrap"><table>
-   <thead>
-<tr>
- <th data-i18n="customer">العميل</th>
- <th data-i18n="phone">الهاتف</th>
- <th data-i18n="address">العنوان</th>
- <th data-i18n="note">${t("note")}</th>
- <th data-i18n="total">الإجمالي</th>
- <th data-i18n="status">الحالة</th>
- <th data-i18n="actions">الإجراءات</th>
-</tr>
-</thead>
-  <tbody id="ordersTable">
-<tr><td colspan="7" class="empty-state">...</td></tr>
-</tbody>
-<tr><td colspan="7" class="empty-state">...</td></tr>
-</tbody>
+   <thead><tr>
+    <th data-i18n="customer">العميل</th>
+    <th data-i18n="phone">الهاتف</th>
+    <th data-i18n="address">العنوان</th>
+    <th data-i18n="note">رسالة العميل</th>
+    <th data-i18n="total">الإجمالي</th>
+    <th data-i18n="status">الحالة</th>
+    <th data-i18n="actions">الإجراءات</th>
+   </tr></thead>
+   <tbody id="ordersTable"><tr><td colspan="7" class="empty-state">...</td></tr></tbody>
   </table></div>
  </div>
 </section>
@@ -291,18 +326,16 @@ td .actions{display:flex;gap:6px;align-items:center}
 </section>
 </main>
 </div>
-
-<script>
 "use strict";
 
 /* إعداد Supabase */
 const SUPABASE_URL = "https://becuafpoqspaeeifvbze.supabase.co";
 const SUPABASE_KEY = "sb_publishable_QaqPAmSUQOh8fgYOOxy-6g_SEK9nfHF";
-
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentLanguage = localStorage.getItem("ownerLanguage") || "ar";
 let products = [];
+let categories = [];
 let orders = [];
 let offers = [];
 let messages = [];
@@ -311,19 +344,28 @@ let currentImageUrl = "";
 /* الترجمة */
 const words = {
 ar:{
- brand:"دكان البنات",dashboard:"لوحة تحكم المالك",mainMenu:"القائمة الرئيسية",
+ brand:"Diedoo Store",dashboard:"لوحة تحكم المالك",mainMenu:"القائمة الرئيسية",
  home:"الرئيسية",products:"المنتجات",orders:"الطلبات",offers:"العروض",
  messages:"رسائل الموقع",store:"عرض المتجر",logout:"تسجيل الخروج",
- welcome:"أهلاً بك في لوحة التحكم",subtitle:"إدارة متجر دكان البنات من مكان واحد",
+ welcome:"أهلاً بك في لوحة التحكم",subtitle:"إدارة Diedoo Store من مكان واحد",
  totalProducts:"إجمالي المنتجات",totalOrders:"إجمالي الطلبات",
  activeOffers:"العروض النشطة",activeMessages:"الرسائل النشطة",
  quickActions:"إدارة المتجر",homeDescription:"استخدم القائمة الجانبية للانتقال إلى أقسام المتجر.",
  manageProducts:"إدارة المنتجات",manageOrders:"إدارة الطلبات",manageOffers:"إدارة العروض",
+ categoryManagement:"إدارة الأقسام",categoryHint:"أنشئ أقسام المتجر ونظم المنتجات بداخلها",
+ categoryNameAr:"اسم القسم بالعربي",categoryNameEn:"اسم القسم بالإنجليزي",
+ saveCategory:"حفظ القسم",category:"القسم",noCategories:"لا توجد أقسام حتى الآن",
+ categorySaved:"تم حفظ القسم بنجاح",categoryDeleted:"تم حذف القسم بنجاح",
+ categoryDeleteWarning:"حذف القسم لن يحذف المنتجات الموجودة بداخله.",
+ chooseCategory:"بدون قسم",categoryProducts:"منتجات القسم",
  productManagement:"إدارة المنتجات",productHint:"إضافة وتعديل وحذف منتجات المتجر",
  newProduct:"+ منتج جديد",addProduct:"إضافة منتج",productName:"اسم المنتج",
  price:"السعر",oldPrice:"السعر القديم",stock:"المخزون",description:"وصف المنتج",
- productImage:"صورة المنتج",imageHint:"اختار صورة من جهازك",save:"حفظ",
- cancel:"إلغاء",allProducts:"كل المنتجات",product:"المنتج",actions:"الإجراءات",
+ productImage:"صورة المنتج",imageHint:"اختار صورة من جهازك",
+ productVideo:"فيديو المنتج (اختياري)",
+ videoHint:"ضع رابط فيديو واتركه فارغًا إذا لم يكن هناك فيديو.",
+ video:"الفيديو",hasVideo:"يوجد فيديو",noVideo:"لا يوجد",
+ save:"حفظ",cancel:"إلغاء",allProducts:"كل المنتجات",product:"المنتج",actions:"الإجراءات",
  refresh:"تحديث",searchProduct:"ابحث عن منتج...",orderManagement:"إدارة الطلبات",
  orderHint:"مراجعة بيانات العملاء وتحديث حالة الطلب",customer:"العميل",
  phone:"الهاتف",address:"العنوان",total:"الإجمالي",status:"الحالة",
@@ -334,31 +376,41 @@ ar:{
  messageHint:"رسائل وإعلانات تظهر لزوار المتجر",messageText:"نص الرسالة",
  saveMessage:"حفظ الرسالة",allMessages:"كل الرسائل",edit:"تعديل",delete:"حذف",
  activate:"تفعيل",deactivate:"إيقاف",pending:"قيد المراجعة",confirmed:"تم التأكيد",
- shipped:"تم الشحن",delivered:"تم التسليم",noProducts:"لا توجد منتجات",
- noOrders:"لا توجد طلبات",noOffers:"لا توجد عروض",noMessages:"لا توجد رسائل",
- confirmDelete:"هل أنت متأكد من الحذف؟",saved:"تم الحفظ بنجاح",
- deleted:"تم الحذف بنجاح",updated:"تم التحديث بنجاح",error:"حدث خطأ: ",
- accessDenied:"هذا الحساب ليس لديه صلاحية المالك.",
+ processing:"جاري التجهيز",shipped:"تم الشحن",delivered:"تم التسليم",cancelled:"ملغي",
+ noProducts:"لا توجد منتجات",noOrders:"لا توجد طلبات",noOffers:"لا توجد عروض",
+ noMessages:"لا توجد رسائل",confirmDelete:"هل أنت متأكد من الحذف؟",
+ saved:"تم الحفظ بنجاح",deleted:"تم الحذف بنجاح",updated:"تم التحديث بنجاح",
+ error:"حدث خطأ: ",accessDenied:"هذا الحساب ليس لديه صلاحية المالك.",
  loginRequired:"يجب تسجيل الدخول أولاً من صفحة المتجر.",
  imageError:"تعذر رفع الصورة. تأكد من إعداد Storage وصلاحياته.",
  upload:"جاري الحفظ...",orderStatusError:"تعذر تحديث حالة الطلب.",
-noImage:"بدون صورة",chooseStatus:"اختر الحالة",saving:"جاري الحفظ...",
-note:"رسالة العميل",noMessage:"لا توجد رسالة",
+ noImage:"بدون صورة",chooseStatus:"اختر الحالة",saving:"جاري الحفظ...",
+ note:"رسالة العميل",noMessage:"لا توجد رسالة",editProduct:"تعديل المنتج",
+ videoInvalid:"رابط الفيديو غير صالح."
 },
 en:{
- brand:"Dukan Elbnat",dashboard:"Owner Dashboard",mainMenu:"MAIN MENU",
+ brand:"Diedoo Store",dashboard:"Owner Dashboard",mainMenu:"MAIN MENU",
  home:"Dashboard",products:"Products",orders:"Orders",offers:"Offers",
  messages:"Site Messages",store:"View Store",logout:"Log Out",
- welcome:"Welcome to your Dashboard",subtitle:"Manage Dukan Elbnat from one place",
+ welcome:"Welcome to your Dashboard",subtitle:"Manage Diedoo Store from one place",
  totalProducts:"Total Products",totalOrders:"Total Orders",
  activeOffers:"Active Offers",activeMessages:"Active Messages",
  quickActions:"Store Management",homeDescription:"Use the sidebar to navigate through your store.",
  manageProducts:"Manage Products",manageOrders:"Manage Orders",manageOffers:"Manage Offers",
+ categoryManagement:"Category Management",categoryHint:"Create store categories and organize products",
+ categoryNameAr:"Category Name (Arabic)",categoryNameEn:"Category Name (English)",
+ saveCategory:"Save Category",category:"Category",noCategories:"No categories yet",
+ categorySaved:"Category saved successfully",categoryDeleted:"Category deleted successfully",
+ categoryDeleteWarning:"Deleting a category will not delete its products.",
+ chooseCategory:"No category",categoryProducts:"Category Products",
  productManagement:"Product Management",productHint:"Add, edit and delete store products",
  newProduct:"+ New Product",addProduct:"Add Product",productName:"Product Name",
  price:"Price",oldPrice:"Old Price",stock:"Stock",description:"Description",
- productImage:"Product Image",imageHint:"Choose an image from your device",save:"Save",
- cancel:"Cancel",allProducts:"All Products",product:"Product",actions:"Actions",
+ productImage:"Product Image",imageHint:"Choose an image from your device",
+ productVideo:"Product Video (Optional)",
+ videoHint:"Enter a video URL or leave it empty if there is no video.",
+ video:"Video",hasVideo:"Video added",noVideo:"No video",
+ save:"Save",cancel:"Cancel",allProducts:"All Products",product:"Product",actions:"Actions",
  refresh:"Refresh",searchProduct:"Search products...",orderManagement:"Order Management",
  orderHint:"Review customer details and update order status",customer:"Customer",
  phone:"Phone",address:"Address",total:"Total",status:"Status",
@@ -369,7 +421,8 @@ en:{
  messageHint:"Messages and announcements displayed to store visitors",
  messageText:"Message Text",saveMessage:"Save Message",allMessages:"All Messages",
  edit:"Edit",delete:"Delete",activate:"Activate",deactivate:"Deactivate",
- pending:"Pending Review",confirmed:"Confirmed",shipped:"Shipped",delivered:"Delivered",
+ pending:"Pending Review",confirmed:"Confirmed",processing:"Processing",
+ shipped:"Shipped",delivered:"Delivered",cancelled:"Cancelled",
  noProducts:"No products found",noOrders:"No orders found",noOffers:"No offers found",
  noMessages:"No messages found",confirmDelete:"Are you sure you want to delete?",
  saved:"Saved successfully",deleted:"Deleted successfully",updated:"Updated successfully",
@@ -377,8 +430,9 @@ en:{
  loginRequired:"Please log in from the store page first.",
  imageError:"Image upload failed. Check Storage and its permissions.",
  upload:"Saving...",orderStatusError:"Could not update order status.",
-noImage:"No image",chooseStatus:"Choose status",saving:"Saving...",
-note:"Customer Note",noMessage:"No message",
+ noImage:"No image",chooseStatus:"Choose status",saving:"Saving...",
+ note:"Customer Note",noMessage:"No message",editProduct:"Edit Product",
+ videoInvalid:"Invalid video URL."
 }
 };
 
@@ -386,26 +440,26 @@ function t(key){
  return words[currentLanguage]?.[key] || words.ar[key] || key;
 }
 
-function translateStatic(){
- document.documentElement.lang=currentLanguage;
- document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
- document.querySelectorAll("[data-i18n]").forEach(el=>{
-  const key=el.dataset.i18n;
-  if(words[currentLanguage][key]) el.textContent=words[currentLanguage][key];
- });
- document.getElementById("languageBtn").textContent=currentLanguage==="ar"?"English":"العربية";
- document.getElementById("productSearch").placeholder=currentLanguage==="ar"?"ابحث عن منتج...":"Search products...";
- document.getElementById("orderSearch").placeholder=currentLanguage==="ar"?"ابحث بالاسم أو الهاتف...":"Search by name or phone...";
- document.getElementById("pageTitle").textContent=t("welcome");
- renderProducts();
- renderOrders();
- renderOffers();
- renderMessages();
+/* أدوات عامة */
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
+}
+
+function formatMoney(value){
+ return Number(value || 0).toLocaleString(
+  currentLanguage==="ar"?"ar-EG":"en-US"
+ )+" EGP";
 }
 
 function showNotice(type,message){
- const el=document.getElementById(type==="error"?"errorNotice":"successNotice");
- const other=document.getElementById(type==="error"?"successNotice":"errorNotice");
+ const el=document.getElementById(
+  type==="error"?"errorNotice":"successNotice"
+ );
+ const other=document.getElementById(
+  type==="error"?"successNotice":"errorNotice"
+ );
  other.style.display="none";
  el.textContent=message;
  el.style.display="block";
@@ -418,27 +472,59 @@ function showError(error){
  showNotice("error",t("error")+(error?.message || String(error)));
 }
 
-function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g,char=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[char]);
-}
+function translateStatic(){
+ document.documentElement.lang=currentLanguage;
+ document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
 
-function formatMoney(value){
- return Number(value || 0).toLocaleString(currentLanguage==="ar"?"ar-EG":"en-US")+" EGP";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(words[currentLanguage][key]){
+   el.textContent=words[currentLanguage][key];
+  }
+ });
+
+ document.getElementById("languageBtn").textContent=
+  currentLanguage==="ar"?"English":"العربية";
+
+ document.getElementById("productSearch").placeholder=
+  t("searchProduct");
+
+ document.getElementById("orderSearch").placeholder=
+  currentLanguage==="ar"?"ابحث بالاسم أو الهاتف...":"Search by name or phone...";
+
+ document.getElementById("pageTitle").textContent=t("welcome");
+
+ renderCategories();
+ renderProducts();
+ renderOrders();
+ renderOffers();
+ renderMessages();
 }
 
 function showTab(tab){
  const allowed=["home","products","orders","offers","messages"];
  if(!allowed.includes(tab)) return;
- document.querySelectorAll(".content-section").forEach(el=>el.classList.remove("active"));
- document.querySelectorAll(".nav-btn[data-tab]").forEach(el=>el.classList.toggle("active",el.dataset.tab===tab));
+
+ document.querySelectorAll(".content-section").forEach(el=>{
+  el.classList.remove("active");
+ });
+
+ document.querySelectorAll(".nav-btn[data-tab]").forEach(el=>{
+  el.classList.toggle("active",el.dataset.tab===tab);
+ });
+
  document.getElementById("tab-"+tab).classList.add("active");
- document.getElementById("pageTitle").textContent=t(tab==="home"?"welcome":tab);
- if(tab==="products") loadProducts();
+ document.getElementById("pageTitle").textContent=
+  t(tab==="home"?"welcome":tab);
+
+ if(tab==="products"){
+  loadCategories();
+  loadProducts();
+ }
  if(tab==="orders") loadOrders();
  if(tab==="offers") loadOffers();
  if(tab==="messages") loadMessages();
+
  closeMobileMenu();
 }
 
@@ -451,72 +537,310 @@ function closeMobileMenu(){
 async function checkOwner(){
  const {data:{user},error:authError}=await db.auth.getUser();
  if(authError) throw authError;
+
  if(!user){
-  document.body.innerHTML=`<div class="login-error"><h2>${escapeHTML(t("loginRequired"))}</h2><p><a href="index.html">${currentLanguage==="ar"?"العودة للمتجر":"Back to store"}</a></p></div>`;
+  document.body.innerHTML=`
+   <div class="login-error">
+    <h2>${escapeHTML(t("loginRequired"))}</h2>
+    <p><a href="index.html">${currentLanguage==="ar"?"العودة للمتجر":"Back to store"}</a></p>
+   </div>`;
   return false;
  }
- const {data:profile,error}=await db.from("profiles").select("role").eq("id",user.id).maybeSingle();
+
+ const {data:profile,error}=await db.from("profiles")
+  .select("role").eq("id",user.id).maybeSingle();
+
  if(error) throw error;
+
  if(!profile || profile.role!=="owner"){
-  document.body.innerHTML=`<div class="login-error"><h2>${escapeHTML(t("accessDenied"))}</h2><p><a href="index.html">${currentLanguage==="ar"?"العودة للمتجر":"Back to store"}</a></p></div>`;
+  document.body.innerHTML=`
+   <div class="login-error">
+    <h2>${escapeHTML(t("accessDenied"))}</h2>
+    <p><a href="index.html">${currentLanguage==="ar"?"العودة للمتجر":"Back to store"}</a></p>
+   </div>`;
   return false;
  }
+
  return true;
 }
 
-/* المنتجات */
+/* =========================
+   الأقسام
+========================= */
+
+async function loadCategories(){
+ const box=document.getElementById("categoriesList");
+ if(box) box.innerHTML=`<div class="empty-state">...</div>`;
+
+ try{
+  const {data,error}=await db.from("categories")
+   .select("*").order("created_at",{ascending:false});
+
+  if(error) throw error;
+
+  categories=data||[];
+  renderCategories();
+  fillCategorySelect();
+ }catch(e){
+  showError(e);
+  if(box){
+   box.innerHTML=`<div class="empty-state">${escapeHTML(e.message)}</div>`;
+  }
+ }
+}
+
+function getCategoryName(category){
+ if(!category) return t("chooseCategory");
+
+ if(currentLanguage==="en"){
+  return category.name_en || category.name_ar || "";
+ }
+
+ return category.name_ar || category.name_en || "";
+}
+
+function renderCategories(){
+ const box=document.getElementById("categoriesList");
+ if(!box) return;
+
+ if(!categories.length){
+  box.innerHTML=`<div class="empty-state">${t("noCategories")}</div>`;
+  return;
+ }
+
+ box.innerHTML=`
+  <div class="category-list">
+   ${categories.map(c=>{
+    const count=products.filter(p=>
+     String(p.category_id||"")===String(c.id)
+    ).length;
+
+    return `
+     <div class="category-card">
+      <div class="card-row">
+       <div>
+        <h3>${escapeHTML(getCategoryName(c))}</h3>
+        <p>${count} ${currentLanguage==="ar"?"منتج":"products"}</p>
+       </div>
+       <div class="actions">
+        <button class="btn btn-secondary btn-small"
+         onclick="editCategory('${escapeHTML(c.id)}')">
+         ${t("edit")}
+        </button>
+        <button class="btn btn-danger btn-small"
+         onclick="deleteCategory('${escapeHTML(c.id)}')">
+         ${t("delete")}
+        </button>
+       </div>
+      </div>
+     </div>`;
+   }).join("")}
+  </div>`;
+}
+
+function fillCategorySelect(){
+ const select=document.getElementById("productCategory");
+ if(!select) return;
+
+ const oldValue=select.value;
+
+ select.innerHTML=`
+  <option value="">${t("chooseCategory")}</option>
+  ${categories.map(c=>`
+   <option value="${escapeHTML(c.id)}">
+    ${escapeHTML(getCategoryName(c))}
+   </option>
+  `).join("")}
+ `;
+
+ if(categories.some(c=>String(c.id)===String(oldValue))){
+  select.value=oldValue;
+ }
+}
+
+async function saveCategory(event){
+ event.preventDefault();
+
+ const id=document.getElementById("categoryId").value;
+ const nameAr=document.getElementById("categoryNameAr").value.trim();
+ const nameEn=document.getElementById("categoryNameEn").value.trim();
+ const btn=document.getElementById("saveCategoryBtn");
+
+ if(!nameAr){
+  showNotice("error",t("categoryNameAr"));
+  return;
+ }
+
+ btn.disabled=true;
+
+ try{
+  const payload={
+   name_ar:nameAr,
+   name_en:nameEn||null
+  };
+
+  let result;
+
+  if(id){
+   result=await db.from("categories").update(payload).eq("id",id);
+  }else{
+   result=await db.from("categories").insert(payload);
+  }
+
+  if(result.error) throw result.error;
+
+  resetCategoryForm();
+  showNotice("success",t("categorySaved"));
+  await loadCategories();
+
+ }catch(e){
+  showError(e);
+ }finally{
+  btn.disabled=false;
+  btn.textContent=t("saveCategory");
+ }
+}
+
+function editCategory(id){
+ const category=categories.find(c=>String(c.id)===String(id));
+ if(!category) return;
+
+ document.getElementById("categoryId").value=category.id;
+ document.getElementById("categoryNameAr").value=category.name_ar||"";
+ document.getElementById("categoryNameEn").value=category.name_en||"";
+ document.getElementById("saveCategoryBtn").textContent=t("save");
+ document.getElementById("categoryForm").scrollIntoView({
+  behavior:"smooth",block:"center"
+ });
+}
+
+function resetCategoryForm(){
+ document.getElementById("categoryForm").reset();
+ document.getElementById("categoryId").value="";
+ document.getElementById("saveCategoryBtn").textContent=t("saveCategory");
+}
+
+async function deleteCategory(id){
+ if(!confirm(t("categoryDeleteWarning")+"\n\n"+t("confirmDelete"))) return;
+
+ try{
+  const {error}=await db.from("categories").delete().eq("id",id);
+  if(error) throw error;
+
+  showNotice("success",t("categoryDeleted"));
+  await Promise.all([loadCategories(),loadProducts()]);
+
+ }catch(e){
+  showError(e);
+ }
+}
+
+/* =========================
+   المنتجات
+========================= */
+
 async function loadProducts(){
  const tbody=document.getElementById("productsTable");
- tbody.innerHTML=`<tr><td colspan="5" class="empty-state">...</td></tr>`;
+ tbody.innerHTML=`<tr><td colspan="7" class="empty-state">...</td></tr>`;
+
  try{
-  const {data,error}=await db.from("products").select("*").order("id",{ascending:false});
+  const {data,error}=await db.from("products")
+   .select("*").order("id",{ascending:false});
+
   if(error) throw error;
+
   products=data||[];
   renderProducts();
+  renderCategories();
   updateStats();
- }catch(e){showError(e);tbody.innerHTML=`<tr><td colspan="5" class="empty-state">${escapeHTML(e.message)}</td></tr>`}
+
+ }catch(e){
+  showError(e);
+  tbody.innerHTML=`
+   <tr><td colspan="7" class="empty-state">${escapeHTML(e.message)}</td></tr>`;
+ }
 }
 
 function renderProducts(){
  const tbody=document.getElementById("productsTable");
  if(!tbody) return;
+
  const search=(document.getElementById("productSearch")?.value||"").toLowerCase();
- const filtered=products.filter(p=>(p.name||"").toLowerCase().includes(search));
+
+ const filtered=products.filter(p=>{
+  const category=categories.find(c=>String(c.id)===String(p.category_id));
+  const categoryName=getCategoryName(category);
+
+  return [p.name,categoryName].some(v=>
+   String(v||"").toLowerCase().includes(search)
+  );
+ });
+
  if(!filtered.length){
-  tbody.innerHTML=`<tr><td colspan="5" class="empty-state">${t("noProducts")}</td></tr>`;
+  tbody.innerHTML=`<tr><td colspan="7" class="empty-state">${t("noProducts")}</td></tr>`;
   return;
  }
- tbody.innerHTML=filtered.map(p=>`
- <tr>
-  <td><div class="product-cell">
-   ${p.image?`<img src="${escapeHTML(p.image)}" alt="">`:`<div class="product-cell" style="width:48px;height:48px">🛍️</div>`}
-   <span>${escapeHTML(p.name)}</span>
-  </div></td>
-  <td>${formatMoney(p.price)}</td>
-  <td>${p.old_price?formatMoney(p.old_price):"—"}</td>
-  <td>${escapeHTML(p.stock)}</td>
-  <td><div class="actions">
-   <button class="btn btn-secondary btn-small" onclick="editProduct('${escapeHTML(p.id)}')">${t("edit")}</button>
-   <button class="btn btn-danger btn-small" onclick="deleteProduct('${escapeHTML(p.id)}')">${t("delete")}</button>
-  </div></td>
- </tr>`).join("");
+
+ tbody.innerHTML=filtered.map(p=>{
+  const category=categories.find(c=>String(c.id)===String(p.category_id));
+
+  return `
+   <tr>
+    <td>
+     <div class="product-cell">
+      ${p.image
+       ?`<img src="${escapeHTML(p.image)}" alt="">`
+       :`<div style="width:48px;height:48px">🛍️</div>`}
+      <span>${escapeHTML(p.name)}</span>
+     </div>
+    </td>
+    <td>${escapeHTML(getCategoryName(category))}</td>
+    <td>${formatMoney(p.price)}</td>
+    <td>${p.old_price?formatMoney(p.old_price):"—"}</td>
+    <td>${escapeHTML(p.stock)}</td>
+    <td>
+     <span class="status ${p.video_url?"active":"inactive"}">
+      ${p.video_url?t("hasVideo"):t("noVideo")}
+     </span>
+    </td>
+    <td>
+     <div class="actions">
+      <button class="btn btn-secondary btn-small"
+       onclick="editProduct('${escapeHTML(p.id)}')">${t("edit")}</button>
+      <button class="btn btn-danger btn-small"
+       onclick="deleteProduct('${escapeHTML(p.id)}')">${t("delete")}</button>
+     </div>
+    </td>
+   </tr>`;
+ }).join("");
 }
 
 function openProductForm(product=null){
  const box=document.getElementById("productFormBox");
+
  box.style.display="block";
  document.getElementById("productForm").reset();
+
  document.getElementById("productId").value=product?.id||"";
  document.getElementById("productName").value=product?.name||"";
  document.getElementById("productPrice").value=product?.price??"";
  document.getElementById("productOldPrice").value=product?.old_price??"";
  document.getElementById("productStock").value=product?.stock??"";
  document.getElementById("productDescription").value=product?.description||"";
+ document.getElementById("productVideo").value=product?.video_url||"";
+
+ fillCategorySelect();
+ document.getElementById("productCategory").value=product?.category_id||"";
+
  currentImageUrl=product?.image||"";
+
  const preview=document.getElementById("imagePreview");
  preview.src=currentImageUrl;
  preview.style.display=currentImageUrl?"block":"none";
- document.getElementById("productFormTitle").textContent=t(product?"edit":"addProduct");
+
+ document.getElementById("productFormTitle").textContent=
+  t(product?"editProduct":"addProduct");
+
  box.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
@@ -534,74 +858,144 @@ function closeProductForm(){
 
 async function deleteProduct(id){
  if(!confirm(t("confirmDelete"))) return;
+
  try{
   const {error}=await db.from("products").delete().eq("id",id);
   if(error) throw error;
+
   showNotice("success",t("deleted"));
   await loadProducts();
- }catch(e){showError(e)}
+
+ }catch(e){
+  showError(e);
+ }
 }
 
 async function uploadProductImage(file){
  if(!file) return currentImageUrl;
- if(!file.type.startsWith("image/")) throw new Error("Please select a valid image.");
- const extension=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");
+
+ if(!file.type.startsWith("image/")){
+  throw new Error("Please select a valid image.");
+ }
+
+ const extension=(file.name.split(".").pop()||"jpg")
+  .replace(/[^a-zA-Z0-9]/g,"");
+
  const filePath=`products/${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
- const {error}=await db.storage.from("products").upload(filePath,file,{upsert:false,contentType:file.type});
+
+ const {error}=await db.storage.from("products").upload(
+  filePath,file,{upsert:false,contentType:file.type}
+ );
+
  if(error) throw error;
+
  const {data}=db.storage.from("products").getPublicUrl(filePath);
  return data.publicUrl;
 }
 
 async function saveProduct(event){
  event.preventDefault();
+
  const btn=document.getElementById("saveProductBtn");
  btn.disabled=true;
  btn.textContent=t("saving");
+
  try{
   const id=document.getElementById("productId").value;
   const file=document.getElementById("productImage").files[0];
   const image=await uploadProductImage(file);
+
+  const videoUrl=document.getElementById("productVideo").value.trim();
+
+  if(videoUrl){
+   try{
+    const parsed=new URL(videoUrl);
+    if(!["http:","https:"].includes(parsed.protocol)){
+     throw new Error("Invalid URL");
+    }
+   }catch{
+    throw new Error(t("videoInvalid"));
+   }
+  }
+
+  const categoryId=document.getElementById("productCategory").value;
+
   const payload={
    name:document.getElementById("productName").value.trim(),
    price:Number(document.getElementById("productPrice").value),
-   old_price:document.getElementById("productOldPrice").value===""?null:Number(document.getElementById("productOldPrice").value),
+   old_price:document.getElementById("productOldPrice").value===""
+    ?null:Number(document.getElementById("productOldPrice").value),
    stock:Number(document.getElementById("productStock").value),
    description:document.getElementById("productDescription").value.trim(),
-   image:image||null
+   image:image||null,
+   category_id:categoryId||null,
+   video_url:videoUrl||null
   };
+
+  let result;
+
   if(id){
-   const {error}=await db.from("products").update(payload).eq("id",id);
-   if(error) throw error;
+   result=await db.from("products").update(payload).eq("id",id);
   }else{
-   const {error}=await db.from("products").insert(payload);
-   if(error) throw error;
+   result=await db.from("products").insert(payload);
   }
+
+  if(result.error) throw result.error;
+
   closeProductForm();
   showNotice("success",t("saved"));
   await loadProducts();
- }catch(e){showError(e)}
- finally{btn.disabled=false;btn.textContent=t("save")}
+
+ }catch(e){
+  showError(e);
+ }finally{
+  btn.disabled=false;
+  btn.textContent=t("save");
+ }
 }
 
-/* الطلبات */
-const orderStatuses = ["Pending","Confirmed","Processing","Delivered","Cancelled"];
+/* =========================
+   الطلبات
+========================= */
+
+const orderStatuses=[
+ "Pending","Confirmed","Processing","Delivered","Cancelled"
+];
 
 function statusLabel(status){
- const labels={pending:"pending",confirmed:"confirmed",shipped:"shipped",delivered:"delivered"};
- return t(labels[status]||status||"pending");
+ const normalized=String(status||"Pending").toLowerCase();
+
+ const labels={
+  pending:"pending",
+  confirmed:"confirmed",
+  processing:"processing",
+  shipped:"shipped",
+  delivered:"delivered",
+  cancelled:"cancelled"
+ };
+
+ return t(labels[normalized]||status||"pending");
 }
 
 async function loadOrders(){
  const tbody=document.getElementById("ordersTable");
- tbody.innerHTML=`<tr><td colspan="6" class="empty-state">...</td></tr>`;
+ tbody.innerHTML=`<tr><td colspan="7" class="empty-state">...</td></tr>`;
+
  try{
-  const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
+  const {data,error}=await db.from("orders")
+   .select("*").order("created_at",{ascending:false});
+
   if(error) throw error;
+
   orders=data||[];
   renderOrders();
   updateStats();
- }catch(e){showError(e);tbody.innerHTML=`<tr><td colspan="6" class="empty-state">${escapeHTML(e.message)}</td></tr>`}
+
+ }catch(e){
+  showError(e);
+  tbody.innerHTML=`
+   <tr><td colspan="7" class="empty-state">${escapeHTML(e.message)}</td></tr>`;
+ }
 }
 
 function renderOrders(){
@@ -619,25 +1013,33 @@ function renderOrders(){
   tbody.innerHTML=`<tr><td colspan="7" class="empty-state">${t("noOrders")}</td></tr>`;
   return;
  }
-tbody.innerHTML=filtered.map(o=>{
-  const address=[o.governorate,o.area,o.address].filter(Boolean).join(" - ");
-  const current=orderStatuses.includes(o.status)?o.status:"pending";
-  const note=o.notes || o.note || "";
 
-  return `<tr>
-   <td>${escapeHTML(o.customer_name)}</td>
-   <td>${escapeHTML(o.phone)}</td>
-   <td style="white-space:normal;min-width:180px">${escapeHTML(address)}</td>
-   <td style="white-space:normal;min-width:150px">${note ? escapeHTML(note) : t("noMessage")}</td>
-   <td>${formatMoney(o.total)}</td>
-   <td><span class="status ${current==="pending"?"pending":"active"}">${statusLabel(current)}</span></td>
-   <td>
-    <select aria-label="${t("status")}" onchange="changeOrderStatus('${escapeHTML(o.id)}',this.value)">
-     ${orderStatuses.map(s=>`<option value="${s}" ${s===current?"selected":""}>${statusLabel(s)}</option>`).join("")}
-    </select>
-    <button class="btn btn-danger btn-small" onclick="deleteOrder('${escapeHTML(o.id)}')">${t("delete")}</button>
-   </td>
-  </tr>`;
+ tbody.innerHTML=filtered.map(o=>{
+  const address=[o.governorate,o.area,o.address].filter(Boolean).join(" - ");
+  const current=String(o.status||"Pending");
+  const note=o.notes||o.note||"";
+
+  return `
+   <tr>
+    <td>${escapeHTML(o.customer_name)}</td>
+    <td>${escapeHTML(o.phone)}</td>
+    <td style="white-space:normal;min-width:180px">${escapeHTML(address)}</td>
+    <td style="white-space:normal;min-width:150px">${note?escapeHTML(note):t("noMessage")}</td>
+    <td>${formatMoney(o.total)}</td>
+    <td><span class="status ${current.toLowerCase()==="pending"?"pending":"active"}">${statusLabel(current)}</span></td>
+    <td>
+     <select aria-label="${t("status")}"
+      onchange="changeOrderStatus('${escapeHTML(o.id)}',this.value)">
+      ${orderStatuses.map(s=>`
+       <option value="${s}" ${s.toLowerCase()===current.toLowerCase()?"selected":""}>
+        ${statusLabel(s)}
+       </option>
+      `).join("")}
+     </select>
+     <button class="btn btn-danger btn-small"
+      onclick="deleteOrder('${escapeHTML(o.id)}')">${t("delete")}</button>
+    </td>
+   </tr>`;
  }).join("");
 }
 
@@ -645,8 +1047,7 @@ async function changeOrderStatus(id,status){
  if(!orderStatuses.includes(status)) return;
 
  try{
-  const {data,error}=await db
-   .from("orders")
+  const {data,error}=await db.from("orders")
    .update({status:status})
    .eq("id",id)
    .select("id,status")
@@ -666,16 +1067,13 @@ async function changeOrderStatus(id,status){
   await loadOrders();
  }
 }
+
 async function deleteOrder(id){
- if(!confirm("هل أنت متأكد من حذف الطلب؟")) return;
+ if(!confirm(t("confirmDelete"))) return;
 
  try{
-  const {data,error}=await db
-   .from("orders")
-   .delete()
-   .eq("id",id)
-   .select("id")
-   .maybeSingle();
+  const {data,error}=await db.from("orders")
+   .delete().eq("id",id).select("id").maybeSingle();
 
   if(error) throw error;
   if(!data) throw new Error("تعذر حذف الطلب. تحقق من صلاحيات Supabase.");
@@ -683,22 +1081,31 @@ async function deleteOrder(id){
   orders=orders.filter(o=>String(o.id)!==String(id));
   renderOrders();
   updateStats();
-  showNotice("success","تم حذف الطلب بنجاح");
+  showNotice("success",t("deleted"));
 
  }catch(e){
   showError(e);
  }
 }
 
-/* العروض */
+/* =========================
+   العروض
+========================= */
+
 async function loadOffers(){
  try{
-  const {data,error}=await db.from("promotions").select("*").order("created_at",{ascending:false});
+  const {data,error}=await db.from("promotions")
+   .select("*").order("created_at",{ascending:false});
+
   if(error) throw error;
+
   offers=data||[];
   renderOffers();
   updateStats();
- }catch(e){showError(e)}
+
+ }catch(e){
+  showError(e);
+ }
 }
 
 function offerTypeLabel(type){
@@ -710,54 +1117,83 @@ function offerTypeLabel(type){
 function renderOffers(){
  const box=document.getElementById("offersList");
  if(!box) return;
- if(!offers.length){box.innerHTML=`<div class="empty-state">${t("noOffers")}</div>`;return}
+
+ if(!offers.length){
+  box.innerHTML=`<div class="empty-state">${t("noOffers")}</div>`;
+  return;
+ }
+
  box.innerHTML=offers.map(o=>`
- <div class="offer-card">
-  <div class="card-row">
-   <div>
-    <h3 style="margin:0 0 8px">${escapeHTML(o.title)}</h3>
-    <p class="muted">${escapeHTML(o.description)}</p>
-    <span class="status">${offerTypeLabel(o.promotion_type)}</span>
-    <span class="status ${o.is_active?"active":"inactive"}">${o.is_active?t("activate"):t("deactivate")}</span>
-   </div>
-   <div class="actions">
-    <button class="btn btn-secondary btn-small" onclick="editOffer('${escapeHTML(o.id)}')">${t("edit")}</button>
-    <button class="btn btn-secondary btn-small" onclick="toggleOffer('${escapeHTML(o.id)}',${!o.is_active})">${o.is_active?t("deactivate"):t("activate")}</button>
-    <button class="btn btn-danger btn-small" onclick="deleteOffer('${escapeHTML(o.id)}')">${t("delete")}</button>
+  <div class="offer-card">
+   <div class="card-row">
+    <div>
+     <h3 style="margin:0 0 8px">${escapeHTML(o.title)}</h3>
+     <p class="muted">${escapeHTML(o.description)}</p>
+     <span class="status">${offerTypeLabel(o.promotion_type)}</span>
+     <span class="status ${o.is_active?"active":"inactive"}">
+      ${o.is_active?t("activate"):t("deactivate")}
+     </span>
+    </div>
+    <div class="actions">
+     <button class="btn btn-secondary btn-small"
+      onclick="editOffer('${escapeHTML(o.id)}')">${t("edit")}</button>
+     <button class="btn btn-secondary btn-small"
+      onclick="toggleOffer('${escapeHTML(o.id)}',${!o.is_active})">
+      ${o.is_active?t("deactivate"):t("activate")}
+     </button>
+     <button class="btn btn-danger btn-small"
+      onclick="deleteOffer('${escapeHTML(o.id)}')">${t("delete")}</button>
+    </div>
    </div>
   </div>
- </div>`).join("");
+ `).join("");
 }
 
 async function saveOffer(event){
  event.preventDefault();
+
  const id=document.getElementById("offerId").value;
+
  const payload={
   title:document.getElementById("offerTitle").value.trim(),
   description:document.getElementById("offerDescription").value.trim(),
   promotion_type:document.getElementById("offerType").value,
   is_active:true
  };
+
  try{
   let result;
-  if(id) result=await db.from("promotions").update(payload).eq("id",id);
-  else result=await db.from("promotions").insert(payload);
+
+  if(id){
+   result=await db.from("promotions").update(payload).eq("id",id);
+  }else{
+   result=await db.from("promotions").insert(payload);
+  }
+
   if(result.error) throw result.error;
+
   resetOfferForm();
   showNotice("success",t("saved"));
   await loadOffers();
- }catch(e){showError(e)}
+
+ }catch(e){
+  showError(e);
+ }
 }
 
 function editOffer(id){
  const o=offers.find(x=>String(x.id)===String(id));
  if(!o) return;
+
  document.getElementById("offerId").value=o.id;
  document.getElementById("offerTitle").value=o.title||"";
  document.getElementById("offerDescription").value=o.description||"";
  document.getElementById("offerType").value=o.promotion_type||"custom";
  document.getElementById("saveOfferBtn").textContent=t("save");
- document.getElementById("offerForm").scrollIntoView({behavior:"smooth"});
+
+ document.getElementById("offerForm").scrollIntoView({
+  behavior:"smooth"
+ });
 }
 
 function resetOfferForm(){
@@ -768,76 +1204,127 @@ function resetOfferForm(){
 
 async function toggleOffer(id,active){
  try{
-  const {error}=await db.from("promotions").update({is_active:active}).eq("id",id);
+  const {error}=await db.from("promotions")
+   .update({is_active:active}).eq("id",id);
+
   if(error) throw error;
+
   showNotice("success",t("updated"));
   await loadOffers();
- }catch(e){showError(e)}
+
+ }catch(e){
+  showError(e);
+ }
 }
 
 async function deleteOffer(id){
  if(!confirm(t("confirmDelete"))) return;
+
  try{
   const {error}=await db.from("promotions").delete().eq("id",id);
   if(error) throw error;
+
   showNotice("success",t("deleted"));
   await loadOffers();
- }catch(e){showError(e)}
+
+ }catch(e){
+  showError(e);
+ }
 }
 
-/* رسائل الموقع */
+/* =========================
+   رسائل الموقع
+========================= */
+
 async function loadMessages(){
  try{
-  const {data,error}=await db.from("site_messages").select("*").order("created_at",{ascending:false});
+  const {data,error}=await db.from("site_messages")
+   .select("*").order("created_at",{ascending:false});
+
   if(error) throw error;
+
   messages=data||[];
   renderMessages();
   updateStats();
- }catch(e){showError(e)}
+
+ }catch(e){
+  showError(e);
+ }
 }
 
 function renderMessages(){
  const box=document.getElementById("messagesList");
  if(!box) return;
- if(!messages.length){box.innerHTML=`<div class="empty-state">${t("noMessages")}</div>`;return}
+
+ if(!messages.length){
+  box.innerHTML=`<div class="empty-state">${t("noMessages")}</div>`;
+  return;
+ }
+
  box.innerHTML=messages.map(m=>`
- <div class="message-card">
-  <div class="card-row">
-   <div style="flex:1;min-width:180px">
-    <p style="margin:0 0 10px;white-space:pre-wrap">${escapeHTML(m.message)}</p>
-    <span class="status ${m.is_active?"active":"inactive"}">${m.is_active?t("activate"):t("deactivate")}</span>
-   </div>
-   <div class="actions">
-    <button class="btn btn-secondary btn-small" onclick="editMessage('${escapeHTML(m.id)}')">${t("edit")}</button>
-    <button class="btn btn-secondary btn-small" onclick="toggleMessage('${escapeHTML(m.id)}',${!m.is_active})">${m.is_active?t("deactivate"):t("activate")}</button>
-    <button class="btn btn-danger btn-small" onclick="deleteMessage('${escapeHTML(m.id)}')">${t("delete")}</button>
+  <div class="message-card">
+   <div class="card-row">
+    <div style="flex:1;min-width:180px">
+     <p style="margin:0 0 10px;white-space:pre-wrap">${escapeHTML(m.message)}</p>
+     <span class="status ${m.is_active?"active":"inactive"}">
+      ${m.is_active?t("activate"):t("deactivate")}
+     </span>
+    </div>
+    <div class="actions">
+     <button class="btn btn-secondary btn-small"
+      onclick="editMessage('${escapeHTML(m.id)}')">${t("edit")}</button>
+     <button class="btn btn-secondary btn-small"
+      onclick="toggleMessage('${escapeHTML(m.id)}',${!m.is_active})">
+      ${m.is_active?t("deactivate"):t("activate")}
+     </button>
+     <button class="btn btn-danger btn-small"
+      onclick="deleteMessage('${escapeHTML(m.id)}')">${t("delete")}</button>
+    </div>
    </div>
   </div>
- </div>`).join("");
+ `).join("");
 }
 
 async function saveMessage(event){
  event.preventDefault();
+
  const id=document.getElementById("messageId").value;
- const payload={message:document.getElementById("messageText").value.trim(),is_active:true};
+ const payload={
+  message:document.getElementById("messageText").value.trim(),
+  is_active:true
+ };
+
  try{
   let result;
-  if(id) result=await db.from("site_messages").update(payload).eq("id",id);
-  else result=await db.from("site_messages").insert(payload);
+
+  if(id){
+   result=await db.from("site_messages").update(payload).eq("id",id);
+  }else{
+   result=await db.from("site_messages").insert(payload);
+  }
+
   if(result.error) throw result.error;
+
   resetMessageForm();
   showNotice("success",t("saved"));
   await loadMessages();
- }catch(e){showError(e)}
+
+ }catch(e){
+  showError(e);
+ }
 }
 
 function editMessage(id){
  const m=messages.find(x=>String(x.id)===String(id));
  if(!m) return;
+
  document.getElementById("messageId").value=m.id;
  document.getElementById("messageText").value=m.message||"";
  document.getElementById("saveMessageBtn").textContent=t("save");
- document.getElementById("messageForm").scrollIntoView({behavior:"smooth"});
+
+ document.getElementById("messageForm").scrollIntoView({
+  behavior:"smooth"
+ });
 }
 
 function resetMessageForm(){
@@ -848,33 +1335,47 @@ function resetMessageForm(){
 
 async function toggleMessage(id,active){
  try{
-  const {error}=await db.from("site_messages").update({is_active:active}).eq("id",id);
+  const {error}=await db.from("site_messages")
+   .update({is_active:active}).eq("id",id);
+
   if(error) throw error;
+
   showNotice("success",t("updated"));
   await loadMessages();
- }catch(e){showError(e)}
+
+ }catch(e){
+  showError(e);
+ }
 }
 
 async function deleteMessage(id){
  if(!confirm(t("confirmDelete"))) return;
+
  try{
   const {error}=await db.from("site_messages").delete().eq("id",id);
   if(error) throw error;
+
   showNotice("success",t("deleted"));
   await loadMessages();
- }catch(e){showError(e)}
+
+ }catch(e){
+  showError(e);
+ }
 }
 
 /* الإحصائيات */
 function updateStats(){
  document.getElementById("statProducts").textContent=products.length;
  document.getElementById("statOrders").textContent=orders.length;
- document.getElementById("statOffers").textContent=offers.filter(x=>x.is_active).length;
- document.getElementById("statMessages").textContent=messages.filter(x=>x.is_active).length;
+ document.getElementById("statOffers").textContent=
+  offers.filter(x=>x.is_active).length;
+ document.getElementById("statMessages").textContent=
+  messages.filter(x=>x.is_active).length;
 }
 
 /* ربط الأزرار */
 function connectEvents(){
+
  document.querySelectorAll("[data-tab]").forEach(btn=>{
   btn.addEventListener("click",()=>showTab(btn.dataset.tab));
  });
@@ -889,6 +1390,7 @@ function connectEvents(){
   document.getElementById("sidebar").classList.add("open");
   document.getElementById("overlay").style.display="block";
  });
+
  document.getElementById("overlay").addEventListener("click",closeMobileMenu);
 
  document.getElementById("homeBtn").addEventListener("click",()=>{
@@ -897,31 +1399,48 @@ function connectEvents(){
 
  document.getElementById("logoutBtn").addEventListener("click",async()=>{
   const {error}=await db.auth.signOut();
-  if(error){showError(error);return}
+
+  if(error){
+   showError(error);
+   return;
+  }
+
   window.location.href="index.html";
  });
 
+ /* الأقسام */
+ document.getElementById("categoryForm").addEventListener("submit",saveCategory);
+ document.getElementById("cancelCategoryBtn").addEventListener("click",resetCategoryForm);
+
+ /* المنتجات */
  document.getElementById("newProductBtn").addEventListener("click",()=>openProductForm());
  document.getElementById("cancelProductBtn").addEventListener("click",closeProductForm);
  document.getElementById("productForm").addEventListener("submit",saveProduct);
  document.getElementById("productSearch").addEventListener("input",renderProducts);
- document.getElementById("refreshProductsBtn").addEventListener("click",loadProducts);
+ document.getElementById("refreshProductsBtn").addEventListener("click",async()=>{
+  await loadCategories();
+  await loadProducts();
+ });
 
  document.getElementById("productImage").addEventListener("change",event=>{
   const file=event.target.files[0];
   if(!file) return;
+
   const preview=document.getElementById("imagePreview");
   preview.src=URL.createObjectURL(file);
   preview.style.display="block";
  });
 
+ /* الطلبات */
  document.getElementById("refreshOrdersBtn").addEventListener("click",loadOrders);
  document.getElementById("orderSearch").addEventListener("input",renderOrders);
 
+ /* العروض */
  document.getElementById("offerForm").addEventListener("submit",saveOffer);
  document.getElementById("cancelOfferBtn").addEventListener("click",resetOfferForm);
  document.getElementById("refreshOffersBtn").addEventListener("click",loadOffers);
 
+ /* الرسائل */
  document.getElementById("messageForm").addEventListener("submit",saveMessage);
  document.getElementById("cancelMessageBtn").addEventListener("click",resetMessageForm);
  document.getElementById("refreshMessagesBtn").addEventListener("click",loadMessages);
@@ -931,9 +1450,13 @@ function connectEvents(){
 async function start(){
  try{
   if(!window.supabase){
-   document.body.innerHTML="<div class='login-error'>Supabase library could not load. Check your internet connection.</div>";
+   document.body.innerHTML=`
+    <div class="login-error">
+     Supabase library could not load. Check your internet connection.
+    </div>`;
    return;
   }
+
   connectEvents();
   translateStatic();
 
@@ -941,11 +1464,13 @@ async function start(){
   if(!isOwner) return;
 
   await Promise.all([
+   loadCategories(),
    loadProducts(),
    loadOrders(),
    loadOffers(),
    loadMessages()
   ]);
+
  }catch(error){
   showError(error);
  }
@@ -955,3 +1480,5 @@ start();
 </script>
 </body>
 </html>
+
+<script>
