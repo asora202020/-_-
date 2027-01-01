@@ -122,6 +122,9 @@ nav a:hover{background:#ffffff20}
 .products-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,#f9d0e5,#f7b8d8);border-radius:20px;padding:14px 18px;margin-bottom:17px}
 .products-heading h2{color:var(--ink);font-size:clamp(20px,2vw,27px)}
 .products-heading a{border:1px solid var(--pink);border-radius:25px;padding:9px 15px;color:var(--deep);text-decoration:none;font-weight:800;background:#fff7fb;white-space:nowrap}
+.products-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.products-tools label{font-size:13px;font-weight:800;color:var(--deep)}
+.products-tools select{max-width:100%;border:1px solid #e8b9d4;border-radius:22px;padding:10px 13px;background:#fff;color:var(--deep);font-family:inherit;font-weight:700;outline-color:var(--pink)}
 .products-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
 .product-card{background:#fff;padding:10px;border:1px solid #f1e1e9;border-radius:20px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;overflow:hidden;position:relative;text-align:center;cursor:pointer}
 .product-card:hover{transform:translateY(-5px);box-shadow:0 12px 28px #7a17401c}
@@ -135,6 +138,7 @@ nav a:hover{background:#ffffff20}
 .product-old-price{color:#999;text-decoration:line-through;margin-left:8px;font-size:13px;font-weight:normal}
 [dir="rtl"] .product-old-price{margin-left:0;margin-right:8px}
 .product-discount{display:inline-block;background:#ffe4f0;color:#bd1265;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:900;margin-top:4px}
+.product-card .add-cart-btn{position:relative;z-index:3;margin-top:12px;font-size:13px;padding:11px 8px}
 .empty{background:white;padding:35px;text-align:center;border-radius:14px;color:#8d6a7c;grid-column:1/-1}
 
 /* SEARCH */
@@ -244,7 +248,10 @@ footer:before{content:"";position:absolute;top:0;left:-5%;width:110%;height:10px
  .product-image-wrap{height:155px}
  .product-card h3{font-size:14px}
  .product-price{font-size:17px}
- .products-heading{padding:10px 11px}
+ .products-heading{padding:10px 11px;align-items:flex-start;flex-direction:column}
+ .products-tools{width:100%;gap:7px}
+ .products-tools label{font-size:11px}
+ .products-tools select{flex:1;min-width:145px;font-size:11px;padding:8px}
  .products-heading a{font-size:11px;padding:7px 9px}
  .form-grid{grid-template-columns:1fr}
  .full-width{grid-column:auto}
@@ -381,7 +388,16 @@ footer:before{content:"";position:absolute;top:0;left:-5%;width:110%;height:10px
 <section class="products" id="products">
  <div class="products-heading">
   <h2 id="productsHeading" data-i18n="latestProducts">أحدث المنتجات</h2>
-  <a href="#products" id="viewAllProducts" onclick="showAllProducts(event)" data-i18n="viewAll">عرض كل المنتجات ←</a>
+  <div class="products-tools">
+   <label for="productSort" data-i18n="sortBy">ترتيب حسب:</label>
+   <select id="productSort" aria-label="ترتيب المنتجات">
+    <option value="newest" data-i18n="newest">الأحدث</option>
+    <option value="priceDesc" data-i18n="priceHighLow">أعلى سعر إلى أقل سعر</option>
+    <option value="priceAsc" data-i18n="priceLowHigh">أقل سعر إلى أعلى سعر</option>
+    <option value="bestSelling" data-i18n="bestSelling">الأكثر مبيعاً</option>
+   </select>
+   <a href="#products" id="viewAllProducts" onclick="showAllProducts(event)" data-i18n="viewAll">عرض كل المنتجات ←</a>
+  </div>
  </div>
  <div class="products-grid" id="productsList"><div class="empty" data-i18n="loading">جاري تحميل المنتجات...</div></div>
 </section>
@@ -492,7 +508,10 @@ const translations = {
   confirmRemove:"هل تريد حذف هذا المنتج من السلة؟",signInFirst:"سجل الدخول أولًا",
   categories:"الأقسام",categoriesTitle:"تسوق حسب القسم",
   allCategories:"كل المنتجات",noCategories:"لا توجد أقسام حاليًا",
-  categoryProducts:"منتجات القسم",discount:"خصم"
+  categoryProducts:"منتجات القسم",discount:"خصم",
+  sortBy:"ترتيب حسب:",newest:"الأحدث",
+  priceHighLow:"أعلى سعر إلى أقل سعر",priceLowHigh:"أقل سعر إلى أعلى سعر",
+  bestSelling:"الأكثر مبيعاً"
  },
  en:{
   login:"Log In",signup:"Sign Up",logout:"Log Out",
@@ -532,7 +551,9 @@ const translations = {
   signInFirst:"Please log in first",categories:"Categories",
   categoriesTitle:"Shop by Category",allCategories:"All Products",
   noCategories:"No categories available",categoryProducts:"Category Products",
-  discount:"OFF"
+  discount:"OFF",sortBy:"Sort by:",newest:"Newest",
+  priceHighLow:"Highest price to lowest",priceLowHigh:"Lowest price to highest",
+  bestSelling:"Best selling"
  }
 };
 
@@ -984,6 +1005,11 @@ function createProductCard(product,isOffer=false){
     </span>
    `:""}
 
+   <button type="button" class="add-cart-btn"
+    ${Number(product.stock)<=0?"disabled":""}
+    onclick="event.stopPropagation();addToCart('${escapeHTML(product.id)}',this)">
+    ${Number(product.stock)>0?t("addCart"):t("outStock")}
+   </button>
   </article>
  `;
 }
@@ -1004,6 +1030,22 @@ function renderProducts(){
 
   return matchesSearch&&matchesCategory;
  });
+
+ const sortValue=document.getElementById("productSort")?.value||"newest";
+ const soldCount=product=>Number(
+  product.sales_count??product.sold_count??product.total_sold??
+  product.quantity_sold??product.times_sold??0
+ )||0;
+
+ if(sortValue==="priceDesc"){
+  filtered.sort((a,b)=>(Number(b.price)||0)-(Number(a.price)||0));
+ }else if(sortValue==="priceAsc"){
+  filtered.sort((a,b)=>(Number(a.price)||0)-(Number(b.price)||0));
+ }else if(sortValue==="bestSelling"){
+  filtered.sort((a,b)=>soldCount(b)-soldCount(a));
+ }else{
+  filtered.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+ }
 
  const heading=document.getElementById("productsHeading");
 
@@ -1036,6 +1078,10 @@ function getSearchValue(){
 }
 
 document.getElementById("productSearch").addEventListener("input",()=>{
+ renderProducts();
+});
+
+document.getElementById("productSort").addEventListener("change",()=>{
  renderProducts();
 });
 
@@ -1300,13 +1346,6 @@ document.getElementById("checkoutForm").addEventListener("submit",async event=>{
  const message=document.getElementById("orderMessage");
  message.textContent="";
 
- if(!currentUser){
-  message.style.color="#b00020";
-  message.textContent=t("loginRequired");
-  openModal("login");
-  return;
- }
-
  if(!cart.length){
   message.style.color="#b00020";
   message.textContent=t("emptyCart");
@@ -1375,7 +1414,7 @@ document.getElementById("checkoutForm").addEventListener("submit",async event=>{
   document.getElementById("checkoutForm").reset();
 
   await loadProducts();
-  await loadMyOrders();
+  if(currentUser)await loadMyOrders();
 
   showToast(t("orderSuccess"));
 
