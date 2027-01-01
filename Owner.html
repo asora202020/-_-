@@ -224,8 +224,20 @@ td .actions{display:flex;gap:6px;align-items:center}
   </div>
   <div class="toolbar"><input class="search-input" id="orderSearch" placeholder="ابحث بالاسم أو الهاتف..."></div>
   <div class="table-wrap"><table>
-   <thead><tr><th data-i18n="customer">العميل</th><th data-i18n="phone">الهاتف</th><th data-i18n="address">العنوان</th><th data-i18n="total">الإجمالي</th><th data-i18n="status">الحالة</th><th data-i18n="actions">الإجراءات</th></tr></thead>
-   <tbody id="ordersTable"><tr><td colspan="6" class="empty-state">...</td></tr></tbody>
+   <thead>
+<tr>
+ <th data-i18n="customer">العميل</th>
+ <th data-i18n="phone">الهاتف</th>
+ <th data-i18n="address">العنوان</th>
+ <th data-i18n="note">رسالة العميل</th>
+ <th data-i18n="total">الإجمالي</th>
+ <th data-i18n="status">الحالة</th>
+ <th data-i18n="actions">الإجراءات</th>
+</tr>
+</thead>
+  <tbody id="ordersTable">
+<tr><td colspan="7" class="empty-state">...</td></tr>
+</tbody>
   </table></div>
  </div>
 </section>
