@@ -731,7 +731,16 @@ async function deleteCategory(id){
   if(error) throw error;
 
   showNotice("success",t("categoryDeleted"));
-  await Promise.all([loadCategories(),loadProducts()]);
+  await loadCategories();
+await loadProducts();
+
+await Promise.all([
+ loadOrders(),
+ loadOffers(),
+ loadMessages()
+]);
+
+updateStats();
 
  }catch(e){
   showError(e);
