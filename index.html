@@ -9,24 +9,13 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
- --pink:#ed1685;
- --deep:#65006c;
- --purple:#570063;
- --soft:#f8dff1;
- --pale:#fff5fb;
- --ink:#4c0753;
- --paper:#fffafd;
- --muted:#806477;
- --border:#f0ddec;
+ --pink:#ed1685;--deep:#65006c;--purple:#570063;
+ --soft:#f8dff1;--pale:#fff5fb;--ink:#4c0753;
+ --paper:#fffafd;--muted:#806477;--border:#f0ddec;
  --shadow:0 5px 20px #57006312;
 }
 html{scroll-behavior:smooth;scroll-padding-top:150px}
-body{
- font-family:Tahoma,Arial,sans-serif;
- background:var(--paper);
- color:var(--ink);
- min-height:100vh
-}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
 button{cursor:pointer;border:0;border-radius:13px;padding:11px 16px;font-size:14px;font-weight:700;transition:.2s}
 button:disabled{opacity:.55;cursor:not-allowed}
 button:not(:disabled):active{transform:scale(.97)}
@@ -34,333 +23,145 @@ a{color:inherit}
 
 /* HEADER */
 header{
- position:sticky;top:0;z-index:100;
- background:linear-gradient(100deg,#65006c,#4d0057);
- min-height:65px;padding:10px 4%;
- display:flex;align-items:center;justify-content:flex-start;
- gap:25px;color:white;
- border-radius:0 0 15px 15px;
+ position:sticky;top:0;z-index:100;background:linear-gradient(100deg,#65006c,#4d0057);
+ min-height:65px;padding:10px 4%;display:flex;align-items:center;
+ justify-content:flex-start;gap:25px;color:white;border-radius:0 0 15px 15px;
  box-shadow:0 4px 15px #57006320
 }
 .logo{display:none}
-nav{
- display:flex;align-items:center;justify-content:flex-start;
- gap:12px;flex-wrap:wrap;width:100%
-}
-nav a{
- text-decoration:none;color:white;padding:10px 14px;
- border-radius:25px;font-weight:700;transition:.2s
-}
+nav{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:wrap;width:100%}
+nav a{text-decoration:none;color:white;padding:10px 14px;border-radius:25px;font-weight:700;transition:.2s}
 nav a:hover{background:#ffffff20}
-.login-btn,.language-btn{
- background:#fff0f8;color:var(--deep)
-}
-.signup-btn,.primary-btn{
- background:var(--pink);color:white
-}
+.login-btn,.language-btn{background:#fff0f8;color:var(--deep)}
+.signup-btn,.primary-btn{background:var(--pink);color:white}
 .logout-btn{background:transparent;color:white}
-.cart-btn{
- background:#f9eaf5;color:var(--deep);
- font-weight:900;min-width:75px
-}
+.cart-btn{background:#f9eaf5;color:var(--deep);font-weight:900;min-width:75px}
 .nav-btn{background:transparent;color:white}
-.owner-btn{
- display:none;text-decoration:none;padding:10px 13px;
- border-radius:9px;font-weight:bold;background:var(--pink);color:white
-}
+.owner-btn{display:none;text-decoration:none;padding:10px 13px;border-radius:9px;font-weight:bold;background:var(--pink);color:white}
 #authButtons,#userArea{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #userArea{display:none}
 #usernameDisplay{font-size:13px;font-weight:bold;color:white}
 
-/* STORE TOP AREA */
+/* STORE TOP */
 .store-top{
- display:grid;
- grid-template-columns:220px minmax(250px,1fr) 230px;
- align-items:center;gap:25px;
- padding:22px 4% 10px
+ display:grid;grid-template-columns:220px minmax(250px,1fr) 230px;
+ align-items:center;gap:25px;padding:22px 4% 10px
 }
-.store-brand{
- display:flex;align-items:center;justify-content:center;
- gap:10px;text-decoration:none;color:var(--deep);
- font-size:clamp(24px,3vw,38px);font-weight:900
-}
+.store-brand{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--deep);font-size:clamp(24px,3vw,38px);font-weight:900}
 .store-brand img{width:75px;height:75px;object-fit:contain}
 .store-brand span{line-height:1.1}
 .store-brand strong{display:block;color:var(--pink)}
-.top-cart{
- width:88px;height:82px;border-radius:18px;
- background:#f8eaf5;color:var(--deep);
- display:flex;align-items:center;justify-content:center;
- position:relative;font-size:35px
-}
-.top-cart-count{
- position:absolute;top:-8px;right:-7px;
- background:var(--pink);color:white;border-radius:50%;
- width:34px;height:34px;display:grid;place-items:center;
- font-size:17px
-}
-.top-search{
- display:flex;align-items:center;gap:12px;
- background:#f7edf7;border:2px solid #efdeef;
- border-radius:35px;padding:7px 18px;
- min-height:62px
-}
+.top-cart{width:88px;height:82px;border-radius:18px;background:#f8eaf5;color:var(--deep);display:flex;align-items:center;justify-content:center;position:relative;font-size:35px}
+.top-cart-count{position:absolute;top:-8px;right:-7px;background:var(--pink);color:white;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:17px}
+.top-search{display:flex;align-items:center;gap:12px;background:#f7edf7;border:2px solid #efdeef;border-radius:35px;padding:7px 18px;min-height:62px}
 .top-search .search-symbol{font-size:30px;color:#9c7e9e}
-.top-search input{
- width:100%;border:0;outline:0;background:transparent;
- font-family:inherit;font-size:17px;color:var(--ink);
- padding:8px
-}
+.top-search input{width:100%;border:0;outline:0;background:transparent;font-family:inherit;font-size:17px;color:var(--ink);padding:8px}
 .top-search input::placeholder{color:#9b849b}
-.top-navigation{
- display:flex;align-items:center;justify-content:center;
- gap:10px;padding:12px 3% 20px;flex-wrap:wrap
-}
-.top-navigation a,.top-navigation button{
- display:flex;align-items:center;justify-content:center;
- gap:9px;text-decoration:none;
- border-radius:28px;padding:13px 23px;
- background:#f7eaf6;color:var(--deep);
- font-size:16px;font-weight:900
-}
-.top-navigation a.active{
- background:var(--pink);color:white
-}
-.top-navigation a:hover,.top-navigation button:hover{
- transform:translateY(-2px);filter:brightness(.98)
-}
-.top-navigation #authButtons,
-.top-navigation #userArea{display:contents}
+.top-navigation{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 3% 20px;flex-wrap:wrap}
+.top-navigation a,.top-navigation button{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border-radius:28px;padding:13px 23px;background:#f7eaf6;color:var(--deep);font-size:16px;font-weight:900}
+.top-navigation a.active{background:var(--pink);color:white}
+.top-navigation a:hover,.top-navigation button:hover{transform:translateY(-2px);filter:brightness(.98)}
+.top-navigation #authButtons,.top-navigation #userArea{display:contents}
 .top-navigation #usernameDisplay{display:none}
 
 /* HERO */
-.hero{
- margin:10px 3% 20px;min-height:300px;
- border-radius:25px;
- background:linear-gradient(115deg,#f7b9d8,#fff0f7 52%,#f8c5df);
- display:flex;align-items:center;justify-content:center;
- position:relative;overflow:hidden;padding:40px 8%;
- box-shadow:var(--shadow);text-align:center
-}
-.hero:before,.hero:after{
- content:"";position:absolute;width:240px;height:180px;
- background:#f5a8d0;border-radius:50%;opacity:.5;
- pointer-events:none
-}
+.hero{margin:10px 3% 20px;min-height:300px;border-radius:25px;background:linear-gradient(115deg,#f7b9d8,#fff0f7 52%,#f8c5df);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:40px 8%;box-shadow:var(--shadow);text-align:center}
+.hero:before,.hero:after{content:"";position:absolute;width:240px;height:180px;background:#f5a8d0;border-radius:50%;opacity:.5;pointer-events:none}
 .hero:before{top:-105px;left:-70px}
 .hero:after{bottom:-125px;right:-65px}
 .hero-copy{position:relative;z-index:2;text-align:center;max-width:720px}
 .hero h1{font-size:clamp(35px,5vw,65px);font-weight:900;color:var(--ink);margin-bottom:12px}
 .hero p{font-size:clamp(17px,2vw,25px);font-weight:800;color:#713052}
-.hero-cta{
- margin-top:25px;background:var(--pink);color:#fff;
- font-size:18px;padding:15px 34px;
- box-shadow:0 6px 18px #bd1b6b35
-}
-.hero-art{
- position:absolute;right:7%;bottom:0;
- width:clamp(110px,16vw,200px);height:90%;
- display:flex;align-items:center;justify-content:center;
- z-index:1;transform:rotate(-5deg)
-}
+.hero-cta{margin-top:25px;background:var(--pink);color:#fff;font-size:18px;padding:15px 34px;box-shadow:0 6px 18px #bd1b6b35}
+.hero-art{position:absolute;right:7%;bottom:0;width:clamp(110px,16vw,200px);height:90%;display:flex;align-items:center;justify-content:center;z-index:1;transform:rotate(-5deg)}
 .hero-art svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 9px 5px #8c125033)}
 .hero-heart{position:absolute;color:var(--pink);font-size:45px;z-index:1}
 .heart-one{left:17%;top:17%}
 .heart-two{left:10%;bottom:28%;font-size:38px}
 
-/* SITE MESSAGES */
-.site-messages-section{
- position:fixed;top:15px;left:50%;transform:translateX(-50%);
- z-index:99999;width:min(480px,calc(100% - 24px));
- padding:0;pointer-events:none
-}
-.site-message{
- background:linear-gradient(110deg,#fff,#ffe5f2);
- border:1px solid #efb5d2;border-radius:14px;padding:13px 18px;
- margin-bottom:8px;color:#780d4c;font-size:14px;font-weight:800;
- text-align:center;box-shadow:0 8px 25px #53133120;line-height:1.7;
- animation:messageIn .35s ease
-}
-@keyframes messageIn{
- from{opacity:0;transform:translateY(-12px)}
- to{opacity:1;transform:translateY(0)}
-}
+/* MESSAGES */
+.site-messages-section{position:fixed;top:15px;left:50%;transform:translateX(-50%);z-index:99999;width:min(480px,calc(100% - 24px));padding:0;pointer-events:none}
+.site-message{background:linear-gradient(110deg,#fff,#ffe5f2);border:1px solid #efb5d2;border-radius:14px;padding:13px 18px;margin-bottom:8px;color:#780d4c;font-size:14px;font-weight:800;text-align:center;box-shadow:0 8px 25px #53133120;line-height:1.7;animation:messageIn .35s ease}
+@keyframes messageIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
 
 /* PROMOTIONS */
 .promotions-section{padding:24px 4%}
-.promotions-heading{
- background:linear-gradient(100deg,#f9c5df,#ffe8f3);
- border-radius:20px;padding:14px 20px;margin-bottom:15px;
- display:flex;align-items:center;gap:12px;flex-wrap:wrap
-}
+.promotions-heading{background:linear-gradient(100deg,#f9c5df,#ffe8f3);border-radius:20px;padding:14px 20px;margin-bottom:15px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .promotions-heading h2{font-size:clamp(20px,2vw,26px);color:var(--ink)}
-.promotions-grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:14px
-}
-.promotion-card{
- background:#fff;border:1px solid var(--border);
- border-radius:18px;padding:20px;box-shadow:var(--shadow);text-align:center
-}
+.promotions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.promotion-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow);text-align:center}
 .promotion-card h3{color:var(--deep);font-size:19px;margin-bottom:9px}
 .promotion-card p{color:var(--muted);line-height:1.7;font-size:14px}
-.promotion-type{
- display:inline-block;background:#fde2ef;color:#a20e5b;
- border-radius:20px;padding:6px 12px;margin-bottom:10px;
- font-size:12px;font-weight:900
-}
-.promotion-empty{
- grid-column:1/-1;background:#fff;border:1px dashed #e9a8c9;
- border-radius:18px;padding:20px;text-align:center;color:#8d5270
-}
+.promotion-type{display:inline-block;background:#fde2ef;color:#a20e5b;border-radius:20px;padding:6px 12px;margin-bottom:10px;font-size:12px;font-weight:900}
+.promotion-empty{grid-column:1/-1;background:#fff;border:1px dashed #e9a8c9;border-radius:18px;padding:20px;text-align:center;color:#8d5270}
 
 /* OFFERS */
 .offers-section{padding:20px 4% 30px}
-.offers-heading{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;flex-wrap:wrap;margin-bottom:15px;padding:14px 20px;
- border-radius:20px;background:linear-gradient(100deg,#f9c5df,#ffe8f3)
-}
+.offers-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px;padding:14px 20px;border-radius:20px;background:linear-gradient(100deg,#f9c5df,#ffe8f3)}
 .offers-title{display:flex;align-items:center;gap:12px}
 .offers-title h2{font-size:clamp(20px,2vw,26px);color:var(--ink)}
-.offers-icon{
- display:grid;place-items:center;width:43px;height:43px;
- border-radius:14px;background:var(--pink);color:#fff;
- font-size:25px;font-weight:900
-}
+.offers-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:var(--pink);color:#fff;font-size:25px;font-weight:900}
 .offers-subtitle{color:#81104e;font-size:14px;font-weight:700}
 .offer-card{position:relative}
-.offer-badge{
- position:absolute;top:12px;right:12px;z-index:2;
- padding:7px 12px;border-radius:20px;background:var(--pink);
- color:#fff;font-size:12px;font-weight:900;
- box-shadow:0 2px 8px #a51d5b22
-}
+.offer-badge{position:absolute;top:12px;right:12px;z-index:2;padding:7px 12px;border-radius:20px;background:var(--pink);color:#fff;font-size:12px;font-weight:900;box-shadow:0 2px 8px #a51d5b22}
 [dir="ltr"] .offer-badge{right:auto;left:12px}
-.offers-empty{
- background:#fff;border:1px dashed #e9a8c9;border-radius:18px;
- padding:25px;text-align:center;color:#8d5270;grid-column:1/-1
-}
+.offers-empty{background:#fff;border:1px dashed #e9a8c9;border-radius:18px;padding:25px;text-align:center;color:#8d5270;grid-column:1/-1}
+
+/* CATEGORIES */
+.categories-section{padding:20px 3% 10px}
+.categories-heading{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#f9d0e5,#f7b8d8);border-radius:18px;padding:14px 18px;margin-bottom:15px}
+.categories-heading h2{color:var(--ink);font-size:clamp(20px,2vw,27px)}
+.categories-list{display:flex;gap:10px;flex-wrap:wrap}
+.category-chip{background:#f7eaf6;color:var(--deep);border:1px solid #efcde2;border-radius:25px;padding:11px 20px;font-weight:900;transition:.2s}
+.category-chip:hover,.category-chip.active{background:var(--pink);color:white;transform:translateY(-2px)}
+.category-chip:active{transform:scale(.96)}
+.categories-empty{width:100%;background:#fff;border:1px dashed #e9a8c9;border-radius:15px;padding:18px;text-align:center;color:#8d5270}
 
 /* PRODUCTS */
 .products{padding:15px 3% 50px}
-.products-heading{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;background:linear-gradient(90deg,#f9d0e5,#f7b8d8);
- border-radius:20px;padding:14px 18px;margin-bottom:17px
-}
+.products-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,#f9d0e5,#f7b8d8);border-radius:20px;padding:14px 18px;margin-bottom:17px}
 .products-heading h2{color:var(--ink);font-size:clamp(20px,2vw,27px)}
-.products-heading a{
- border:1px solid var(--pink);border-radius:25px;
- padding:9px 15px;color:var(--deep);text-decoration:none;
- font-weight:800;background:#fff7fb;white-space:nowrap
-}
-.products-grid{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
- gap:17px
-}
-.product-card{
- background:#fff;padding:10px;border:1px solid #f1e1e9;
- border-radius:20px;box-shadow:var(--shadow);
- transition:transform .25s,box-shadow .25s;
- overflow:hidden;position:relative;text-align:center
-}
-.product-card:hover{
- transform:translateY(-5px);
- box-shadow:0 12px 28px #7a17401c
-}
-.product-image-wrap{
- width:100%;height:clamp(180px,22vw,310px);
- margin-bottom:13px;border-radius:15px;overflow:hidden;
- background:#fff4f9;display:flex;justify-content:center;
- align-items:center;position:relative;cursor:pointer
-}
-.product-image-wrap:after{
- content:"";position:absolute;inset:0;
- border:1px solid #f2e6ee;border-radius:15px;
- pointer-events:none
-}
-.product-image{
- width:100%;height:100%;object-fit:cover;display:block;
- transition:transform .3s
-}
+.products-heading a{border:1px solid var(--pink);border-radius:25px;padding:9px 15px;color:var(--deep);text-decoration:none;font-weight:800;background:#fff7fb;white-space:nowrap}
+.products-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.product-card{background:#fff;padding:10px;border:1px solid #f1e1e9;border-radius:20px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;overflow:hidden;position:relative;text-align:center;cursor:pointer}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 12px 28px #7a17401c}
+.product-image-wrap{width:100%;height:clamp(180px,22vw,310px);margin-bottom:13px;border-radius:15px;overflow:hidden;background:#fff4f9;display:flex;justify-content:center;align-items:center;position:relative}
+.product-image-wrap:after{content:"";position:absolute;inset:0;border:1px solid #f2e6ee;border-radius:15px;pointer-events:none}
+.product-image{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .product-card:hover .product-image{transform:scale(1.035)}
 .image-placeholder{color:#999;font-size:14px;text-align:center}
-.product-card h3{
- color:#59045c;margin-bottom:8px;font-size:17px;line-height:1.5;
- cursor:pointer
-}
-.product-description{
- color:var(--muted);font-size:13px;line-height:1.7;
- margin-bottom:8px;min-height:0
-}
-.product-price{
- color:#e91e83;font-size:20px;font-weight:900;margin-bottom:8px
-}
-.product-old-price{
- color:#999;text-decoration:line-through;
- margin-left:8px;font-size:13px;font-weight:normal
-}
+.product-card h3{color:#59045c;margin-bottom:8px;font-size:17px;line-height:1.5}
+.product-price{color:#e91e83;font-size:20px;font-weight:900;margin:8px 0}
+.product-old-price{color:#999;text-decoration:line-through;margin-left:8px;font-size:13px;font-weight:normal}
 [dir="rtl"] .product-old-price{margin-left:0;margin-right:8px}
-.product-stock{color:#777;font-size:12px;margin:8px 0}
-.add-cart-btn{
- width:100%;background:var(--deep);color:#fff;
- margin-top:9px;border-radius:14px;padding:13px
-}
-.add-cart-btn:hover{background:var(--pink)}
-.add-cart-btn:disabled{background:#aaa;cursor:not-allowed}
-.empty{
- background:white;padding:35px;text-align:center;
- border-radius:14px;color:#8d6a7c;grid-column:1/-1
-}
+.product-discount{display:inline-block;background:#ffe4f0;color:#bd1265;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:900;margin-top:4px}
+.empty{background:white;padding:35px;text-align:center;border-radius:14px;color:#8d6a7c;grid-column:1/-1}
 
 /* SEARCH */
 .search-area{padding:8px 3% 22px}
-.search-box{
- display:flex;align-items:center;gap:10px;
- max-width:720px;margin:0 auto;background:#f7edf7;
- border:2px solid #efdeef;border-radius:35px;
- padding:6px 12px 6px 16px
-}
+.search-box{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto;background:#f7edf7;border:2px solid #efdeef;border-radius:35px;padding:6px 12px 6px 16px}
 .search-box span{font-size:27px;color:#9c7e9e}
-.search-box input{
- width:100%;min-width:0;border:0;outline:0;
- padding:12px 5px;font-size:16px;background:transparent;color:var(--ink)
-}
+.search-box input{width:100%;min-width:0;border:0;outline:0;padding:12px 5px;font-size:16px;background:transparent;color:var(--ink)}
 .search-box input::placeholder{color:#ad8b9e}
 .search-box button{background:var(--deep);color:#fff;border-radius:20px}
 
 /* CART AND ORDERS */
-.cart-section,.orders-section{
- display:none;padding:40px 7%;background:#fff0f7
-}
+.cart-section,.orders-section{display:none;padding:40px 7%;background:#fff0f7}
 .cart-section h2,.orders-section h2{color:#9b1058;margin-bottom:20px}
-.cart-container,.orders-container{
- background:white;padding:22px;border:1px solid var(--border);
- border-radius:20px;box-shadow:var(--shadow)
-}
-.cart-item{
- display:flex;align-items:center;justify-content:space-between;
- gap:15px;padding:15px 0;border-bottom:1px solid #eee;flex-wrap:wrap
-}
+.cart-container,.orders-container{background:white;padding:22px;border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow)}
+.cart-item{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid #eee;flex-wrap:wrap}
 .cart-item-info{flex:1;min-width:130px}
 .cart-item-info h3{color:#28745b;margin-bottom:6px}
 .cart-item-info p{color:#777;font-size:14px}
 .quantity-controls{display:flex;align-items:center;gap:10px}
-.quantity-controls button,.refresh-btn{
- padding:8px 12px;background:#fbd8e9;color:#941054;font-weight:bold
-}
+.quantity-controls button,.refresh-btn{padding:8px 12px;background:#fbd8e9;color:#941054;font-weight:bold}
 .remove-btn{background:#fae8e8!important;color:#a33!important}
 .cart-total{text-align:right;font-size:22px;font-weight:bold;color:var(--deep);margin:22px 0}
 [dir="rtl"] .cart-total{text-align:left}
 .checkout-form{margin-top:30px;border-top:1px solid #eee;padding-top:25px}
 .checkout-form h3{color:#9b1058;margin-bottom:18px}
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.checkout-form input,.checkout-form textarea{
- width:100%;padding:13px;border:1px solid #ddd;
- border-radius:10px;font-size:15px;font-family:Arial,sans-serif;
- outline-color:var(--pink)
-}
+.checkout-form input,.checkout-form textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:15px;font-family:Arial,sans-serif;outline-color:var(--pink)}
 .checkout-form textarea{min-height:90px;resize:vertical;margin-top:13px}
 .full-width{grid-column:1/-1}
 .checkout-form button{width:100%;margin-top:15px}
@@ -372,84 +173,42 @@ nav a:hover{background:#ffffff20}
 .order-status{display:inline-block;padding:7px 12px;border-radius:20px;background:#e5f0e9;color:#245c48;font-size:13px;font-weight:bold}
 .order-items{margin-top:12px;padding-top:12px;border-top:1px solid #eee;color:#555;font-size:14px;line-height:1.8}
 
-/* AUTH MODAL */
-.modal{
- display:none;position:fixed;inset:0;background:#0008;
- justify-content:center;align-items:center;padding:20px;z-index:1000
-}
-.modal-content{
- background:white;width:100%;max-width:410px;padding:28px;
- border:1px solid #f4c8dd;border-radius:22px;
- box-shadow:0 15px 50px #0002
-}
+/* MODALS */
+.modal{display:none;position:fixed;inset:0;background:#0008;justify-content:center;align-items:center;padding:20px;z-index:1000}
+.modal-content{background:white;width:100%;max-width:410px;padding:28px;border:1px solid #f4c8dd;border-radius:22px;box-shadow:0 15px 50px #0002}
 .modal-content h2{margin-bottom:20px;color:var(--deep)}
-.modal-content input{
- width:100%;padding:13px;margin-bottom:13px;
- border:1px solid #ddd;border-radius:12px;font-size:15px
-}
+.modal-content input{width:100%;padding:13px;margin-bottom:13px;border:1px solid #ddd;border-radius:12px;font-size:15px}
 .modal-content button{width:100%;margin-top:8px}
-.modal-content .close{
- float:left;width:auto;background:#eee;color:#444
-}
+.modal-content .close{float:left;width:auto;background:#eee;color:#444}
 .message{margin-top:15px;font-size:14px;text-align:center}
 
 /* PRODUCT DETAILS */
-.product-details-content{max-width:650px;max-height:90vh;overflow-y:auto}
-.product-details-layout{
- display:grid;grid-template-columns:1fr 1fr;
- gap:22px;align-items:start
-}
-.details-image-wrap{
- background:#fff7fb;border-radius:16px;overflow:hidden;
- min-height:230px;display:flex;align-items:center;justify-content:center
-}
+.product-details-content{max-width:760px;max-height:90vh;overflow-y:auto}
+.product-details-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.details-image-wrap{background:#fff7fb;border-radius:16px;overflow:hidden;min-height:230px;display:flex;align-items:center;justify-content:center}
 .details-image-wrap img{width:100%;max-height:320px;object-fit:contain}
 .details-info h2{color:var(--deep);margin:8px 0 12px}
 .details-info p{color:var(--muted);line-height:1.8;margin-bottom:12px}
 .details-info .product-price{font-size:22px}
 .details-video{width:100%;margin-top:18px;border-radius:14px;overflow:hidden}
 .details-video video{width:100%;max-height:320px;background:#000}
-.details-open-btn{
- width:100%;margin-top:7px;background:#fff0f7;
- color:var(--deep);border:1px solid #f2c2da
-}
+.details-open-btn{width:100%;margin-top:7px;background:#fff0f7;color:var(--deep);border:1px solid #f2c2da}
 
-/* TOAST */
-.store-toast{
- position:fixed;bottom:35px;left:50%;
- transform:translate(-50%,20px);
- background:#fff;color:#4c0753;padding:18px 25px;
- border:2px solid #65c99a;border-radius:17px;
- z-index:2000;box-shadow:0 8px 25px #0002;
- opacity:0;visibility:hidden;transition:.25s;
- font-size:16px;font-weight:900;text-align:center;
- max-width:calc(100% - 30px);min-width:280px
-}
-.store-toast.show{
- opacity:1;visibility:visible;transform:translate(-50%,0)
-}
-.store-toast:before{
- content:"✓";display:inline-grid;place-items:center;
- width:34px;height:34px;border-radius:50%;
- background:#4fc58b;color:white;margin-left:10px;font-size:22px
-}
-.add-cart-btn.added{animation:addPulse .35s ease}
-@keyframes addPulse{
- 50%{transform:scale(.96);background:#ed1685}
-}
+/* ADD TO CART ANIMATION */
+.add-cart-btn{width:100%;background:var(--deep);color:#fff;margin-top:9px;border-radius:14px;padding:13px}
+.add-cart-btn:hover{background:var(--pink)}
+.add-cart-btn:disabled{background:#aaa;cursor:not-allowed}
+.add-cart-btn.added{animation:addPulse .4s ease}
+@keyframes addPulse{0%{transform:scale(1)}45%{transform:scale(.94);background:#ed1685}100%{transform:scale(1);background:#28745b}}
+.cart-bump{animation:cartBump .45s ease}
+@keyframes cartBump{0%,100%{transform:scale(1)}40%{transform:scale(1.18) rotate(-8deg)}70%{transform:scale(.95)}}
+.store-toast{position:fixed;bottom:35px;left:50%;transform:translate(-50%,20px);background:#fff;color:#4c0753;padding:18px 25px;border:2px solid #65c99a;border-radius:17px;z-index:2000;box-shadow:0 8px 25px #0002;opacity:0;visibility:hidden;transition:.25s;font-size:16px;font-weight:900;text-align:center;max-width:calc(100% - 30px);min-width:280px}
+.store-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.store-toast:before{content:"✓";display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#4fc58b;color:white;margin-left:10px;font-size:22px}
 
 /* FOOTER */
-footer{
- position:relative;overflow:hidden;
- background:var(--purple);color:white;
- text-align:center;padding:45px 15px 30px;margin-top:45px;
- border-radius:45% 45% 0 0 / 18% 18% 0 0
-}
-footer:before{
- content:"";position:absolute;top:0;left:-5%;width:110%;
- height:10px;background:var(--pink);
- border-radius:50%
-}
+footer{position:relative;overflow:hidden;background:var(--purple);color:white;text-align:center;padding:45px 15px 30px;margin-top:45px;border-radius:45% 45% 0 0 / 18% 18% 0 0}
+footer:before{content:"";position:absolute;top:0;left:-5%;width:110%;height:10px;background:var(--pink);border-radius:50%}
 .contact-anchor{height:1px}
 
 /* RESPONSIVE */
@@ -464,10 +223,7 @@ footer:before{
  nav{justify-content:center;gap:5px}
  nav a{font-size:12px;padding:8px}
  nav button{font-size:12px;padding:8px 10px}
- .store-top{
-  grid-template-columns:65px 1fr;
-  gap:12px;padding:15px 3%
- }
+ .store-top{grid-template-columns:65px 1fr;gap:12px;padding:15px 3%}
  .store-brand{grid-column:2;grid-row:1;justify-content:flex-start;font-size:23px}
  .store-brand img{width:48px;height:48px}
  .top-cart{grid-column:1;grid-row:1;width:60px;height:58px;font-size:27px}
@@ -482,13 +238,12 @@ footer:before{
  .hero-art{width:90px;height:70%;right:-8px;opacity:.2}
  .hero-heart{font-size:28px}
  .hero-cta{font-size:15px;padding:11px 22px}
- .products,.offers-section,.promotions-section{padding-left:3%;padding-right:3%}
+ .products,.offers-section,.promotions-section,.categories-section{padding-left:3%;padding-right:3%}
  .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .product-card{padding:8px}
  .product-image-wrap{height:155px}
  .product-card h3{font-size:14px}
  .product-price{font-size:17px}
- .product-description{font-size:12px}
  .products-heading{padding:10px 11px}
  .products-heading a{font-size:11px;padding:7px 9px}
  .form-grid{grid-template-columns:1fr}
@@ -514,35 +269,28 @@ footer:before{
 </head>
 
 <body>
-
 <header>
  <nav>
   <div id="authButtons">
-   <button class="login-btn" onclick="openModal('login')" data-i18n="login">Log In</button>
-   <button class="signup-btn" onclick="openModal('signup')" data-i18n="signup">Sign Up</button>
+   <button class="login-btn" onclick="openModal('login')" data-i18n="login">تسجيل الدخول</button>
+   <button class="signup-btn" onclick="openModal('signup')" data-i18n="signup">إنشاء حساب</button>
   </div>
-
   <div id="userArea">
    <span id="usernameDisplay"></span>
    <a id="ownerLink" class="owner-btn" href="Owner.html">Owner</a>
-   <button class="logout-btn" onclick="logout()" data-i18n="logout">Log Out</button>
+   <button class="logout-btn" onclick="logout()" data-i18n="logout">تسجيل الخروج</button>
   </div>
  </nav>
 </header>
 
 <div class="store-top">
- <button class="top-cart" onclick="toggleCart()" aria-label="Shopping cart">
-  🛒
-  <span class="top-cart-count" id="cartCount">0</span>
+ <button class="top-cart" id="topCartButton" onclick="toggleCart()" aria-label="Shopping cart">
+  🛒<span class="top-cart-count" id="cartCount">0</span>
  </button>
-
  <div class="top-search">
   <span class="search-symbol">⌕</span>
-  <input type="search" id="productSearch"
-   data-i18n-placeholder="searchProducts"
-   placeholder="ابحث عن منتج...">
+  <input type="search" id="productSearch" data-i18n-placeholder="searchProducts" placeholder="ابحث عن منتج...">
  </div>
-
  <a class="store-brand" id="storeLogo" href="#home">
   <img src="https://raw.githubusercontent.com/asora202020/-_-/main/dukan-logo.png.png" alt="Diedoo Store">
   <span>Diedoo<strong>Store</strong></span>
@@ -553,7 +301,7 @@ footer:before{
  <a href="#home" class="active" data-i18n="home">الرئيسية</a>
  <a href="#products" data-i18n="products">المنتجات</a>
  <a href="#offers" data-i18n="offersNav">العروض</a>
-<a href="#categories" id="categoriesNav" data-i18n="categories">الأقسام</a>
+ <a href="#categories" id="categoriesNav" data-i18n="categories">الأقسام</a>
  <button class="nav-btn" id="myOrdersNav" onclick="toggleOrders()" style="display:none" data-i18n="myOrders">طلباتي</button>
  <button class="language-btn" id="languageButton" onclick="toggleLanguage()">English</button>
 </nav>
@@ -561,10 +309,9 @@ footer:before{
 <section class="hero" id="home">
  <div class="hero-copy">
   <h1 data-i18n="heroTitle">Diedoo Store</h1>
-  <p data-i18n="heroText">Discover amazing products for your home.</p>
-  <button class="hero-cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})" data-i18n="shopNow">Shop Now 🛒</button>
+  <p data-i18n="heroText">اكتشف منتجات رائعة لمنزلك</p>
+  <button class="hero-cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})" data-i18n="shopNow">تسوق الآن 🛒</button>
  </div>
-
  <div class="hero-art" aria-hidden="true">
   <svg viewBox="0 0 220 240">
    <path d="M44 75h132l13 143H31z" fill="#ed4b9c"/>
@@ -582,81 +329,77 @@ footer:before{
 </section>
 
 <section class="promotions-section" id="promotionsSection" style="display:none">
- <div class="promotions-heading">
-  <span class="offers-icon">★</span>
-  <h2 data-i18n="specialPromotions">Diedoo Store Special Promotions</h2>
- </div>
+ <div class="promotions-heading"><span class="offers-icon">★</span><h2 data-i18n="specialPromotions">عروض Diedoo Store المميزة</h2></div>
  <div class="promotions-grid" id="promotionsList"></div>
 </section>
 
 <section class="offers-section" id="offers">
  <div class="offers-heading">
-  <div class="offers-title">
-   <span class="offers-icon">%</span>
-   <h2 data-i18n="offersTitle">Special Discounts</h2>
-  </div>
-  <span class="offers-subtitle" data-i18n="offersSubtitle">Save more with Diedoo Store offers</span>
+  <div class="offers-title"><span class="offers-icon">%</span><h2 data-i18n="offersTitle">خصومات وعروض مميزة</h2></div>
+  <span class="offers-subtitle" data-i18n="offersSubtitle">وفّر أكثر مع عروض Diedoo Store</span>
  </div>
- <div class="products-grid offers-grid" id="offersList">
-  <div class="empty" data-i18n="loading">Loading...</div>
+ <div class="products-grid offers-grid" id="offersList"><div class="empty" data-i18n="loading">جاري التحميل...</div></div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories-section" id="categories">
+ <div class="categories-heading"><span class="offers-icon">▦</span><h2 data-i18n="categoriesTitle">تسوق حسب القسم</h2></div>
+ <div class="categories-list" id="categoriesList">
+  <div class="categories-empty" data-i18n="loading">جاري تحميل الأقسام...</div>
  </div>
 </section>
 
 <section class="cart-section" id="cartSection">
- <h2 data-i18n="yourCart">Your Shopping Cart</h2>
+ <h2 data-i18n="yourCart">سلة التسوق</h2>
  <div class="cart-container">
   <div id="cartItems"></div>
-  <div class="cart-total" id="cartTotal">Total: 0.00 EGP</div>
-
+  <div class="cart-total" id="cartTotal">الإجمالي: 0.00 جنيه</div>
   <form class="checkout-form" id="checkoutForm">
-   <h3 data-i18n="completeOrder">Complete Your Order</h3>
+   <h3 data-i18n="completeOrder">إتمام الطلب</h3>
    <div class="form-grid">
-    <input type="text" id="customerName" data-i18n-placeholder="fullName" placeholder="Full Name" required maxlength="120">
-    <input type="tel" id="customerPhone" data-i18n-placeholder="phone" placeholder="Phone Number" required maxlength="20">
-    <input type="text" id="governorate" data-i18n-placeholder="governorate" placeholder="Governorate" required maxlength="100">
-    <input type="text" id="area" data-i18n-placeholder="area" placeholder="Area / City" required maxlength="100">
-    <input type="text" id="address" class="full-width" data-i18n-placeholder="address" placeholder="Detailed Address" required maxlength="300">
+    <input type="text" id="customerName" data-i18n-placeholder="fullName" placeholder="الاسم بالكامل" required maxlength="120">
+    <input type="tel" id="customerPhone" data-i18n-placeholder="phone" placeholder="رقم الهاتف" required maxlength="20">
+    <input type="text" id="governorate" data-i18n-placeholder="governorate" placeholder="المحافظة" required maxlength="100">
+    <input type="text" id="area" data-i18n-placeholder="area" placeholder="المنطقة / المدينة" required maxlength="100">
+    <input type="text" id="address" class="full-width" data-i18n-placeholder="address" placeholder="العنوان بالتفصيل" required maxlength="300">
    </div>
-   <textarea id="notes" data-i18n-placeholder="notes" placeholder="Additional Notes (Optional)" maxlength="500"></textarea>
-   <button type="submit" class="primary-btn" id="placeOrderButton" data-i18n="placeOrder">Place Order</button>
+   <textarea id="notes" data-i18n-placeholder="notes" placeholder="ملاحظات إضافية (اختياري)" maxlength="500"></textarea>
+   <button type="submit" class="primary-btn" id="placeOrderButton" data-i18n="placeOrder">تأكيد الطلب</button>
    <p class="order-message" id="orderMessage"></p>
   </form>
  </div>
 </section>
 
 <section class="orders-section" id="ordersSection">
- <h2 data-i18n="myOrders">My Orders</h2>
+ <h2 data-i18n="myOrders">طلباتي</h2>
  <div class="orders-container">
-  <button class="refresh-btn" onclick="loadMyOrders()" data-i18n="refreshOrders">Refresh Orders</button>
-  <div id="ordersList"><div class="empty" data-i18n="loading">Loading...</div></div>
+  <button class="refresh-btn" onclick="loadMyOrders()" data-i18n="refreshOrders">تحديث الطلبات</button>
+  <div id="ordersList"><div class="empty" data-i18n="loading">جاري التحميل...</div></div>
  </div>
 </section>
 
 <section class="products" id="products">
  <div class="products-heading">
-  <h2 data-i18n="latestProducts">Latest Products</h2>
-  <a href="#products" data-i18n="viewAll">View All Products ←</a>
+  <h2 id="productsHeading" data-i18n="latestProducts">أحدث المنتجات</h2>
+  <a href="#products" id="viewAllProducts" onclick="showAllProducts(event)" data-i18n="viewAll">عرض كل المنتجات ←</a>
  </div>
-
- <div class="products-grid" id="productsList">
-  <div class="empty" data-i18n="loading">Loading products...</div>
- </div>
+ <div class="products-grid" id="productsList"><div class="empty" data-i18n="loading">جاري تحميل المنتجات...</div></div>
 </section>
 
 <div class="modal" id="authModal">
  <div class="modal-content">
   <button class="close" onclick="closeModal()">✕</button>
-  <h2 id="modalTitle">Sign Up</h2>
+  <h2 id="modalTitle">إنشاء حساب</h2>
   <form id="authForm">
-   <input type="text" id="username" data-i18n-placeholder="username" placeholder="Username" autocomplete="username" required maxlength="50">
-   <input type="email" id="email" data-i18n-placeholder="email" placeholder="Email Address" autocomplete="email" required>
-   <input type="password" id="password" data-i18n-placeholder="password" placeholder="Password" autocomplete="new-password" required minlength="6">
-   <button type="submit" class="signup-btn" id="submitButton">Create Account</button>
+   <input type="text" id="username" data-i18n-placeholder="username" placeholder="اسم المستخدم" autocomplete="username" required maxlength="50">
+   <input type="email" id="email" data-i18n-placeholder="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
+   <input type="password" id="password" data-i18n-placeholder="password" placeholder="كلمة المرور" autocomplete="new-password" required minlength="6">
+   <button type="submit" class="signup-btn" id="submitButton">إنشاء حساب</button>
   </form>
   <p class="message" id="message"></p>
   <p style="text-align:center;margin-top:18px;font-size:14px">
-   <span id="switchText">Already have an account?</span>
-   <a href="#" id="switchLink" onclick="switchMode(event)">Log In</a>
+   <span id="switchText">لديك حساب بالفعل؟</span>
+   <a href="#" id="switchLink" onclick="switchMode(event)">تسجيل الدخول</a>
   </p>
  </div>
 </div>
@@ -665,15 +408,13 @@ footer:before{
  <div class="modal-content product-details-content" onclick="event.stopPropagation()">
   <button class="close" type="button" onclick="closeProductDetails()">✕</button>
   <div class="product-details-layout">
-   <div class="details-image-wrap">
-    <img id="detailsImage" src="" alt="Product">
-   </div>
+   <div class="details-image-wrap"><img id="detailsImage" src="" alt="Product"></div>
    <div class="details-info">
     <h2 id="detailsName"></h2>
     <p id="detailsDescription"></p>
     <div class="product-price" id="detailsPrice"></div>
     <p id="detailsStock"></p>
-    <button type="button" class="primary-btn" id="detailsAddButton">Add to Cart</button>
+    <button type="button" class="primary-btn" id="detailsAddButton">أضف إلى السلة</button>
    </div>
   </div>
   <div class="details-video" id="detailsVideoWrap" style="display:none">
@@ -683,8 +424,7 @@ footer:before{
 </div>
 
 <div class="store-toast" id="storeToast" role="status" aria-live="polite"></div>
-
-<footer id="about" data-i18n="footer">Diedoo Store © 2027 - All Rights Reserved</footer>
+<footer id="about" data-i18n="footer">Diedoo Store © 2027 - جميع الحقوق محفوظة</footer>
 <div id="contact" class="contact-anchor"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -697,1317 +437,1185 @@ footer:before{
 const SUPABASE_URL = "https://becuafpoqspaeeifvbze.supabase.co";
 const SUPABASE_KEY = "sb_publishable_QaqPAmSUQOh8fgYOOxy-6g_SEK9nfHF";
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 /* GLOBAL STATE */
 let currentLanguage = localStorage.getItem("diedoo_language") || "ar";
 let currentUser = null;
 let currentProfile = null;
 let products = [];
+let categories = [];
 let promotions = [];
 let siteMessages = [];
 let cart = [];
 let selectedProduct = null;
+let selectedCategoryId = null;
 let authMode = "signup";
 let toastTimer = null;
 
 /* TRANSLATIONS */
 const translations = {
-    ar: {
-        login: "تسجيل الدخول",
-        signup: "إنشاء حساب",
-        logout: "تسجيل الخروج",
-        home: "الرئيسية",
-        products: "المنتجات",
-        offersNav: "العروض",
-        myOrders: "طلباتي",
-        heroTitle: "Diedoo Store",
-        heroText: "اكتشف منتجات رائعة لمنزلك",
-        shopNow: "تسوق الآن 🛒",
-        searchProducts: "ابحث عن منتج...",
-        specialPromotions: "عروض Diedoo Store المميزة",
-        offersTitle: "خصومات وعروض مميزة",
-        offersSubtitle: "وفّر أكثر مع عروض Diedoo Store",
-        loading: "جاري التحميل...",
-        latestProducts: "أحدث المنتجات",
-        viewAll: "عرض كل المنتجات ←",
-        yourCart: "سلة التسوق",
-        completeOrder: "إتمام الطلب",
-        fullName: "الاسم بالكامل",
-        phone: "رقم الهاتف",
-        governorate: "المحافظة",
-        area: "المنطقة / المدينة",
-        address: "العنوان بالتفصيل",
-        notes: "ملاحظات إضافية (اختياري)",
-        placeOrder: "تأكيد الطلب",
-        refreshOrders: "تحديث الطلبات",
-        footer: "Diedoo Store © 2027 - جميع الحقوق محفوظة",
-        username: "اسم المستخدم",
-        email: "البريد الإلكتروني",
-        password: "كلمة المرور",
-        addCart: "أضف إلى السلة",
-        addedCart: "تمت الإضافة إلى السلة ✓",
-        outStock: "غير متوفر",
-        stock: "المتاح",
-        price: "السعر",
-        total: "الإجمالي",
-        emptyCart: "سلة التسوق فارغة",
-        emptyProducts: "لا توجد منتجات متاحة حاليًا",
-        emptyOffers: "لا توجد عروض حاليًا",
-        emptyOrders: "ليس لديك طلبات حتى الآن",
-        emptyPromotions: "لا توجد عروض خاصة حاليًا",
-        noSearchResults: "لا توجد نتائج مطابقة للبحث",
-        remove: "حذف",
-        orderSuccess: "تم إرسال طلبك بنجاح!",
-        orderError: "تعذر إرسال الطلب. حاول مرة أخرى.",
-        loginRequired: "يجب تسجيل الدخول أولًا لإتمام الطلب.",
-        fillFields: "من فضلك أكمل جميع البيانات المطلوبة.",
-        loginSuccess: "تم تسجيل الدخول بنجاح",
-        signupSuccess: "تم إنشاء الحساب بنجاح",
-        authError: "حدث خطأ. تحقق من البيانات وحاول مرة أخرى.",
-        passwordError: "كلمة المرور يجب أن تكون 6 أحرف على الأقل.",
-        alreadyAccount: "لديك حساب بالفعل؟",
-        noAccount: "ليس لديك حساب؟",
-        createAccount: "إنشاء حساب",
-        loginNow: "تسجيل الدخول",
-        details: "تفاصيل المنتج",
-        orderNumber: "رقم الطلب",
-        orderDate: "تاريخ الطلب",
-        orderStatus: "حالة الطلب",
-        orderTotal: "إجمالي الطلب",
-        pending: "قيد الانتظار",
-        confirmed: "تم التأكيد",
-        processing: "قيد التجهيز",
-        shipped: "تم الشحن",
-        delivered: "تم التسليم",
-        cancelled: "ملغي",
-        cartUpdated: "تم تحديث السلة",
-        orderItems: "المنتجات",
-        currency: "جنيه",
-        promotion: "عرض خاص",
-        search: "بحث",
-        owner: "المالك",
-        welcome: "مرحبًا",
-        confirmRemove: "هل تريد حذف هذا المنتج من السلة؟",
-        signInFirst: "سجل الدخول أولًا",
-        categories: "الأقسام",
-    },
-
-    en: {
-        login: "Log In",
-        signup: "Sign Up",
-        logout: "Log Out",
-        home: "Home",
-        products: "Products",
-        offersNav: "Offers",
-        myOrders: "My Orders",
-        heroTitle: "Diedoo Store",
-        heroText: "Discover amazing products for your home.",
-        shopNow: "Shop Now 🛒",
-        searchProducts: "Search for a product...",
-        specialPromotions: "Diedoo Store Special Promotions",
-        offersTitle: "Special Discounts",
-        offersSubtitle: "Save more with Diedoo Store offers",
-        loading: "Loading...",
-        latestProducts: "Latest Products",
-        viewAll: "View All Products ←",
-        yourCart: "Your Shopping Cart",
-        completeOrder: "Complete Your Order",
-        fullName: "Full Name",
-        phone: "Phone Number",
-        governorate: "Governorate",
-        area: "Area / City",
-        address: "Detailed Address",
-        notes: "Additional Notes (Optional)",
-        placeOrder: "Place Order",
-        refreshOrders: "Refresh Orders",
-        footer: "Diedoo Store © 2027 - All Rights Reserved",
-        username: "Username",
-        email: "Email Address",
-        password: "Password",
-        addCart: "Add to Cart",
-        addedCart: "Added to Cart ✓",
-        outStock: "Out of Stock",
-        stock: "Available",
-        price: "Price",
-        total: "Total",
-        emptyCart: "Your cart is empty",
-        emptyProducts: "No products available right now",
-        emptyOffers: "No offers available right now",
-        emptyOrders: "You have no orders yet",
-        emptyPromotions: "No special promotions right now",
-        noSearchResults: "No matching search results",
-        remove: "Remove",
-        orderSuccess: "Your order was submitted successfully!",
-        orderError: "Could not submit your order. Please try again.",
-        loginRequired: "Please log in before placing an order.",
-        fillFields: "Please complete all required fields.",
-        loginSuccess: "Logged in successfully",
-        signupSuccess: "Account created successfully",
-        authError: "An error occurred. Check your details and try again.",
-        passwordError: "Password must be at least 6 characters.",
-        alreadyAccount: "Already have an account?",
-        noAccount: "Don't have an account?",
-        createAccount: "Create Account",
-        loginNow: "Log In",
-        details: "Product Details",
-        orderNumber: "Order Number",
-        orderDate: "Order Date",
-        orderStatus: "Order Status",
-        orderTotal: "Order Total",
-        pending: "Pending",
-        confirmed: "Confirmed",
-        processing: "Processing",
-        shipped: "Shipped",
-        delivered: "Delivered",
-        cancelled: "Cancelled",
-        cartUpdated: "Cart updated",
-        orderItems: "Products",
-        currency: "EGP",
-        promotion: "Special Offer",
-        search: "Search",
-        owner: "Owner",
-        welcome: "Welcome",
-        confirmRemove: "Remove this product from your cart?",
-        signInFirst: "Please log in first",
-        categories: "Categories",
-    }
+ ar:{
+  login:"تسجيل الدخول",signup:"إنشاء حساب",logout:"تسجيل الخروج",
+  home:"الرئيسية",products:"المنتجات",offersNav:"العروض",myOrders:"طلباتي",
+  heroTitle:"Diedoo Store",heroText:"اكتشف منتجات رائعة لمنزلك",
+  shopNow:"تسوق الآن 🛒",searchProducts:"ابحث عن منتج...",
+  specialPromotions:"عروض Diedoo Store المميزة",
+  offersTitle:"خصومات وعروض مميزة",offersSubtitle:"وفّر أكثر مع عروض Diedoo Store",
+  loading:"جاري التحميل...",latestProducts:"أحدث المنتجات",
+  viewAll:"عرض كل المنتجات ←",yourCart:"سلة التسوق",
+  completeOrder:"إتمام الطلب",fullName:"الاسم بالكامل",phone:"رقم الهاتف",
+  governorate:"المحافظة",area:"المنطقة / المدينة",address:"العنوان بالتفصيل",
+  notes:"ملاحظات إضافية (اختياري)",placeOrder:"تأكيد الطلب",
+  refreshOrders:"تحديث الطلبات",footer:"Diedoo Store © 2027 - جميع الحقوق محفوظة",
+  username:"اسم المستخدم",email:"البريد الإلكتروني",password:"كلمة المرور",
+  addCart:"أضف إلى السلة",addedCart:"تمت الإضافة إلى السلة ✓",
+  outStock:"غير متوفر",stock:"المتاح",price:"السعر",total:"الإجمالي",
+  emptyCart:"سلة التسوق فارغة",emptyProducts:"لا توجد منتجات متاحة حاليًا",
+  emptyOffers:"لا توجد عروض حاليًا",emptyOrders:"ليس لديك طلبات حتى الآن",
+  emptyPromotions:"لا توجد عروض خاصة حاليًا",noSearchResults:"لا توجد نتائج مطابقة للبحث",
+  remove:"حذف",orderSuccess:"تم إرسال طلبك بنجاح!",
+  orderError:"تعذر إرسال الطلب. حاول مرة أخرى.",
+  loginRequired:"يجب تسجيل الدخول أولًا لإتمام الطلب.",
+  fillFields:"من فضلك أكمل جميع البيانات المطلوبة.",
+  loginSuccess:"تم تسجيل الدخول بنجاح",signupSuccess:"تم إنشاء الحساب بنجاح",
+  authError:"حدث خطأ. تحقق من البيانات وحاول مرة أخرى.",
+  passwordError:"كلمة المرور يجب أن تكون 6 أحرف على الأقل.",
+  alreadyAccount:"لديك حساب بالفعل؟",noAccount:"ليس لديك حساب؟",
+  createAccount:"إنشاء حساب",loginNow:"تسجيل الدخول",
+  details:"تفاصيل المنتج",orderNumber:"رقم الطلب",orderDate:"تاريخ الطلب",
+  orderStatus:"حالة الطلب",orderTotal:"إجمالي الطلب",
+  pending:"قيد الانتظار",confirmed:"تم التأكيد",processing:"قيد التجهيز",
+  shipped:"تم الشحن",delivered:"تم التسليم",cancelled:"ملغي",
+  cartUpdated:"تم تحديث السلة",orderItems:"المنتجات",currency:"جنيه",
+  promotion:"عرض خاص",search:"بحث",owner:"المالك",welcome:"مرحبًا",
+  confirmRemove:"هل تريد حذف هذا المنتج من السلة؟",signInFirst:"سجل الدخول أولًا",
+  categories:"الأقسام",categoriesTitle:"تسوق حسب القسم",
+  allCategories:"كل المنتجات",noCategories:"لا توجد أقسام حاليًا",
+  categoryProducts:"منتجات القسم",discount:"خصم"
+ },
+ en:{
+  login:"Log In",signup:"Sign Up",logout:"Log Out",
+  home:"Home",products:"Products",offersNav:"Offers",myOrders:"My Orders",
+  heroTitle:"Diedoo Store",heroText:"Discover amazing products for your home.",
+  shopNow:"Shop Now 🛒",searchProducts:"Search for a product...",
+  specialPromotions:"Diedoo Store Special Promotions",
+  offersTitle:"Special Discounts",offersSubtitle:"Save more with Diedoo Store offers",
+  loading:"Loading...",latestProducts:"Latest Products",
+  viewAll:"View All Products ←",yourCart:"Your Shopping Cart",
+  completeOrder:"Complete Your Order",fullName:"Full Name",phone:"Phone Number",
+  governorate:"Governorate",area:"Area / City",address:"Detailed Address",
+  notes:"Additional Notes (Optional)",placeOrder:"Place Order",
+  refreshOrders:"Refresh Orders",footer:"Diedoo Store © 2027 - All Rights Reserved",
+  username:"Username",email:"Email Address",password:"Password",
+  addCart:"Add to Cart",addedCart:"Added to Cart ✓",
+  outStock:"Out of Stock",stock:"Available",price:"Price",total:"Total",
+  emptyCart:"Your cart is empty",emptyProducts:"No products available right now",
+  emptyOffers:"No offers available right now",emptyOrders:"You have no orders yet",
+  emptyPromotions:"No special promotions right now",
+  noSearchResults:"No matching search results",remove:"Remove",
+  orderSuccess:"Your order was submitted successfully!",
+  orderError:"Could not submit your order. Please try again.",
+  loginRequired:"Please log in before placing an order.",
+  fillFields:"Please complete all required fields.",
+  loginSuccess:"Logged in successfully",signupSuccess:"Account created successfully",
+  authError:"An error occurred. Check your details and try again.",
+  passwordError:"Password must be at least 6 characters.",
+  alreadyAccount:"Already have an account?",noAccount:"Don't have an account?",
+  createAccount:"Create Account",loginNow:"Log In",details:"Product Details",
+  orderNumber:"Order Number",orderDate:"Order Date",orderStatus:"Order Status",
+  orderTotal:"Order Total",pending:"Pending",confirmed:"Confirmed",
+  processing:"Processing",shipped:"Shipped",delivered:"Delivered",
+  cancelled:"Cancelled",cartUpdated:"Cart updated",orderItems:"Products",
+  currency:"EGP",promotion:"Special Offer",search:"Search",owner:"Owner",
+  welcome:"Welcome",confirmRemove:"Remove this product from your cart?",
+  signInFirst:"Please log in first",categories:"Categories",
+  categoriesTitle:"Shop by Category",allCategories:"All Products",
+  noCategories:"No categories available",categoryProducts:"Category Products",
+  discount:"OFF"
+ }
 };
 
+/* ================================
+   الجزء الثاني يبدأ من هنا
+================================ */
 /* TRANSLATION HELPER */
-function t(key) {
-    return translations[currentLanguage]?.[key] || translations.en[key] || key;
+function t(key){
+ return translations[currentLanguage]?.[key] || translations.en[key] || key;
 }
 
 /* APPLY LANGUAGE */
-function applyLanguage() {
-    document.documentElement.lang = currentLanguage;
-    document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+function applyLanguage(){
+ document.documentElement.lang=currentLanguage;
+ document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
 
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.dataset.i18n;
-        if (translations[currentLanguage][key]) {
-            element.textContent = translations[currentLanguage][key];
-        }
-    });
+ document.querySelectorAll("[data-i18n]").forEach(element=>{
+  const key=element.dataset.i18n;
+  if(translations[currentLanguage][key]){
+   element.textContent=translations[currentLanguage][key];
+  }
+ });
 
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-        const key = element.dataset.i18nPlaceholder;
-        if (translations[currentLanguage][key]) {
-            element.placeholder = translations[currentLanguage][key];
-        }
-    });
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(element=>{
+  const key=element.dataset.i18nPlaceholder;
+  if(translations[currentLanguage][key]){
+   element.placeholder=translations[currentLanguage][key];
+  }
+ });
 
-    const languageButton = document.getElementById("languageButton");
-    if (languageButton) {
-        languageButton.textContent = currentLanguage === "ar" ? "English" : "العربية";
-    }
+ const languageButton=document.getElementById("languageButton");
+ if(languageButton){
+  languageButton.textContent=currentLanguage==="ar"?"English":"العربية";
+ }
 
-    document.title = "Diedoo Store | Home Store";
+ document.title="Diedoo Store | Home Store";
 
-    renderProducts();
-    renderOffers();
-    renderCart();
-    renderPromotions();
-    renderSiteMessages();
-    renderMyOrdersIfVisible();
+ renderCategories();
+ renderProducts();
+ renderOffers();
+ renderCart();
+ renderPromotions();
+ renderSiteMessages();
+ renderMyOrdersIfVisible();
 }
 
 /* CHANGE LANGUAGE */
-function toggleLanguage() {
-    currentLanguage = currentLanguage === "ar" ? "en" : "ar";
-    localStorage.setItem("diedoo_language", currentLanguage);
-    applyLanguage();
+function toggleLanguage(){
+ currentLanguage=currentLanguage==="ar"?"en":"ar";
+ localStorage.setItem("diedoo_language",currentLanguage);
+ applyLanguage();
 }
 
 /* TOAST */
-function showToast(message) {
-    const toast = document.getElementById("storeToast");
-    if (!toast) return;
+function showToast(message){
+ const toast=document.getElementById("storeToast");
+ if(!toast)return;
 
-    toast.textContent = message;
-    toast.classList.add("show");
+ toast.textContent=message;
+ toast.classList.add("show");
 
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2600);
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
 }
 
 /* FORMAT PRICE */
-function formatPrice(value) {
-    const number = Number(value) || 0;
-
-    return number.toLocaleString(
-        currentLanguage === "ar" ? "ar-EG" : "en-US",
-        {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        }
-    ) + " " + t("currency");
+function formatPrice(value){
+ const number=Number(value)||0;
+ return number.toLocaleString(
+  currentLanguage==="ar"?"ar-EG":"en-US",
+  {minimumFractionDigits:2,maximumFractionDigits:2}
+ )+" "+t("currency");
 }
 
 /* SAFE TEXT */
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[character]);
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,character=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[character]);
 }
 
 /* PRODUCT IMAGE URL */
-function getProductImageUrl(image) {
-    if (!image) return "";
+function getProductImageUrl(image){
+ if(!image)return "";
 
-    const value = String(image).trim();
+ const value=String(image).trim();
 
-    if (/^https?:\/\//i.test(value)) {
-        return value;
-    }
+ if(/^https?:\/\//i.test(value)||value.startsWith("data:image/")){
+  return value;
+ }
 
-    if (value.startsWith("data:image/")) {
-        return value;
-    }
-
-    const cleanPath = value.replace(/^\/+/, "");
-
-    const { data } = supabaseClient.storage
-        .from("products")
-        .getPublicUrl(cleanPath);
-
-    return data?.publicUrl || "";
+ const cleanPath=value.replace(/^\/+/,"");
+ const {data}=supabaseClient.storage.from("products").getPublicUrl(cleanPath);
+ return data?.publicUrl||"";
 }
 
 /* CREATE PRODUCT IMAGE */
-function createProductImage(product, className = "product-image") {
-    const imageUrl = getProductImageUrl(product.image);
+function createProductImage(product,className="product-image"){
+ const imageUrl=getProductImageUrl(product.image);
 
-    if (!imageUrl) {
-        return `<div class="image-placeholder">${currentLanguage === "ar" ? "لا توجد صورة" : "No image available"}</div>`;
-    }
+ if(!imageUrl){
+  return `<div class="image-placeholder">${currentLanguage==="ar"?"لا توجد صورة":"No image available"}</div>`;
+ }
 
-    return `
-        <img
-            class="${className}"
-            src="${escapeHTML(imageUrl)}"
-            alt="${escapeHTML(product.name)}"
-            loading="lazy"
-            onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<div class=&quot;image-placeholder&quot;>${currentLanguage === "ar" ? "تعذر تحميل الصورة" : "Image unavailable"}</div>')"
-        >
-    `;
+ return `
+  <img class="${className}"
+   src="${escapeHTML(imageUrl)}"
+   alt="${escapeHTML(product.name)}"
+   loading="lazy"
+   onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<div class=&quot;image-placeholder&quot;>${currentLanguage==="ar"?"تعذر تحميل الصورة":"Image unavailable"}</div>')">
+ `;
 }
 
 /* AUTH MODAL */
-function openModal(mode = "login") {
-    authMode = mode;
+function openModal(mode="login"){
+ authMode=mode;
 
-    const modal = document.getElementById("authModal");
-    const title = document.getElementById("modalTitle");
-    const username = document.getElementById("username");
-    const submitButton = document.getElementById("submitButton");
-    const switchText = document.getElementById("switchText");
-    const switchLink = document.getElementById("switchLink");
-    const message = document.getElementById("message");
+ const modal=document.getElementById("authModal");
+ const title=document.getElementById("modalTitle");
+ const username=document.getElementById("username");
+ const submitButton=document.getElementById("submitButton");
+ const switchText=document.getElementById("switchText");
+ const switchLink=document.getElementById("switchLink");
+ const message=document.getElementById("message");
 
-    if (!modal) return;
+ if(!modal)return;
 
-    modal.style.display = "flex";
-    message.textContent = "";
+ modal.style.display="flex";
+ message.textContent="";
+ username.style.display=mode==="signup"?"block":"none";
+ username.required=mode==="signup";
 
-    username.style.display = mode === "signup" ? "block" : "none";
-    username.required = mode === "signup";
+ if(mode==="signup"){
+  title.textContent=t("signup");
+  submitButton.textContent=t("createAccount");
+  switchText.textContent=t("alreadyAccount");
+  switchLink.textContent=t("loginNow");
+ }else{
+  title.textContent=t("login");
+  submitButton.textContent=t("login");
+  switchText.textContent=t("noAccount");
+  switchLink.textContent=t("signup");
+ }
 
-    if (mode === "signup") {
-        title.textContent = t("signup");
-        submitButton.textContent = t("createAccount");
-        switchText.textContent = t("alreadyAccount");
-        switchLink.textContent = t("loginNow");
-    } else {
-        title.textContent = t("login");
-        submitButton.textContent = t("login");
-        switchText.textContent = t("noAccount");
-        switchLink.textContent = t("signup");
-    }
-
-    document.getElementById("password").autocomplete =
-        mode === "signup" ? "new-password" : "current-password";
+ document.getElementById("password").autocomplete=
+  mode==="signup"?"new-password":"current-password";
 }
 
-function closeModal() {
-    document.getElementById("authModal").style.display = "none";
+function closeModal(){
+ document.getElementById("authModal").style.display="none";
 }
 
-function switchMode(event) {
-    event.preventDefault();
-
-    openModal(authMode === "signup" ? "login" : "signup");
+function switchMode(event){
+ event.preventDefault();
+ openModal(authMode==="signup"?"login":"signup");
 }
 
 /* AUTH FORM */
-document.getElementById("authForm").addEventListener("submit", async event => {
-    event.preventDefault();
+document.getElementById("authForm").addEventListener("submit",async event=>{
+ event.preventDefault();
 
-    const username = document.getElementById("username").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const message = document.getElementById("message");
-    const submitButton = document.getElementById("submitButton");
+ const username=document.getElementById("username").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const message=document.getElementById("message");
+ const submitButton=document.getElementById("submitButton");
 
-    message.textContent = "";
-    message.style.color = "#b00020";
+ message.textContent="";
+ message.style.color="#b00020";
 
-    if (password.length < 6) {
-        message.textContent = t("passwordError");
-        return;
-    }
+ if(password.length<6){
+  message.textContent=t("passwordError");
+  return;
+ }
 
-    submitButton.disabled = true;
+ submitButton.disabled=true;
 
-    try {
-        let result;
+ try{
+  let result;
 
-        if (authMode === "signup") {
-            result = await supabaseClient.auth.signUp({
-                email,
-                password,
-                options: {
-                    data: {
-                        username: username
-                    }
-                }
-            });
-        } else {
-            result = await supabaseClient.auth.signInWithPassword({
-                email,
-                password
-            });
-        }
+  if(authMode==="signup"){
+   result=await supabaseClient.auth.signUp({
+    email,password,
+    options:{data:{username}}
+   });
+  }else{
+   result=await supabaseClient.auth.signInWithPassword({email,password});
+  }
 
-        if (result.error) throw result.error;
+  if(result.error)throw result.error;
 
-        if (authMode === "signup" && !result.data.session) {
-            message.style.color = "#16804a";
-            message.textContent = currentLanguage === "ar"
-                ? "تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيد الحساب."
-                : "Account created. Check your email to confirm your account.";
+  if(authMode==="signup"&&!result.data.session){
+   message.style.color="#16804a";
+   message.textContent=currentLanguage==="ar"
+    ?"تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيد الحساب."
+    :"Account created. Check your email to confirm your account.";
+   return;
+  }
 
-            return;
-        }
+  message.style.color="#16804a";
+  message.textContent=authMode==="signup"?t("signupSuccess"):t("loginSuccess");
 
-        message.style.color = "#16804a";
-        message.textContent = authMode === "signup"
-            ? t("signupSuccess")
-            : t("loginSuccess");
+  await checkAccount();
+  setTimeout(closeModal,700);
 
-        await checkAccount();
-
-        setTimeout(closeModal, 700);
-
-    } catch (error) {
-        console.error("Authentication error:", error);
-        message.textContent = error.message || t("authError");
-    } finally {
-        submitButton.disabled = false;
-    }
+ }catch(error){
+  console.error("Authentication error:",error);
+  message.textContent=error.message||t("authError");
+ }finally{
+  submitButton.disabled=false;
+ }
 });
 
 /* CHECK ACCOUNT */
-async function checkAccount() {
-    const { data, error } = await supabaseClient.auth.getUser();
+async function checkAccount(){
+ const {data,error}=await supabaseClient.auth.getUser();
 
-    if (error || !data?.user) {
-        currentUser = null;
-        currentProfile = null;
-        updateAuthUI();
-        return;
-    }
+ if(error||!data?.user){
+  currentUser=null;
+  currentProfile=null;
+  updateAuthUI();
+  return;
+ }
 
-    currentUser = data.user;
+ currentUser=data.user;
 
-    const { data: profile, error: profileError } = await supabaseClient
-        .from("profiles")
-        .select("*")
-        .eq("id", currentUser.id)
-        .maybeSingle();
+ const {data:profile,error:profileError}=await supabaseClient
+  .from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
 
-    if (profileError) {
-        console.error("Profile loading error:", profileError);
-    }
+ if(profileError)console.error("Profile loading error:",profileError);
 
-    currentProfile = profile || null;
+ currentProfile=profile||null;
+ updateAuthUI();
 
-    updateAuthUI();
-
-    const myOrdersButton = document.getElementById("myOrdersNav");
-
-    if (myOrdersButton) {
-        myOrdersButton.style.display = "flex";
-    }
+ const myOrdersButton=document.getElementById("myOrdersNav");
+ if(myOrdersButton)myOrdersButton.style.display="flex";
 }
 
 /* UPDATE AUTH UI */
-function updateAuthUI() {
-    const authButtons = document.getElementById("authButtons");
-    const userArea = document.getElementById("userArea");
-    const usernameDisplay = document.getElementById("usernameDisplay");
-    const ownerLink = document.getElementById("ownerLink");
-    const myOrdersButton = document.getElementById("myOrdersNav");
+function updateAuthUI(){
+ const authButtons=document.getElementById("authButtons");
+ const userArea=document.getElementById("userArea");
+ const usernameDisplay=document.getElementById("usernameDisplay");
+ const ownerLink=document.getElementById("ownerLink");
+ const myOrdersButton=document.getElementById("myOrdersNav");
 
-    if (currentUser) {
-        authButtons.style.display = "none";
-        userArea.style.display = "flex";
+ if(currentUser){
+  authButtons.style.display="none";
+  userArea.style.display="flex";
 
-        usernameDisplay.textContent =
-            currentProfile?.username ||
-            currentUser.user_metadata?.username ||
-            currentUser.email;
+  usernameDisplay.textContent=
+   currentProfile?.username||
+   currentUser.user_metadata?.username||
+   currentUser.email;
 
-        const isOwner = currentProfile?.role === "owner";
+  ownerLink.style.display=currentProfile?.role==="owner"?"inline-block":"none";
 
-        ownerLink.style.display = isOwner ? "inline-block" : "none";
+  if(myOrdersButton)myOrdersButton.style.display="flex";
 
-        if (myOrdersButton) {
-            myOrdersButton.style.display = "flex";
-        }
-
-        const customerName = document.getElementById("customerName");
-
-        if (customerName && !customerName.value) {
-            customerName.value =
-                currentProfile?.username ||
-                currentUser.user_metadata?.username ||
-                "";
-        }
-
-    } else {
-        authButtons.style.display = "flex";
-        userArea.style.display = "none";
-
-        ownerLink.style.display = "none";
-
-        if (myOrdersButton) {
-            myOrdersButton.style.display = "none";
-        }
-    }
+  const customerName=document.getElementById("customerName");
+  if(customerName&&!customerName.value){
+   customerName.value=currentProfile?.username||
+    currentUser.user_metadata?.username||"";
+  }
+ }else{
+  authButtons.style.display="flex";
+  userArea.style.display="none";
+  ownerLink.style.display="none";
+  if(myOrdersButton)myOrdersButton.style.display="none";
+ }
 }
 
 /* LOGOUT */
-async function logout() {
-    const { error } = await supabaseClient.auth.signOut();
+async function logout(){
+ const {error}=await supabaseClient.auth.signOut();
 
-    if (error) {
-        console.error(error);
-        showToast(t("authError"));
-        return;
-    }
+ if(error){
+  console.error(error);
+  showToast(t("authError"));
+  return;
+ }
 
-    currentUser = null;
-    currentProfile = null;
+ currentUser=null;
+ currentProfile=null;
+ updateAuthUI();
+ document.getElementById("ordersSection").style.display="none";
+ showToast(t("logout"));
+}
 
-    updateAuthUI();
+/* LOAD CATEGORIES */
+async function loadCategories(){
+ const container=document.getElementById("categoriesList");
 
-    document.getElementById("ordersSection").style.display = "none";
+ container.innerHTML=`<div class="categories-empty">${t("loading")}</div>`;
 
-    showToast(t("logout"));
+ try{
+  const {data,error}=await supabaseClient
+   .from("categories")
+   .select("*")
+   .order("created_at",{ascending:false});
+
+  if(error)throw error;
+
+  categories=data||[];
+  renderCategories();
+
+ }catch(error){
+  console.error("Categories loading error:",error);
+  container.innerHTML=`
+   <div class="categories-empty">
+    ${currentLanguage==="ar"?"تعذر تحميل الأقسام":"Could not load categories"}
+   </div>`;
+ }
+}
+
+/* CATEGORY NAME */
+function getCategoryName(category){
+ if(!category)return "";
+ return currentLanguage==="en"
+  ?(category.name_en||category.name_ar||"")
+  :(category.name_ar||category.name_en||"");
+}
+
+/* RENDER CATEGORIES */
+function renderCategories(){
+ const container=document.getElementById("categoriesList");
+ if(!container)return;
+
+ let html=`
+  <button class="category-chip ${selectedCategoryId===null?"active":""}"
+   onclick="selectCategory(null)">
+   ${t("allCategories")}
+  </button>
+ `;
+
+ if(!categories.length){
+  container.innerHTML=html+`
+   <div class="categories-empty">${t("noCategories")}</div>`;
+  return;
+ }
+
+ html+=categories.map(category=>`
+  <button class="category-chip ${String(selectedCategoryId)===String(category.id)?"active":""}"
+   onclick="selectCategory('${escapeHTML(category.id)}')">
+   ${escapeHTML(getCategoryName(category))}
+  </button>
+ `).join("");
+
+ container.innerHTML=html;
+}
+
+/* SELECT CATEGORY */
+function selectCategory(categoryId){
+ selectedCategoryId=categoryId===null?null:String(categoryId);
+
+ const search=document.getElementById("productSearch");
+ if(search)search.value="";
+
+ renderCategories();
+ renderProducts();
+
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+/* SHOW ALL PRODUCTS */
+function showAllProducts(event){
+ if(event)event.preventDefault();
+
+ selectedCategoryId=null;
+
+ const search=document.getElementById("productSearch");
+ if(search)search.value="";
+
+ renderCategories();
+ renderProducts();
+
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
 }
 
 /* LOAD PRODUCTS */
-async function loadProducts() {
-    const productsList = document.getElementById("productsList");
+async function loadProducts(){
+ const productsList=document.getElementById("productsList");
+ productsList.innerHTML=`<div class="empty">${t("loading")}</div>`;
 
-    productsList.innerHTML = `<div class="empty">${t("loading")}</div>`;
+ try{
+  const {data,error}=await supabaseClient
+   .from("products")
+   .select("*")
+   .order("created_at",{ascending:false});
 
-    try {
-        const { data, error } = await supabaseClient
-            .from("products")
-            .select("*")
-            .order("created_at", { ascending: false });
+  if(error)throw error;
 
-        if (error) throw error;
+  products=data||[];
+  renderProducts();
+  renderOffers();
 
-        products = data || [];
+ }catch(error){
+  console.error("Products loading error:",error);
+  productsList.innerHTML=`
+   <div class="empty">
+    ${currentLanguage==="ar"?"حدث خطأ أثناء تحميل المنتجات":"Error loading products"}
+   </div>`;
+ }
+}
 
-        renderProducts();
-        renderOffers();
+/* DISCOUNT CALCULATION */
+function getDiscountPercent(product){
+ const oldPrice=Number(product.old_price)||0;
+ const price=Number(product.price)||0;
 
-    } catch (error) {
-        console.error("Products loading error:", error);
+ if(oldPrice<=price||oldPrice<=0)return 0;
 
-        productsList.innerHTML = `
-            <div class="empty">
-                ${currentLanguage === "ar"
-                    ? "حدث خطأ أثناء تحميل المنتجات"
-                    : "Error loading products"}
-            </div>
-        `;
-    }
+ return Math.round(((oldPrice-price)/oldPrice)*100);
 }
 
 /* PRODUCT CARD */
-function createProductCard(product, isOffer = false) {
-    const stock = Number(product.stock) || 0;
-    const price = Number(product.price) || 0;
-    const oldPrice = Number(product.old_price) || 0;
+function createProductCard(product,isOffer=false){
+ const price=Number(product.price)||0;
+ const oldPrice=Number(product.old_price)||0;
+ const hasOffer=oldPrice>price&&oldPrice>0;
+ const discount=getDiscountPercent(product);
 
-    const hasOffer = oldPrice > price && oldPrice > 0;
+ return `
+  <article class="product-card ${isOffer?"offer-card":""}"
+   onclick="openProductDetails('${escapeHTML(product.id)}')">
 
-    const buttonText = stock > 0 ? t("addCart") : t("outStock");
+   ${hasOffer?`
+    <span class="offer-badge">
+     ${currentLanguage==="ar"?"خصم":"SALE"} ${discount}%
+    </span>
+   `:""}
 
-    return `
-        <article class="product-card ${isOffer ? "offer-card" : ""}"
-            data-product-id="${escapeHTML(product.id)}">
+   <div class="product-image-wrap">
+    ${createProductImage(product)}
+   </div>
 
-            ${isOffer && hasOffer ? `
-                <span class="offer-badge">
-                    ${currentLanguage === "ar" ? "خصم" : "SALE"}
-                </span>
-            ` : ""}
+   <h3>${escapeHTML(product.name)}</h3>
 
-            <div class="product-image-wrap"
-                onclick="openProductDetails('${escapeHTML(product.id)}')">
+   <div class="product-price">
+    ${hasOffer?`
+     <span class="product-old-price">${formatPrice(oldPrice)}</span>
+    `:""}
+    ${formatPrice(price)}
+   </div>
 
-                ${createProductImage(product)}
-            </div>
+   ${hasOffer?`
+    <span class="product-discount">
+     ${currentLanguage==="ar"?"خصم":"SAVE"} ${discount}%
+    </span>
+   `:""}
 
-            <h3 onclick="openProductDetails('${escapeHTML(product.id)}')">
-                ${escapeHTML(product.name)}
-            </h3>
-
-            <p class="product-description">
-                ${escapeHTML(product.description || "")}
-            </p>
-
-            <div class="product-price">
-                ${hasOffer
-                    ? `<span class="product-old-price">${formatPrice(oldPrice)}</span>`
-                    : ""}
-                ${formatPrice(price)}
-            </div>
-
-            <p class="product-stock">
-                ${t("stock")}: ${stock}
-            </p>
-
-            <button
-                class="add-cart-btn"
-                onclick="addToCart('${escapeHTML(product.id)}', this)"
-                ${stock <= 0 ? "disabled" : ""}>
-                ${buttonText}
-            </button>
-
-        </article>
-    `;
+  </article>
+ `;
 }
 
 /* RENDER PRODUCTS */
-function renderProducts() {
-    const container = document.getElementById("productsList");
-    if (!container) return;
+function renderProducts(){
+ const container=document.getElementById("productsList");
+ if(!container)return;
 
-    const search = getSearchValue();
+ const search=getSearchValue();
 
-    const filtered = products.filter(product => {
-        const text = [
-            product.name,
-            product.description
-        ].join(" ").toLowerCase();
+ let filtered=products.filter(product=>{
+  const text=[product.name,product.description].join(" ").toLowerCase();
+  const matchesSearch=text.includes(search);
 
-        return text.includes(search);
-    });
+  const matchesCategory=selectedCategoryId===null||
+   String(product.category_id)===String(selectedCategoryId);
 
-    if (!filtered.length) {
-        container.innerHTML = `
-            <div class="empty">
-                ${search ? t("noSearchResults") : t("emptyProducts")}
-            </div>
-        `;
-        return;
-    }
+  return matchesSearch&&matchesCategory;
+ });
 
-    container.innerHTML = filtered
-        .map(product => createProductCard(product))
-        .join("");
+ const heading=document.getElementById("productsHeading");
+
+ if(heading){
+  if(selectedCategoryId!==null){
+   const category=categories.find(item=>String(item.id)===String(selectedCategoryId));
+   heading.textContent=category
+    ?getCategoryName(category)
+    :t("categoryProducts");
+  }else{
+   heading.textContent=t("latestProducts");
+  }
+ }
+
+ if(!filtered.length){
+  container.innerHTML=`
+   <div class="empty">
+    ${search?t("noSearchResults"):t("emptyProducts")}
+   </div>`;
+  return;
+ }
+
+ container.innerHTML=filtered.map(product=>createProductCard(product)).join("");
 }
 
 /* SEARCH */
-function getSearchValue() {
-    return (
-        document.getElementById("productSearch")?.value || ""
-    ).trim().toLowerCase();
+function getSearchValue(){
+ return (document.getElementById("productSearch")?.value||"")
+  .trim().toLowerCase();
 }
 
-document.getElementById("productSearch").addEventListener("input", () => {
-    renderProducts();
+document.getElementById("productSearch").addEventListener("input",()=>{
+ renderProducts();
 });
 
-/* CLEAR PRODUCT SEARCH */
-function clearProductSearch() {
-    const search = document.getElementById("productSearch");
-
-    if (search) {
-        search.value = "";
-    }
-
-    renderProducts();
+/* CLEAR SEARCH */
+function clearProductSearch(){
+ const search=document.getElementById("productSearch");
+ if(search)search.value="";
+ renderProducts();
 }
 
 /* RENDER OFFERS */
-function renderOffers() {
-    const container = document.getElementById("offersList");
-    if (!container) return;
+function renderOffers(){
+ const container=document.getElementById("offersList");
+ if(!container)return;
 
-    const offerProducts = products.filter(product => {
-        return Number(product.old_price) > Number(product.price) &&
-            Number(product.old_price) > 0;
-    });
+ const offerProducts=products.filter(product=>
+  Number(product.old_price)>Number(product.price)&&
+  Number(product.old_price)>0
+ );
 
-    if (!offerProducts.length) {
-        container.innerHTML = `
-            <div class="offers-empty">
-                ${t("emptyOffers")}
-            </div>
-        `;
-        return;
-    }
+ if(!offerProducts.length){
+  container.innerHTML=`<div class="offers-empty">${t("emptyOffers")}</div>`;
+  return;
+ }
 
-    container.innerHTML = offerProducts
-        .map(product => createProductCard(product, true))
-        .join("");
+ container.innerHTML=offerProducts
+  .map(product=>createProductCard(product,true))
+  .join("");
+}
+
+/* PRODUCT VIDEO URL */
+function getProductVideo(product){
+ return product.video_url||
+  product.video||
+  product.video_link||
+  (Array.isArray(product.videos)?product.videos[0]:null)||
+  "";
 }
 
 /* PRODUCT DETAILS */
-function openProductDetails(productId) {
-    const product = products.find(item =>
-        String(item.id) === String(productId)
-    );
+function openProductDetails(productId){
+ const product=products.find(item=>String(item.id)===String(productId));
+ if(!product)return;
 
-    if (!product) return;
+ selectedProduct=product;
 
-    selectedProduct = product;
+ const image=document.getElementById("detailsImage");
+ const name=document.getElementById("detailsName");
+ const description=document.getElementById("detailsDescription");
+ const price=document.getElementById("detailsPrice");
+ const stock=document.getElementById("detailsStock");
+ const addButton=document.getElementById("detailsAddButton");
 
-    const image = document.getElementById("detailsImage");
-    const name = document.getElementById("detailsName");
-    const description = document.getElementById("detailsDescription");
-    const price = document.getElementById("detailsPrice");
-    const stock = document.getElementById("detailsStock");
-    const addButton = document.getElementById("detailsAddButton");
+ image.src=getProductImageUrl(product.image);
+ image.alt=product.name||"Product";
 
-    image.src = getProductImageUrl(product.image);
-    image.alt = product.name || "Product";
+ name.textContent=product.name||"";
+ description.textContent=product.description||(
+  currentLanguage==="ar"?"لا يوجد وصف لهذا المنتج":"No description available"
+ );
 
-    name.textContent = product.name || "";
-    description.textContent = product.description || "";
-    price.textContent = formatPrice(product.price);
+ const oldPrice=Number(product.old_price)||0;
+ const currentPrice=Number(product.price)||0;
 
-    stock.textContent =
-        `${t("stock")}: ${Number(product.stock) || 0}`;
+ price.innerHTML=`
+  ${oldPrice>currentPrice?`
+   <span class="product-old-price">${formatPrice(oldPrice)}</span>
+  `:""}
+  ${formatPrice(currentPrice)}
+  ${oldPrice>currentPrice?`
+   <span class="product-discount">${t("discount")} ${getDiscountPercent(product)}%</span>
+  `:""}
+ `;
 
-    addButton.disabled = Number(product.stock) <= 0;
-    addButton.textContent =
-        Number(product.stock) > 0 ? t("addCart") : t("outStock");
+ stock.textContent=`${t("stock")}: ${Number(product.stock)||0}`;
 
-    addButton.onclick = () => {
-        addToCart(product.id);
-    };
+ addButton.disabled=Number(product.stock)<=0;
+ addButton.textContent=Number(product.stock)>0?t("addCart"):t("outStock");
 
-    const videoWrap = document.getElementById("detailsVideoWrap");
-    const video = document.getElementById("detailsVideo");
+ addButton.onclick=()=>addToCart(product.id,addButton);
 
-    video.pause();
-    video.removeAttribute("src");
-    videoWrap.style.display = "none";
+ const videoWrap=document.getElementById("detailsVideoWrap");
+ const video=document.getElementById("detailsVideo");
+ const videoUrl=getProductVideo(product);
 
-    document.getElementById("productDetailsModal").style.display = "flex";
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+ videoWrap.style.display="none";
+
+ if(videoUrl){
+  video.src=videoUrl;
+  videoWrap.style.display="block";
+ }
+
+ document.getElementById("productDetailsModal").style.display="flex";
 }
 
-function closeProductDetails(event) {
-    if (event && event.target !== event.currentTarget) return;
+function closeProductDetails(event){
+ if(event&&event.target!==event.currentTarget)return;
 
-    const modal = document.getElementById("productDetailsModal");
-    const video = document.getElementById("detailsVideo");
+ const modal=document.getElementById("productDetailsModal");
+ const video=document.getElementById("detailsVideo");
 
-    if (video) {
-        video.pause();
-        video.removeAttribute("src");
-        video.load();
-    }
+ if(video){
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+ }
 
-    modal.style.display = "none";
-    selectedProduct = null;
+ modal.style.display="none";
+ selectedProduct=null;
 }
 
 /* ADD TO CART */
-function addToCart(productId, button = null) {
-    const product = products.find(item =>
-        String(item.id) === String(productId)
-    );
+function addToCart(productId,button=null){
+ const product=products.find(item=>String(item.id)===String(productId));
+ if(!product)return;
 
-    if (!product) return;
+ const stock=Number(product.stock)||0;
 
-    const stock = Number(product.stock) || 0;
+ if(stock<=0){
+  showToast(t("outStock"));
+  return;
+ }
 
-    if (stock <= 0) {
-        showToast(t("outStock"));
-        return;
-    }
+ const existing=cart.find(item=>String(item.id)===String(productId));
 
-    const existing = cart.find(item =>
-        String(item.id) === String(productId)
-    );
+ if(existing){
+  if(existing.quantity>=stock){
+   showToast(t("outStock"));
+   return;
+  }
+  existing.quantity++;
+ }else{
+  cart.push({
+   id:product.id,
+   name:product.name,
+   price:Number(product.price)||0,
+   image:product.image,
+   quantity:1
+  });
+ }
 
-    if (existing) {
-        if (existing.quantity >= stock) {
-            showToast(t("outStock"));
-            return;
-        }
+ renderCart();
 
-        existing.quantity++;
+ const cartButton=document.getElementById("topCartButton");
+ if(cartButton){
+  cartButton.classList.remove("cart-bump");
+  void cartButton.offsetWidth;
+  cartButton.classList.add("cart-bump");
+ }
 
-    } else {
-        cart.push({
-            id: product.id,
-            name: product.name,
-            price: Number(product.price) || 0,
-            image: product.image,
-            quantity: 1
-        });
-    }
+ if(button){
+  button.classList.add("added");
+  button.textContent=t("addedCart");
 
-    renderCart();
+  setTimeout(()=>{
+   if(selectedProduct&&String(selectedProduct.id)===String(productId)){
+    button.classList.remove("added");
+    button.textContent=t("addCart");
+   }
+  },1000);
+ }
 
-    if (button) {
-        button.classList.add("added");
-        button.textContent = t("addedCart");
-
-        setTimeout(() => {
-            button.classList.remove("added");
-            button.textContent = t("addCart");
-        }, 1000);
-    }
-
-    showToast(t("addedCart"));
+ showToast(t("addedCart"));
 }
 
 /* CHANGE QUANTITY */
-function changeQuantity(productId, amount) {
-    const item = cart.find(product =>
-        String(product.id) === String(productId)
-    );
+function changeQuantity(productId,amount){
+ const item=cart.find(product=>String(product.id)===String(productId));
+ if(!item)return;
 
-    if (!item) return;
+ const product=products.find(product=>String(product.id)===String(productId));
+ if(!product)return;
 
-    const product = products.find(product =>
-        String(product.id) === String(productId)
-    );
+ const newQuantity=item.quantity+amount;
+ const stock=Number(product.stock)||0;
 
-    if (!product) return;
+ if(newQuantity<=0){
+  removeFromCart(productId);
+  return;
+ }
 
-    const newQuantity = item.quantity + amount;
-    const stock = Number(product.stock) || 0;
+ if(newQuantity>stock){
+  showToast(t("outStock"));
+  return;
+ }
 
-    if (newQuantity <= 0) {
-        removeFromCart(productId);
-        return;
-    }
-
-    if (newQuantity > stock) {
-        showToast(t("outStock"));
-        return;
-    }
-
-    item.quantity = newQuantity;
-    renderCart();
+ item.quantity=newQuantity;
+ renderCart();
 }
 
 /* REMOVE FROM CART */
-function removeFromCart(productId) {
-    cart = cart.filter(item =>
-        String(item.id) !== String(productId)
-    );
-
-    renderCart();
-    showToast(t("cartUpdated"));
+function removeFromCart(productId){
+ cart=cart.filter(item=>String(item.id)!==String(productId));
+ renderCart();
+ showToast(t("cartUpdated"));
 }
 
 /* RENDER CART */
-function renderCart() {
-    const container = document.getElementById("cartItems");
-    const totalElement = document.getElementById("cartTotal");
-    const countElement = document.getElementById("cartCount");
+function renderCart(){
+ const container=document.getElementById("cartItems");
+ const totalElement=document.getElementById("cartTotal");
+ const countElement=document.getElementById("cartCount");
 
-    if (!container) return;
+ if(!container)return;
 
-    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+ const count=cart.reduce((sum,item)=>sum+item.quantity,0);
+ countElement.textContent=count;
 
-    countElement.textContent = count;
+ if(!cart.length){
+  container.innerHTML=`<div class="empty">${t("emptyCart")}</div>`;
+  totalElement.textContent=`${t("total")}: ${formatPrice(0)}`;
+  return;
+ }
 
-    if (!cart.length) {
-        container.innerHTML = `
-            <div class="empty">${t("emptyCart")}</div>
-        `;
+ let total=0;
 
-        totalElement.textContent = `${t("total")}: ${formatPrice(0)}`;
-        return;
-    }
+ container.innerHTML=cart.map(item=>{
+  const itemTotal=item.price*item.quantity;
+  total+=itemTotal;
 
-    let total = 0;
+  return `
+   <div class="cart-item">
+    <div class="cart-item-info">
+     <h3>${escapeHTML(item.name)}</h3>
+     <p>${formatPrice(item.price)}</p>
+    </div>
+    <div class="quantity-controls">
+     <button onclick="changeQuantity('${escapeHTML(item.id)}',-1)">−</button>
+     <strong>${item.quantity}</strong>
+     <button onclick="changeQuantity('${escapeHTML(item.id)}',1)">+</button>
+    </div>
+    <strong>${formatPrice(itemTotal)}</strong>
+    <button class="remove-btn" onclick="removeFromCart('${escapeHTML(item.id)}')">${t("remove")}</button>
+   </div>
+  `;
+ }).join("");
 
-    container.innerHTML = cart.map(item => {
-        const itemTotal = item.price * item.quantity;
-        total += itemTotal;
-
-        return `
-            <div class="cart-item">
-
-                <div class="cart-item-info">
-                    <h3>${escapeHTML(item.name)}</h3>
-                    <p>${formatPrice(item.price)}</p>
-                </div>
-
-                <div class="quantity-controls">
-                    <button onclick="changeQuantity('${escapeHTML(item.id)}', -1)">−</button>
-                    <strong>${item.quantity}</strong>
-                    <button onclick="changeQuantity('${escapeHTML(item.id)}', 1)">+</button>
-                </div>
-
-                <strong>${formatPrice(itemTotal)}</strong>
-
-                <button
-                    class="remove-btn"
-                    onclick="removeFromCart('${escapeHTML(item.id)}')">
-                    ${t("remove")}
-                </button>
-
-            </div>
-        `;
-    }).join("");
-
-    totalElement.textContent = `${t("total")}: ${formatPrice(total)}`;
+ totalElement.textContent=`${t("total")}: ${formatPrice(total)}`;
 }
 
 /* TOGGLE CART */
-function toggleCart() {
-    const section = document.getElementById("cartSection");
-    const orders = document.getElementById("ordersSection");
+function toggleCart(){
+ const section=document.getElementById("cartSection");
+ const orders=document.getElementById("ordersSection");
 
-    orders.style.display = "none";
+ orders.style.display="none";
 
-    const isVisible = section.style.display === "block";
+ const isVisible=section.style.display==="block";
+ section.style.display=isVisible?"none":"block";
 
-    section.style.display = isVisible ? "none" : "block";
-
-    if (!isVisible) {
-        section.scrollIntoView({ behavior: "smooth" });
-    }
+ if(!isVisible)section.scrollIntoView({behavior:"smooth"});
 }
 
 /* CHECKOUT */
-document.getElementById("checkoutForm").addEventListener("submit", async event => {
-    event.preventDefault();
+document.getElementById("checkoutForm").addEventListener("submit",async event=>{
+ event.preventDefault();
 
-    const button = document.getElementById("placeOrderButton");
-    const message = document.getElementById("orderMessage");
+ const button=document.getElementById("placeOrderButton");
+ const message=document.getElementById("orderMessage");
+ message.textContent="";
 
-    message.textContent = "";
+ if(!currentUser){
+  message.style.color="#b00020";
+  message.textContent=t("loginRequired");
+  openModal("login");
+  return;
+ }
 
-    if (!currentUser) {
-        message.style.color = "#b00020";
-        message.textContent = t("loginRequired");
-        openModal("login");
-        return;
-    }
+ if(!cart.length){
+  message.style.color="#b00020";
+  message.textContent=t("emptyCart");
+  return;
+ }
 
-    if (!cart.length) {
-        message.style.color = "#b00020";
-        message.textContent = t("emptyCart");
-        return;
-    }
+ const customerName=document.getElementById("customerName").value.trim();
+ const customerPhone=document.getElementById("customerPhone").value.trim();
+ const governorate=document.getElementById("governorate").value.trim();
+ const area=document.getElementById("area").value.trim();
+ const address=document.getElementById("address").value.trim();
+ const notes=document.getElementById("notes").value.trim();
 
-    const customerName = document.getElementById("customerName").value.trim();
-    const customerPhone = document.getElementById("customerPhone").value.trim();
-    const governorate = document.getElementById("governorate").value.trim();
-    const area = document.getElementById("area").value.trim();
-    const address = document.getElementById("address").value.trim();
-    const notes = document.getElementById("notes").value.trim();
+ if(!customerName||!customerPhone||!governorate||!area||!address){
+  message.style.color="#b00020";
+  message.textContent=t("fillFields");
+  return;
+ }
 
-    if (!customerName || !customerPhone || !governorate || !area || !address) {
-        message.style.color = "#b00020";
-        message.textContent = t("fillFields");
-        return;
-    }
+ button.disabled=true;
+ button.textContent=t("loading");
 
-    button.disabled = true;
-    button.textContent = t("loading");
+ try{
+  for(const item of cart){
+   const {data:latestProduct,error}=await supabaseClient
+    .from("products")
+    .select("id,stock,price,name")
+    .eq("id",item.id)
+    .single();
 
-    try {
-        /* Verify stock before sending order */
-        for (const item of cart) {
-            const { data: latestProduct, error } = await supabaseClient
-                .from("products")
-                .select("id,stock,price,name")
-                .eq("id", item.id)
-                .single();
+   if(error)throw error;
 
-            if (error) throw error;
+   if(!latestProduct||Number(latestProduct.stock)<item.quantity){
+    throw new Error(
+     currentLanguage==="ar"
+      ?`الكمية المطلوبة من ${item.name} غير متاحة`
+      :`Requested quantity of ${item.name} is unavailable`
+    );
+   }
+  }
 
-            if (!latestProduct ||
-                Number(latestProduct.stock) < item.quantity) {
-                throw new Error(
-                    currentLanguage === "ar"
-                        ? `الكمية المطلوبة من ${item.name} غير متاحة`
-                        : `Requested quantity of ${item.name} is unavailable`
-                );
-            }
-        }
+  const orderItems=cart.map(item=>({
+   product_id:item.id,
+   quantity:item.quantity,
+   price:item.price
+  }));
 
-        const orderItems = cart.map(item => ({
-            product_id: item.id,
-            quantity: item.quantity,
-            price: item.price
-        }));
+  const {error}=await supabaseClient.rpc("create_customer_order",{
+   p_customer_name:customerName,
+   p_phone:customerPhone,
+   p_governorate:governorate,
+   p_area:area,
+   p_address:address,
+   p_notes:notes,
+   p_items:orderItems
+  });
 
-        const { data, error } = await supabaseClient.rpc(
-            "create_customer_order",
-            {
-                p_customer_name: customerName,
-                p_phone: customerPhone,
-                p_governorate: governorate,
-                p_area: area,
-                p_address: address,
-                p_notes: notes,
-                p_items: orderItems
-            }
-        );
+  if(error)throw error;
 
-        if (error) throw error;
+  message.style.color="#16804a";
+  message.textContent=t("orderSuccess");
 
-        message.style.color = "#16804a";
-        message.textContent = t("orderSuccess");
+  cart=[];
+  renderCart();
 
-        cart = [];
-        renderCart();
+  document.getElementById("checkoutForm").reset();
 
-        document.getElementById("checkoutForm").reset();
+  await loadProducts();
+  await loadMyOrders();
 
-        await loadProducts();
-        await loadMyOrders();
+  showToast(t("orderSuccess"));
 
-        showToast(t("orderSuccess"));
-
-    } catch (error) {
-        console.error("Checkout error:", error);
-
-        message.style.color = "#b00020";
-        message.textContent = error.message || t("orderError");
-
-    } finally {
-        button.disabled = false;
-        button.textContent = t("placeOrder");
-    }
+ }catch(error){
+  console.error("Checkout error:",error);
+  message.style.color="#b00020";
+  message.textContent=error.message||t("orderError");
+ }finally{
+  button.disabled=false;
+  button.textContent=t("placeOrder");
+ }
 });
 
 /* TOGGLE ORDERS */
-async function toggleOrders() {
-    if (!currentUser) {
-        openModal("login");
-        return;
-    }
+async function toggleOrders(){
+ if(!currentUser){
+  openModal("login");
+  return;
+ }
 
-    const section = document.getElementById("ordersSection");
-    const cartSection = document.getElementById("cartSection");
+ const section=document.getElementById("ordersSection");
+ const cartSection=document.getElementById("cartSection");
 
-    cartSection.style.display = "none";
+ cartSection.style.display="none";
 
-    const isVisible = section.style.display === "block";
+ const isVisible=section.style.display==="block";
+ section.style.display=isVisible?"none":"block";
 
-    section.style.display = isVisible ? "none" : "block";
-
-    if (!isVisible) {
-        await loadMyOrders();
-        section.scrollIntoView({ behavior: "smooth" });
-    }
+ if(!isVisible){
+  await loadMyOrders();
+  section.scrollIntoView({behavior:"smooth"});
+ }
 }
 
 /* ORDER STATUS */
-function formatOrderStatus(status) {
-    const statuses = {
-        pending: "pending",
-        confirmed: "confirmed",
-        processing: "processing",
-        shipped: "shipped",
-        delivered: "delivered",
-        cancelled: "cancelled"
-    };
+function formatOrderStatus(status){
+ const statuses={
+  pending:"pending",confirmed:"confirmed",processing:"processing",
+  shipped:"shipped",delivered:"delivered",cancelled:"cancelled"
+ };
 
-    const key = statuses[String(status || "").toLowerCase()];
-
-    return key ? t(key) : escapeHTML(status || t("pending"));
+ const key=statuses[String(status||"").toLowerCase()];
+ return key?t(key):escapeHTML(status||t("pending"));
 }
 
 /* SAFE DATE */
-function safeDate(date) {
-    if (!date) return "—";
+function safeDate(date){
+ if(!date)return "—";
 
-    const parsed = new Date(date);
+ const parsed=new Date(date);
+ if(Number.isNaN(parsed.getTime()))return "—";
 
-    if (Number.isNaN(parsed.getTime())) return "—";
-
-    return parsed.toLocaleDateString(
-        currentLanguage === "ar" ? "ar-EG" : "en-US"
-    );
+ return parsed.toLocaleDateString(currentLanguage==="ar"?"ar-EG":"en-US");
 }
 
 /* LOAD MY ORDERS */
-async function loadMyOrders() {
-    if (!currentUser) return;
+async function loadMyOrders(){
+ if(!currentUser)return;
 
-    const container = document.getElementById("ordersList");
+ const container=document.getElementById("ordersList");
+ container.innerHTML=`<div class="empty">${t("loading")}</div>`;
 
-    container.innerHTML = `<div class="empty">${t("loading")}</div>`;
+ try{
+  const {data:orders,error}=await supabaseClient
+   .from("orders")
+   .select(`*,order_items (*)`)
+   .eq("user_id",currentUser.id)
+   .order("created_at",{ascending:false});
 
-    try {
-        const { data: orders, error } = await supabaseClient
-            .from("orders")
-            .select(`
-                *,
-                order_items (*)
-            `)
-            .eq("user_id", currentUser.id)
-            .order("created_at", { ascending: false });
+  if(error)throw error;
 
-        if (error) throw error;
+  if(!orders||!orders.length){
+   container.innerHTML=`<div class="empty">${t("emptyOrders")}</div>`;
+   return;
+  }
 
-        if (!orders || !orders.length) {
-            container.innerHTML = `
-                <div class="empty">${t("emptyOrders")}</div>
-            `;
-            return;
-        }
+  container.innerHTML=orders.map(order=>{
+   const items=order.order_items||[];
 
-        container.innerHTML = orders.map(order => {
-            const items = order.order_items || [];
+   return `
+    <div class="order-card">
+     <div class="order-card-header">
+      <div>
+       <h3>${t("orderNumber")}: #${escapeHTML(order.id)}</h3>
+       <p class="order-meta">${t("orderDate")}: ${safeDate(order.created_at)}</p>
+      </div>
+      <span class="order-status">${formatOrderStatus(order.status)}</span>
+     </div>
+     <p class="order-meta">${t("orderTotal")}: <strong>${formatPrice(order.total_amount)}</strong></p>
+     <div class="order-items">
+      <strong>${t("orderItems")}:</strong>
+      ${items.map(item=>`
+       <div>
+        ${escapeHTML(item.product_name||item.name||"Product")}
+        × ${Number(item.quantity)||0}
+       </div>
+      `).join("")}
+     </div>
+    </div>
+   `;
+  }).join("");
 
-            return `
-                <div class="order-card">
-
-                    <div class="order-card-header">
-                        <div>
-                            <h3>
-                                ${t("orderNumber")}:
-                                #${escapeHTML(order.id)}
-                            </h3>
-
-                            <p class="order-meta">
-                                ${t("orderDate")}: ${safeDate(order.created_at)}
-                            </p>
-                        </div>
-
-                        <span class="order-status">
-                            ${formatOrderStatus(order.status)}
-                        </span>
-                    </div>
-
-                    <p class="order-meta">
-                        ${t("orderTotal")}:
-                        <strong>${formatPrice(order.total_amount)}</strong>
-                    </p>
-
-                    <div class="order-items">
-                        <strong>${t("orderItems")}:</strong>
-
-                        ${items.map(item => `
-                            <div>
-                                ${escapeHTML(item.product_name || item.name || "Product")}
-                                × ${Number(item.quantity) || 0}
-                            </div>
-                        `).join("")}
-                    </div>
-
-                </div>
-            `;
-        }).join("");
-
-    } catch (error) {
-        console.error("Orders loading error:", error);
-
-        container.innerHTML = `
-            <div class="empty">
-                ${currentLanguage === "ar"
-                    ? "تعذر تحميل الطلبات"
-                    : "Could not load orders"}
-            </div>
-        `;
-    }
+ }catch(error){
+  console.error("Orders loading error:",error);
+  container.innerHTML=`
+   <div class="empty">
+    ${currentLanguage==="ar"?"تعذر تحميل الطلبات":"Could not load orders"}
+   </div>`;
+ }
 }
 
 /* REFRESH ORDERS WHEN LANGUAGE CHANGES */
-function renderMyOrdersIfVisible() {
-    const section = document.getElementById("ordersSection");
-
-    if (section && section.style.display === "block" && currentUser) {
-        loadMyOrders();
-    }
-}
-
-/* FRIENDLY ERROR */
-function friendlyError(error) {
-    console.error(error);
-
-    if (error?.message) {
-        return error.message;
-    }
-
-    return t("authError");
+function renderMyOrdersIfVisible(){
+ const section=document.getElementById("ordersSection");
+ if(section&&section.style.display==="block"&&currentUser)loadMyOrders();
 }
 
 /* LOAD PROMOTIONS */
-async function loadPromotions() {
-    try {
-        const { data, error } = await supabaseClient
-            .from("promotions")
-            .select("*")
-            .eq("is_active", true)
-            .order("created_at", { ascending: false });
+async function loadPromotions(){
+ try{
+  const {data,error}=await supabaseClient
+   .from("promotions")
+   .select("*")
+   .eq("is_active",true)
+   .order("created_at",{ascending:false});
 
-        if (error) throw error;
+  if(error)throw error;
 
-        promotions = data || [];
+  promotions=data||[];
+  renderPromotions();
 
-        renderPromotions();
-
-    } catch (error) {
-        console.error("Promotions loading error:", error);
-
-        document.getElementById("promotionsSection").style.display = "none";
-    }
+ }catch(error){
+  console.error("Promotions loading error:",error);
+  document.getElementById("promotionsSection").style.display="none";
+ }
 }
 
 /* RENDER PROMOTIONS */
-function renderPromotions() {
-    const section = document.getElementById("promotionsSection");
-    const container = document.getElementById("promotionsList");
+function renderPromotions(){
+ const section=document.getElementById("promotionsSection");
+ const container=document.getElementById("promotionsList");
 
-    if (!section || !container) return;
+ if(!section||!container)return;
 
-    if (!promotions.length) {
-        section.style.display = "none";
-        return;
-    }
+ if(!promotions.length){
+  section.style.display="none";
+  return;
+ }
 
-    section.style.display = "block";
+ section.style.display="block";
 
-    container.innerHTML = promotions.map(promotion => `
-        <article class="promotion-card">
-
-            <span class="promotion-type">
-                ${t("promotion")}
-            </span>
-
-            <h3>${escapeHTML(promotion.title)}</h3>
-
-            <p>${escapeHTML(promotion.description || "")}</p>
-
-        </article>
-    `).join("");
+ container.innerHTML=promotions.map(promotion=>`
+  <article class="promotion-card">
+   <span class="promotion-type">${t("promotion")}</span>
+   <h3>${escapeHTML(promotion.title)}</h3>
+   <p>${escapeHTML(promotion.description||"")}</p>
+  </article>
+ `).join("");
 }
 
 /* LOAD SITE MESSAGES */
-async function loadSiteMessages() {
-    try {
-        const { data, error } = await supabaseClient
-            .from("site_messages")
-            .select("*")
-            .eq("is_active", true)
-            .order("created_at", { ascending: false });
+async function loadSiteMessages(){
+ try{
+  const {data,error}=await supabaseClient
+   .from("site_messages")
+   .select("*")
+   .eq("is_active",true)
+   .order("created_at",{ascending:false});
 
-        if (error) throw error;
+  if(error)throw error;
 
-        siteMessages = data || [];
+  siteMessages=data||[];
+  renderSiteMessages();
 
-        renderSiteMessages();
-
-    } catch (error) {
-        console.error("Site messages loading error:", error);
-
-        document.getElementById("siteMessagesSection").style.display = "none";
-    }
+ }catch(error){
+  console.error("Site messages loading error:",error);
+  document.getElementById("siteMessagesSection").style.display="none";
+ }
 }
 
 /* RENDER SITE MESSAGES */
-function renderSiteMessages() {
-    const section = document.getElementById("siteMessagesSection");
-    const container = document.getElementById("siteMessagesList");
+function renderSiteMessages(){
+ const section=document.getElementById("siteMessagesSection");
+ const container=document.getElementById("siteMessagesList");
 
-    if (!section || !container) return;
+ if(!section||!container)return;
 
-    if (!siteMessages.length) {
-        section.style.display = "none";
-        return;
-    }
+ if(!siteMessages.length){
+  section.style.display="none";
+  return;
+ }
 
-    section.style.display = "block";
+ section.style.display="block";
 
-    container.innerHTML = siteMessages.map(message => `
-        <div class="site-message">
-            ${escapeHTML(message.message)}
-        </div>
-    `).join("");
+ container.innerHTML=siteMessages.map(message=>`
+  <div class="site-message">${escapeHTML(message.message)}</div>
+ `).join("");
 }
 
 /* CATEGORIES NAVIGATION */
-document.getElementById("categoriesNav").addEventListener("click", event => {
-    event.preventDefault();
-
-    document.getElementById("products").scrollIntoView({
-        behavior: "smooth"
-    });
+document.getElementById("categoriesNav").addEventListener("click",event=>{
+ event.preventDefault();
+ document.getElementById("categories").scrollIntoView({behavior:"smooth"});
 });
 
 /* CLOSE MODALS BY ESCAPE */
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        closeModal();
-        closeProductDetails();
-    }
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  closeModal();
+  closeProductDetails();
+ }
 });
 
 /* STARTUP */
-async function startStore() {
-    applyLanguage();
+async function startStore(){
+ applyLanguage();
+ renderCart();
 
-    renderCart();
+ await checkAccount();
 
-    await checkAccount();
-
-    await Promise.all([
-        loadProducts(),
-        loadPromotions(),
-        loadSiteMessages()
-    ]);
+ await Promise.all([
+  loadCategories(),
+  loadProducts(),
+  loadPromotions(),
+  loadSiteMessages()
+ ]);
 }
 
 /* AUTH STATE CHANGES */
-supabaseClient.auth.onAuthStateChange(async (event, session) => {
-    if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
-        currentUser = session?.user || null;
+supabaseClient.auth.onAuthStateChange(async(event,session)=>{
+ if(event==="SIGNED_IN"||event==="TOKEN_REFRESHED"){
+  currentUser=session?.user||null;
+  if(currentUser)await checkAccount();
+ }
 
-        if (currentUser) {
-            await checkAccount();
-        }
-    }
-
-    if (event === "SIGNED_OUT") {
-        currentUser = null;
-        currentProfile = null;
-        updateAuthUI();
-    }
+ if(event==="SIGNED_OUT"){
+  currentUser=null;
+  currentProfile=null;
+  updateAuthUI();
+ }
 });
 
 /* RUN */
