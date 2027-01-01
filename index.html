@@ -1388,10 +1388,9 @@ document.getElementById("checkoutForm").addEventListener("submit",async event=>{
   }
 
   const orderItems=cart.map(item=>({
-   product_id:item.id,
-   quantity:item.quantity,
-   price:item.price
-  }));
+  productId:item.id,
+  quantity:item.quantity
+}));
 
   const {error}=await supabaseClient.rpc("create_customer_order",{
    p_customer_name:customerName,
