@@ -217,11 +217,14 @@ td .actions{display:flex;gap:6px;align-items:center}
      <div class="field"><label data-i18n="stock">المخزون</label><input id="productStock" type="number" min="0" step="1" required></div>
      <div class="field full"><label data-i18n="description">وصف المنتج</label><textarea id="productDescription"></textarea></div>
      <div class="field full">
-      <label data-i18n="productImage">صورة المنتج</label>
-      <input id="productImage" type="file" accept="image/*">
-      <img id="imagePreview" class="preview-image" alt="Product preview">
-      <small class="muted" data-i18n="imageHint">اختار صورة من جهازك</small>
-     </div>
+  <label data-i18n="productVideo">الفيديو الأول (اختياري)</label>
+  <input id="productVideo" type="url" placeholder="https://...">
+</div>
+
+<div class="field full">
+  <label data-i18n="productVideo2">الفيديو الثاني (اختياري)</label>
+  <input id="productVideo2" type="url" placeholder="https://...">
+</div>
      <div class="field full">
       <label data-i18n="productVideo">فيديو المنتج (اختياري)</label>
       <input id="productVideo" type="url" placeholder="https://...">
@@ -388,6 +391,7 @@ ar:{
  upload:"جاري الحفظ...",orderStatusError:"تعذر تحديث حالة الطلب.",
  noImage:"بدون صورة",chooseStatus:"اختر الحالة",saving:"جاري الحفظ...",
  note:"رسالة العميل",noMessage:"لا توجد رسالة",editProduct:"تعديل المنتج",
+ productVideo2:"الفيديو الثاني (اختياري)",
  videoInvalid:"رابط الفيديو غير صالح."
 },
 en:{
@@ -434,6 +438,7 @@ en:{
  upload:"Saving...",orderStatusError:"Could not update order status.",
  noImage:"No image",chooseStatus:"Choose status",saving:"Saving...",
  note:"Customer Note",noMessage:"No message",editProduct:"Edit Product",
+ productVideo2:"Second Video (Optional)",
  videoInvalid:"Invalid video URL."
 }
 };
@@ -840,6 +845,7 @@ function openProductForm(product=null){
  document.getElementById("productStock").value=product?.stock??"";
  document.getElementById("productDescription").value=product?.description||"";
  document.getElementById("productVideo").value=product?.video_url||"";
+ document.getElementById("productVideo2").value=product?.video_url_2||"";
 
  fillCategorySelect();
  document.getElementById("productCategory").value=product?.category_id||"";
@@ -918,6 +924,7 @@ async function saveProduct(event){
   const image=await uploadProductImage(file);
 
   const videoUrl=document.getElementById("productVideo").value.trim();
+  const videoUrl2=document.getElementById("productVideo2").value.trim();
 
   if(videoUrl){
    try{
@@ -941,7 +948,8 @@ async function saveProduct(event){
    description:document.getElementById("productDescription").value.trim(),
    image:image||null,
    category_id:categoryId||null,
-   video_url:videoUrl||null
+   video_url:videoUrl||null,
+   video_url_2:videoUrl2||null
   };
 
   let result;
