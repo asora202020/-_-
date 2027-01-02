@@ -7,6 +7,33 @@
 <title>Diedoo Store | Home Store</title>
 
 <style>
+ 
+/* Complaint Button */
+.complaint-open-btn{
+    position:fixed;
+    top:15px;
+    right:15px;
+    z-index:99998;
+    background:linear-gradient(135deg,#65006c,#a21caf);
+    color:#fff;
+    border:2px solid #f6a8d9;
+    border-radius:30px;
+    padding:12px 22px;
+    font-size:15px;
+    font-weight:900;
+    cursor:pointer;
+    box-shadow:0 5px 20px #65006c55;
+}
+
+@media(max-width:600px){
+    .complaint-open-btn{
+        top:10px;
+        right:10px;
+        padding:9px 14px;
+        font-size:13px;
+    }
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
  --pink:#ed1685;--deep:#65006c;--purple:#570063;
@@ -138,6 +165,120 @@ nav a:hover{background:#ffffff20}
 
     animation:messageIn .4s ease;
 }
+ 
+/* Complaint Modal */
+.complaint-modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:999999;
+    background:rgba(0,0,0,.65);
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+.complaint-modal.active{
+    display:flex;
+}
+
+.complaint-box{
+    width:100%;
+    max-width:430px;
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    direction:inherit;
+    color:#333;
+    box-shadow:0 15px 45px #0004;
+    animation:complaintAppear .25s ease;
+}
+
+.complaint-box h2{
+    text-align:center;
+    color:#720078;
+    margin:0 0 20px;
+    font-size:23px;
+}
+
+.complaint-box input,
+.complaint-box textarea{
+    display:block;
+    width:100%;
+    padding:13px;
+    margin:10px 0;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font:inherit;
+    font-size:15px;
+    box-sizing:border-box;
+    outline:none;
+}
+
+.complaint-box input:focus,
+.complaint-box textarea:focus{
+    border-color:#a21caf;
+    box-shadow:0 0 0 3px #a21caf20;
+}
+
+.complaint-box textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+.complaint-actions{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+.complaint-actions button{
+    flex:1;
+    padding:12px;
+    border:0;
+    border-radius:10px;
+    font:inherit;
+    font-weight:900;
+    cursor:pointer;
+}
+
+.complaint-send{
+    background:#720078;
+    color:#fff;
+}
+
+.complaint-close{
+    background:#eee;
+    color:#333;
+}
+
+.complaint-actions button:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+@keyframes complaintAppear{
+    from{
+        opacity:0;
+        transform:translateY(15px) scale(.97);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+@media(max-width:600px){
+    .complaint-box{
+        padding:20px;
+        max-width:100%;
+    }
+
+    .complaint-box h2{
+        font-size:20px;
+    }
+}
+
 
 /* مكبر الصوت */
 .site-message::before{
@@ -504,7 +645,62 @@ footer:before{content:"";position:absolute;top:0;left:-5%;width:110%;height:10px
    <button class="logout-btn" onclick="logout()" data-i18n="logout">تسجيل الخروج</button>
   </div>
  </nav>
+ <button
+    class="complaint-open-btn"
+    onclick="openComplaintModal()"
+    data-translate="complaintButton">
+    تقديم شكوى
+</button>
 </header>
+ 
+<!-- Complaint Modal -->
+<div class="complaint-modal" id="complaintModal">
+    <div class="complaint-box">
+
+        <h2 data-translate="complaintTitle">تقديم شكوى</h2>
+
+        <input
+            type="text"
+            id="complaintName"
+            data-translate-placeholder="complaintName"
+            placeholder="الاسم"
+            maxlength="120"
+        >
+
+        <input
+            type="tel"
+            id="complaintPhone"
+            data-translate-placeholder="complaintPhone"
+            placeholder="رقم الهاتف"
+            maxlength="30"
+        >
+
+        <textarea
+            id="complaintText"
+            data-translate-placeholder="complaintText"
+            placeholder="اكتب شكواك هنا..."
+            maxlength="3000"
+        ></textarea>
+
+        <div class="complaint-actions">
+            <button
+                class="complaint-send"
+                onclick="submitComplaint()"
+                data-translate="complaintSend">
+                إرسال الشكوى
+            </button>
+
+            <button
+                class="complaint-close"
+                onclick="closeComplaintModal()"
+                data-translate="complaintClose">
+                إغلاق
+            </button>
+        </div>
+
+    </div>
+</div>
+
 
 <div class="store-top">
  <button class="top-cart" id="topCartButton" onclick="toggleCart()" aria-label="Shopping cart">
@@ -706,6 +902,22 @@ footer:before{content:"";position:absolute;top:0;left:-5%;width:110%;height:10px
 /* ================================
    DIEDOO STORE - MAIN JAVASCRIPT
 ================================ */
+ 
+function openComplaintModal(){
+    document.getElementById("complaintModal").classList.add("active");
+}
+
+function closeComplaintModal(){
+    document.getElementById("complaintModal").classList.remove("active");
+}
+
+// Close when clicking outside the complaint box
+document.getElementById("complaintModal").addEventListener("click", function(e){
+    if(e.target === this){
+        closeComplaintModal();
+    }
+});
+
 
 /* SUPABASE */
 const SUPABASE_URL = "https://becuafpoqspaeeifvbze.supabase.co";
@@ -729,6 +941,7 @@ let toastTimer = null;
 let currentReviewType = "product";
 
 /* TRANSLATIONS */
+
 const translations = {
  ar:{
   login:"تسجيل الدخول",signup:"إنشاء حساب",logout:"تسجيل الخروج",
@@ -774,7 +987,22 @@ const translations = {
   vote:"صوّت لو عايزنا نوفره",voteSuccess:"تم تسجيل تصويتك بنجاح، شكرًا لك!",voteAlready:"تم تسجيل تصويتك لهذا المنتج من قبل.",voteError:"تعذر تسجيل التصويت. حاول مرة أخرى.",reviews:"التقييمات",addReview:"أضف تقييمًا",storeReviews:"تقييمات المتجر",
   writeReview:"اكتب تقييمك",yourName:"اسمك",rating:"التقييم",comment:"اكتب رأيك هنا...",
   submitReview:"إرسال التقييم",noReviews:"لا توجد تقييمات منشورة حتى الآن",reviewSuccess:"تم إرسال تقييمك للمراجعة وسيظهر بعد موافقة الإدارة.",
-  reviewError:"تعذر إرسال التقييم. حاول مرة أخرى.",available:"متاح للشراء",votingProduct:"منتج للتصويت",reviewLogin:"اسمك مطلوب لإرسال التقييم",outStock:"غير متوفر"
+  reviewError:"تعذر إرسال التقييم. حاول مرة أخرى.",available:"متاح للشراء",votingProduct:"منتج للتصويت",reviewLogin:"اسمك مطلوب لإرسال التقييم",
+
+  complaintButton:"تقديم شكوى",
+  complaintTitle:"تقديم شكوى",
+  complaintName:"اكتب اسمك",
+  complaintPhone:"رقم الهاتف",
+  complaintText:"اكتب تفاصيل الشكوى هنا...",
+  complaintSend:"إرسال الشكوى",
+  complaintClose:"إغلاق",
+  complaintSending:"جاري إرسال الشكوى...",
+  complaintSuccess:"تم إرسال شكواك بنجاح، شكرًا لتواصلك معنا!",
+  complaintError:"تعذر إرسال الشكوى. حاول مرة أخرى.",
+  complaintFill:"من فضلك أكمل جميع بيانات الشكوى.",
+  complaintNameError:"من فضلك اكتب اسمًا صحيحًا.",
+  complaintPhoneError:"من فضلك اكتب رقم هاتف صحيح.",
+  complaintTextError:"الشكوى يجب أن تحتوي على 5 أحرف على الأقل."
  },
  en:{
   login:"Log In",signup:"Sign Up",logout:"Log Out",
@@ -820,7 +1048,22 @@ const translations = {
   vote:"Vote if you want us to stock it",voteSuccess:"Your vote was recorded. Thank you!",voteAlready:"You have already voted for this product.",voteError:"Could not record your vote. Please try again.",reviews:"Reviews",addReview:"Add Review",storeReviews:"Store Reviews",
   writeReview:"Write your review",yourName:"Your name",rating:"Rating",comment:"Write your review here...",
   submitReview:"Submit Review",noReviews:"No public reviews yet",reviewSuccess:"Your review was submitted for approval and will appear after moderation.",
-  reviewError:"Could not submit your review. Please try again.",reviewLogin:"Your name is required",available:"Available",votingProduct:"Vote for this product"
+  reviewError:"Could not submit your review. Please try again.",reviewLogin:"Your name is required",available:"Available",votingProduct:"Vote for this product",
+
+  complaintButton:"Submit a Complaint",
+  complaintTitle:"Submit a Complaint",
+  complaintName:"Enter your name",
+  complaintPhone:"Phone Number",
+  complaintText:"Write your complaint here...",
+  complaintSend:"Send Complaint",
+  complaintClose:"Close",
+  complaintSending:"Sending complaint...",
+  complaintSuccess:"Your complaint was submitted successfully. Thank you!",
+  complaintError:"Could not submit your complaint. Please try again.",
+  complaintFill:"Please complete all complaint details.",
+  complaintNameError:"Please enter a valid name.",
+  complaintPhoneError:"Please enter a valid phone number.",
+  complaintTextError:"Your complaint must contain at least 5 characters."
  }
 };
 
