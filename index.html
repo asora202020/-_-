@@ -8,29 +8,55 @@
 
 <style>
  
-/* Complaint Button */
+/* Standalone Complaint Launcher */
 .complaint-open-btn{
     position:fixed;
-    top:15px;
-    right:15px;
+    top:8px;
+    left:18px;
     z-index:99998;
-    background:linear-gradient(135deg,#65006c,#a21caf);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    min-height:48px;
+    padding:12px 20px;
+    border:1px solid #ffd1e8;
+    border-radius:999px;
+    background:linear-gradient(135deg,var(--pink),var(--deep));
     color:#fff;
-    border:2px solid #f6a8d9;
-    border-radius:30px;
-    padding:12px 22px;
-    font-size:15px;
+    font-family:inherit;
+    font-size:14px;
     font-weight:900;
-    cursor:pointer;
-    box-shadow:0 5px 20px #65006c55;
+    letter-spacing:.1px;
+    box-shadow:0 7px 22px #65006c35, inset 0 1px 0 #ffffff55;
+    transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
 }
-
+.complaint-open-btn::before{
+    content:"✉";
+    font-size:17px;
+    line-height:1;
+}
+.complaint-open-btn:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.06);
+    box-shadow:0 10px 26px #65006c45, inset 0 1px 0 #ffffff55;
+}
+[dir="ltr"] .complaint-open-btn{
+    left:auto;
+    right:18px;
+}
 @media(max-width:600px){
     .complaint-open-btn{
-        top:10px;
-        right:10px;
+        top:6px;
+        left:10px;
+        min-height:42px;
         padding:9px 14px;
-        font-size:13px;
+        font-size:12px;
+        gap:6px;
+    }
+    [dir="ltr"] .complaint-open-btn{
+        left:auto;
+        right:10px;
     }
 }
 
@@ -171,114 +197,127 @@ nav a:hover{background:#ffffff20}
     display:none;
     position:fixed;
     inset:0;
-    z-index:999999;
-    background:rgba(0,0,0,.65);
+    z-index:1000001;
+    background:rgba(35,0,38,.62);
+    backdrop-filter:blur(5px);
+    -webkit-backdrop-filter:blur(5px);
     align-items:center;
     justify-content:center;
-    padding:15px;
+    padding:16px;
 }
-
-.complaint-modal.active{
-    display:flex;
-}
-
+.complaint-modal.active{display:flex}
 .complaint-box{
     width:100%;
-    max-width:430px;
-    background:#fff;
-    padding:25px;
-    border-radius:20px;
+    max-width:460px;
+    max-height:min(90vh,720px);
+    overflow:auto;
+    background:linear-gradient(180deg,#fff 0%,#fff8fc 100%);
+    padding:28px;
+    border:1px solid #f4cde2;
+    border-radius:24px;
     direction:inherit;
-    color:#333;
-    box-shadow:0 15px 45px #0004;
+    color:var(--ink);
+    box-shadow:0 22px 70px #21002755;
     animation:complaintAppear .25s ease;
 }
-
-.complaint-box h2{
-    text-align:center;
-    color:#720078;
-    margin:0 0 20px;
+.complaint-heading{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:8px;
+}
+.complaint-icon{
+    width:46px;
+    height:46px;
+    flex:0 0 46px;
+    display:grid;
+    place-items:center;
+    border-radius:15px;
+    background:#fde4f1;
+    color:var(--deep);
     font-size:23px;
 }
-
+.complaint-box h2{
+    color:var(--deep);
+    margin:0;
+    font-size:23px;
+    font-weight:900;
+}
+.complaint-intro{
+    margin:0 0 18px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
 .complaint-box input,
 .complaint-box textarea{
     display:block;
     width:100%;
-    padding:13px;
-    margin:10px 0;
-    border:1px solid #ddd;
-    border-radius:10px;
+    padding:14px 15px;
+    margin:11px 0;
+    border:1px solid #ead7e4;
+    border-radius:13px;
+    background:#fff;
+    color:var(--ink);
     font:inherit;
     font-size:15px;
     box-sizing:border-box;
     outline:none;
+    transition:border-color .2s,box-shadow .2s;
 }
-
 .complaint-box input:focus,
 .complaint-box textarea:focus{
-    border-color:#a21caf;
-    box-shadow:0 0 0 3px #a21caf20;
+    border-color:var(--pink);
+    box-shadow:0 0 0 4px #ed16851a;
 }
-
 .complaint-box textarea{
-    min-height:120px;
+    min-height:135px;
     resize:vertical;
+    line-height:1.7;
 }
-
 .complaint-actions{
     display:flex;
     gap:10px;
-    margin-top:15px;
+    margin-top:16px;
 }
-
 .complaint-actions button{
     flex:1;
+    min-height:46px;
     padding:12px;
     border:0;
-    border-radius:10px;
+    border-radius:13px;
     font:inherit;
     font-weight:900;
     cursor:pointer;
 }
-
 .complaint-send{
-    background:#720078;
+    background:linear-gradient(135deg,var(--pink),var(--deep));
     color:#fff;
+    box-shadow:0 5px 14px #a20e5b25;
 }
-
 .complaint-close{
-    background:#eee;
-    color:#333;
+    background:#f5eaf1;
+    color:var(--deep);
 }
-
-.complaint-actions button:disabled{
-    opacity:.6;
-    cursor:not-allowed;
+.complaint-feedback{
+    min-height:20px;
+    margin:12px 2px 0;
+    text-align:center;
+    font-size:13px;
+    font-weight:700;
+    line-height:1.6;
 }
-
+.complaint-actions button:disabled{opacity:.6;cursor:not-allowed}
 @keyframes complaintAppear{
-    from{
-        opacity:0;
-        transform:translateY(15px) scale(.97);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0) scale(1);
-    }
+    from{opacity:0;transform:translateY(15px) scale(.97)}
+    to{opacity:1;transform:translateY(0) scale(1)}
 }
-
 @media(max-width:600px){
-    .complaint-box{
-        padding:20px;
-        max-width:100%;
-    }
-
-    .complaint-box h2{
-        font-size:20px;
-    }
+    .complaint-box{padding:21px;border-radius:20px;max-width:100%}
+    .complaint-box h2{font-size:20px}
+    .complaint-box input,.complaint-box textarea{font-size:14px;padding:12px}
+    .complaint-actions button{font-size:13px}
 }
-
 
 /* مكبر الصوت */
 .site-message::before{
@@ -645,59 +684,77 @@ footer:before{content:"";position:absolute;top:0;left:-5%;width:110%;height:10px
    <button class="logout-btn" onclick="logout()" data-i18n="logout">تسجيل الخروج</button>
   </div>
  </nav>
- <button
+</header>
+
+<!-- Standalone Complaint Button (separate from the navigation) -->
+<button
+    type="button"
     class="complaint-open-btn"
     onclick="openComplaintModal()"
-    data-translate="complaintButton">
+    data-i18n="complaintButton"
+    aria-haspopup="dialog"
+    aria-controls="complaintModal">
     تقديم شكوى
 </button>
-</header>
  
 <!-- Complaint Modal -->
-<div class="complaint-modal" id="complaintModal">
+<div class="complaint-modal" id="complaintModal" role="dialog"
+     aria-modal="true" aria-labelledby="complaintTitle">
     <div class="complaint-box">
-
-        <h2 data-translate="complaintTitle">تقديم شكوى</h2>
+        <div class="complaint-heading">
+            <span class="complaint-icon" aria-hidden="true">✉</span>
+            <h2 id="complaintTitle" data-i18n="complaintTitle">تقديم شكوى</h2>
+        </div>
+        <p class="complaint-intro" data-i18n="complaintIntro">
+            يسعدنا سماع رأيك. اكتب تفاصيل الشكوى وسنتابعها.
+        </p>
 
         <input
             type="text"
             id="complaintName"
-            data-translate-placeholder="complaintName"
-            placeholder="الاسم"
+            data-i18n-placeholder="complaintName"
+            placeholder="اكتب اسمك"
             maxlength="120"
+            autocomplete="name"
+            required
         >
 
         <input
             type="tel"
             id="complaintPhone"
-            data-translate-placeholder="complaintPhone"
+            data-i18n-placeholder="complaintPhone"
             placeholder="رقم الهاتف"
             maxlength="30"
+            autocomplete="tel"
+            required
         >
 
         <textarea
             id="complaintText"
-            data-translate-placeholder="complaintText"
-            placeholder="اكتب شكواك هنا..."
+            data-i18n-placeholder="complaintText"
+            placeholder="اكتب تفاصيل الشكوى هنا..."
             maxlength="3000"
+            required
         ></textarea>
 
         <div class="complaint-actions">
             <button
+                type="button"
                 class="complaint-send"
+                id="complaintSendButton"
                 onclick="submitComplaint()"
-                data-translate="complaintSend">
+                data-i18n="complaintSend">
                 إرسال الشكوى
             </button>
-
             <button
+                type="button"
                 class="complaint-close"
                 onclick="closeComplaintModal()"
-                data-translate="complaintClose">
+                data-i18n="complaintClose">
                 إغلاق
             </button>
         </div>
-
+        <p class="complaint-feedback" id="complaintFeedback" role="status" aria-live="polite"></p>
     </div>
 </div>
 
@@ -904,18 +961,24 @@ footer:before{content:"";position:absolute;top:0;left:-5%;width:110%;height:10px
 ================================ */
  
 function openComplaintModal(){
-    document.getElementById("complaintModal").classList.add("active");
+    const modal=document.getElementById("complaintModal");
+    if(!modal)return;
+    const feedback=document.getElementById("complaintFeedback");
+    if(feedback)feedback.textContent="";
+    modal.classList.add("active");
+    document.body.style.overflow="hidden";
+    setTimeout(()=>document.getElementById("complaintName")?.focus(),50);
 }
 
 function closeComplaintModal(){
-    document.getElementById("complaintModal").classList.remove("active");
+    const modal=document.getElementById("complaintModal");
+    if(!modal)return;
+    modal.classList.remove("active");
+    document.body.style.overflow="";
 }
 
-// Close when clicking outside the complaint box
-document.getElementById("complaintModal").addEventListener("click", function(e){
-    if(e.target === this){
-        closeComplaintModal();
-    }
+document.getElementById("complaintModal").addEventListener("click",function(event){
+    if(event.target===this)closeComplaintModal();
 });
 
 
@@ -991,6 +1054,7 @@ const translations = {
 
   complaintButton:"تقديم شكوى",
   complaintTitle:"تقديم شكوى",
+  complaintIntro:"يسعدنا سماع رأيك. اكتب تفاصيل الشكوى وسنتابعها.",
   complaintName:"اكتب اسمك",
   complaintPhone:"رقم الهاتف",
   complaintText:"اكتب تفاصيل الشكوى هنا...",
@@ -1052,6 +1116,7 @@ const translations = {
 
   complaintButton:"Submit a Complaint",
   complaintTitle:"Submit a Complaint",
+  complaintIntro:"We value your feedback. Tell us what happened and we will follow up.",
   complaintName:"Enter your name",
   complaintPhone:"Phone Number",
   complaintText:"Write your complaint here...",
@@ -1129,6 +1194,76 @@ function showToast(message){
 
  clearTimeout(toastTimer);
  toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
+}
+
+/* SUBMIT CUSTOMER COMPLAINT */
+async function submitComplaint(){
+ const nameInput=document.getElementById("complaintName");
+ const phoneInput=document.getElementById("complaintPhone");
+ const textInput=document.getElementById("complaintText");
+ const feedback=document.getElementById("complaintFeedback");
+ const button=document.getElementById("complaintSendButton");
+
+ const customerName=nameInput.value.trim();
+ const phone=phoneInput.value.trim();
+ const complaintText=textInput.value.trim();
+ const digits=phone.replace(/\\D/g,"");
+
+ feedback.style.color="#b00020";
+ feedback.textContent="";
+
+ if(!customerName||!phone||!complaintText){
+  feedback.textContent=t("complaintFill");
+  return;
+ }
+ if(customerName.length<2){
+  feedback.textContent=t("complaintNameError");
+  nameInput.focus();
+  return;
+ }
+ if(digits.length<7||digits.length>15){
+  feedback.textContent=t("complaintPhoneError");
+  phoneInput.focus();
+  return;
+ }
+ if(complaintText.length<5){
+  feedback.textContent=t("complaintTextError");
+  textInput.focus();
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent=t("complaintSending");
+
+ try{
+  // Must match the completed Owner dashboard schema exactly.
+  const {error}=await supabaseClient
+   .from("complaints")
+   .insert({
+    customer_name:customerName,
+    phone:phone,
+    complaint_text:complaintText
+   });
+
+  if(error)throw error;
+
+  feedback.style.color="#16804a";
+  feedback.textContent=t("complaintSuccess");
+  showToast(t("complaintSuccess"));
+  document.getElementById("complaintForm")?.reset();
+  nameInput.value="";
+  phoneInput.value="";
+  textInput.value="";
+  setTimeout(closeComplaintModal,1300);
+
+ }catch(error){
+  console.error("Complaint submission error:",error);
+  feedback.style.color="#b00020";
+  feedback.textContent=t("complaintError");
+ }finally{
+  button.disabled=false;
+  button.textContent=t("complaintSend");
+ }
 }
 
 /* FORMAT PRICE */
@@ -2268,6 +2403,7 @@ document.addEventListener("keydown",event=>{
  if(event.key==="Escape"){
   closeModal();
   closeProductDetails();
+  closeComplaintModal();
  }
 });
 
