@@ -242,9 +242,10 @@ nav a:hover{background:#ffffff20}
 @keyframes addPulse{0%{transform:scale(1)}45%{transform:scale(.94);background:#ed1685}100%{transform:scale(1);background:#28745b}}
 .cart-bump{animation:cartBump .45s ease}
 @keyframes cartBump{0%,100%{transform:scale(1)}40%{transform:scale(1.18) rotate(-8deg)}70%{transform:scale(.95)}}
-.store-toast{position:fixed;bottom:35px;left:50%;transform:translate(-50%,20px);background:#fff;color:#4c0753;padding:18px 25px;border:2px solid #65c99a;border-radius:17px;z-index:2000;box-shadow:0 8px 25px #0002;opacity:0;visibility:hidden;transition:.25s;font-size:16px;font-weight:900;text-align:center;max-width:calc(100% - 30px);min-width:280px}
-.store-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.store-toast:before{content:"✓";display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#4fc58b;color:white;margin-left:10px;font-size:22px}
+.store-toast{position:fixed;top:50%;left:50%;bottom:auto;transform:translate(-50%,-42%) scale(.94);background:linear-gradient(135deg,#65006c,#8b147f);color:#fff;padding:22px 28px;border:2px solid #f6a8d9;border-radius:20px;z-index:3000;box-shadow:0 18px 55px #26002c55;opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s;font-size:17px;line-height:1.7;font-weight:900;text-align:center;width:max-content;max-width:calc(100% - 32px);min-width:260px;pointer-events:none}
+.store-toast.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.store-toast:before{content:"✓";display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:#65006c;margin-left:10px;font-size:23px;vertical-align:middle;box-shadow:0 3px 12px #0002}
+@media(max-width:480px){.store-toast{font-size:15px;padding:18px 20px;min-width:0;width:calc(100% - 36px)}}
 
 /* FOOTER */
 footer{position:relative;overflow:hidden;background:var(--purple);color:white;text-align:center;padding:45px 15px 30px;margin-top:45px;border-radius:45% 45% 0 0 / 18% 18% 0 0}
@@ -599,7 +600,7 @@ const translations = {
   sortBy:"ترتيب حسب:",newest:"الأحدث",
   priceHighLow:"أعلى سعر إلى أقل سعر",priceLowHigh:"أقل سعر إلى أعلى سعر",
   bestSelling:"الأكثر مبيعاً",
-  vote:"صوّت لو عايزنا نوفره",reviews:"التقييمات",addReview:"أضف تقييمًا",storeReviews:"تقييمات المتجر",
+  vote:"صوّت لو عايزنا نوفره",voteSuccess:"تم تسجيل تصويتك بنجاح، شكرًا لك!",voteAlready:"تم تسجيل تصويتك لهذا المنتج من قبل.",voteError:"تعذر تسجيل التصويت. حاول مرة أخرى.",reviews:"التقييمات",addReview:"أضف تقييمًا",storeReviews:"تقييمات المتجر",
   writeReview:"اكتب تقييمك",yourName:"اسمك",rating:"التقييم",comment:"اكتب رأيك هنا...",
   submitReview:"إرسال التقييم",noReviews:"لا توجد تقييمات منشورة حتى الآن",reviewSuccess:"تم إرسال تقييمك للمراجعة وسيظهر بعد موافقة الإدارة.",
   reviewError:"تعذر إرسال التقييم. حاول مرة أخرى.",available:"متاح للشراء",votingProduct:"منتج للتصويت",reviewLogin:"اسمك مطلوب لإرسال التقييم",outStock:"غير متوفر"
@@ -645,7 +646,7 @@ const translations = {
   discount:"OFF",sortBy:"Sort by:",newest:"Newest",
   priceHighLow:"Highest price to lowest",priceLowHigh:"Lowest price to highest",
   bestSelling:"Best selling",
-  vote:"Vote if you want us to stock it",reviews:"Reviews",addReview:"Add Review",storeReviews:"Store Reviews",
+  vote:"Vote if you want us to stock it",voteSuccess:"Your vote was recorded. Thank you!",voteAlready:"You have already voted for this product.",voteError:"Could not record your vote. Please try again.",reviews:"Reviews",addReview:"Add Review",storeReviews:"Store Reviews",
   writeReview:"Write your review",yourName:"Your name",rating:"Rating",comment:"Write your review here...",
   submitReview:"Submit Review",noReviews:"No public reviews yet",reviewSuccess:"Your review was submitted for approval and will appear after moderation.",
   reviewError:"Could not submit your review. Please try again.",reviewLogin:"Your name is required",available:"Available",votingProduct:"Vote for this product"
@@ -1112,7 +1113,7 @@ function createProductCard(product,isOffer=false){
 
    ${getProductType(product)==="voting"?`
     <button type="button" class="add-cart-btn vote-product-btn"
-     onclick="event.stopPropagation();openProductDetails('${escapeHTML(product.id)}')">
+     onclick="event.stopPropagation();voteForProduct('${escapeHTML(product.id)}',this)">
      ${t("vote")}
     </button>
    `:getProductType(product)==="unavailable"?`
@@ -1273,9 +1274,9 @@ function openProductDetails(productId){
  const productType=getProductType(product);
  if(productType==="voting"){
   stock.textContent=t("votingProduct");
-  addButton.disabled=true;
+  addButton.disabled=false;
   addButton.textContent=t("vote");
-  addButton.onclick=null;
+  addButton.onclick=()=>voteForProduct(product.id,addButton);
  }else if(productType==="unavailable"||Number(product.stock)<=0){
   stock.textContent=t("outStock");
   addButton.disabled=true;
@@ -1326,6 +1327,36 @@ function closeProductDetails(event){
  selectedProduct=null;
 }
 
+/* PRODUCT VOTING */
+function getVoteToken(){
+ let token=localStorage.getItem("diedoo_vote_token");
+ if(!token){
+  token=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():
+   "vote-"+Date.now()+"-"+Math.random().toString(36).slice(2);
+  localStorage.setItem("diedoo_vote_token",token);
+ }
+ return token;
+}
+async function voteForProduct(productId,button=null){
+ const product=products.find(item=>String(item.id)===String(productId));
+ if(!product||getProductType(product)!=="voting")return;
+ if(button?.disabled)return;
+ if(button){button.disabled=true;button.dataset.oldText=button.textContent;button.textContent=currentLanguage==="ar"?"جاري تسجيل التصويت...":"Recording vote...";}
+ try{
+  const {error}=await supabaseClient.from("product_votes").insert({
+   product_id:String(product.id),product_name:String(product.name||""),voter_token:getVoteToken()
+  });
+  if(error){
+   if(error.code==="23505"){showToast(t("voteAlready"));return;}
+   throw error;
+  }
+  showToast(t("voteSuccess"));
+ }catch(error){
+  console.error("Product vote error:",error);showToast(t("voteError"));
+ }finally{
+  if(button){button.disabled=false;button.textContent=button.dataset.oldText||t("vote");delete button.dataset.oldText;}
+ }
+}
 /* ADD TO CART */
 function addToCart(productId,button=null){
  const product=products.find(item=>String(item.id)===String(productId));
