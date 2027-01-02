@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/asora202020/Diedoo_store/main/Neon%20Purple%20Home%20Shopping%20Bag.png">
 <title>Diedoo Store | Owner Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -252,11 +251,6 @@ td .actions{display:flex;gap:6px;align-items:center}
    <div class="stat-icon">💬</div>
    <h3 data-i18n="activeMessages">الرسائل النشطة</h3>
    <strong id="statMessages">0</strong>
-  </div>
-  <div class="stat-card">
-   <div class="stat-icon">🗳️</div>
-   <h3 data-i18n="totalVotes">إجمالي التصويتات</h3>
-   <strong id="statVotes">0</strong>
   </div>
  </div>
 
@@ -586,7 +580,6 @@ let offers = [];
 let messages = [];
 let reviews = [];
 let complaints = [];
-let votesCount = 0;
 let orderItems = [];
 let currentImageUrl = "";
 let currentVideoUrl = "";
@@ -600,7 +593,7 @@ ar:{
  offers:"العروض",messages:"رسائل الموقع",store:"عرض المتجر",logout:"تسجيل الخروج",
  welcome:"أهلاً بك في لوحة التحكم",subtitle:"إدارة Diedoo Store من مكان واحد",
  totalProducts:"إجمالي المنتجات",totalOrders:"إجمالي الطلبات",
- activeOffers:"العروض النشطة",activeMessages:"الرسائل النشطة",totalVotes:"إجمالي التصويتات",
+ activeOffers:"العروض النشطة",activeMessages:"الرسائل النشطة",
  quickActions:"إدارة المتجر",homeDescription:"استخدم القائمة الجانبية للانتقال إلى أقسام المتجر.",
  manageProducts:"إدارة المنتجات",manageOrders:"إدارة الطلبات",manageOffers:"إدارة العروض",
  categoryManagement:"إدارة الأقسام",categoryHint:"أنشئ أقسام المتجر ونظم المنتجات بداخلها",
@@ -659,7 +652,7 @@ en:{
  offers:"Offers",messages:"Site Messages",store:"View Store",logout:"Log Out",
  welcome:"Welcome to your Dashboard",subtitle:"Manage Diedoo Store from one place",
  totalProducts:"Total Products",totalOrders:"Total Orders",
- activeOffers:"Active Offers",activeMessages:"Active Messages",totalVotes:"Total Votes",
+ activeOffers:"Active Offers",activeMessages:"Active Messages",
  quickActions:"Store Management",homeDescription:"Use the sidebar to navigate through your store.",
  manageProducts:"Manage Products",manageOrders:"Manage Orders",manageOffers:"Manage Offers",
  categoryManagement:"Category Management",categoryHint:"Create store categories and organize products",
@@ -1850,27 +1843,8 @@ function updateStats(){
  document.getElementById("statMessages").textContent=
   messages.filter(m=>m.is_active!==false).length;
 
- document.getElementById("statVotes").textContent=votesCount;
 }
 
-/* إجمالي التصويتات من جدول product_votes */
-async function loadVotesCount(){
- const stat=document.getElementById("statVotes");
- try{
-  const {count,error}=await db.from("product_votes")
-   .select("*",{count:"exact",head:true});
-
-  if(error) throw error;
-
-  votesCount=Number(count)||0;
-  if(stat) stat.textContent=votesCount;
- }catch(e){
-  console.error("Votes count loading error:",e);
-  votesCount=0;
-  if(stat) stat.textContent="—";
-  showNotice("error",t("votesLoadError")+(e?.message||String(e)));
- }
-}
 
 /* =========================
    ربط الأحداث
@@ -1987,8 +1961,7 @@ async function start(){
    loadOffers(),
    loadMessages(),
    loadReviews(),
-   loadComplaints(),
-   loadVotesCount()
+   loadComplaints()
   ]);
 
   updateStats();
