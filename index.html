@@ -15,7 +15,8 @@
  --shadow:0 5px 20px #57006312;
 }
 html{scroll-behavior:smooth;scroll-padding-top:150px}
-body{font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;overflow-x:hidden}
+img,video{max-width:100%}
 button{cursor:pointer;border:0;border-radius:13px;padding:11px 16px;font-size:14px;font-weight:700;transition:.2s}
 button:disabled{opacity:.55;cursor:not-allowed}
 button:not(:disabled):active{transform:scale(.97)}
@@ -187,7 +188,7 @@ nav a:hover{background:#ffffff20}
 .message{margin-top:15px;font-size:14px;text-align:center}
 
 /* PRODUCT DETAILS */
-.product-details-content{max-width:760px;max-height:90vh;overflow-y:auto}
+.product-details-content{max-width:760px;max-height:90vh;overflow-y:auto;overscroll-behavior:contain}
 .product-details-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
 .details-image-wrap{background:#fff7fb;border-radius:16px;overflow:hidden;min-height:230px;display:flex;align-items:center;justify-content:center}
 .details-image-wrap img{width:100%;max-height:320px;object-fit:contain}
@@ -197,6 +198,41 @@ nav a:hover{background:#ffffff20}
 .details-video{width:100%;margin-top:18px;border-radius:14px;overflow:hidden}
 .details-video video{width:100%;max-height:320px;background:#000}
 .details-open-btn{width:100%;margin-top:7px;background:#fff0f7;color:var(--deep);border:1px solid #f2c2da}
+
+
+/* REVIEWS */
+.reviews-section{padding:28px 4%;margin:24px 3%;background:linear-gradient(120deg,#fff0f7,#fffafd);border:1px solid var(--border);border-radius:22px}
+.reviews-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.reviews-heading h2{font-size:clamp(20px,2.5vw,27px);color:var(--deep)}
+.reviews-actions{display:flex;gap:8px;flex-wrap:wrap}
+.review-btn{background:var(--deep);color:#fff}
+.reviews-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.review-card{background:#fff;border:1px solid var(--border);border-radius:15px;padding:16px;min-width:0}
+.review-card h4{color:var(--deep);margin-bottom:7px;overflow-wrap:anywhere}
+.review-stars{color:#e8a000;letter-spacing:2px;margin-bottom:8px;font-size:18px}
+.review-card p{color:var(--muted);line-height:1.75;overflow-wrap:anywhere;white-space:pre-wrap}
+.review-date{display:block;color:#9b8293;font-size:11px;margin-top:10px}
+.review-empty{grid-column:1/-1;padding:20px;text-align:center;background:#fff;border:1px dashed #e9a8c9;border-radius:14px;color:var(--muted)}
+.review-form{display:grid;gap:11px;margin-top:16px;padding:17px;background:#fff;border:1px solid var(--border);border-radius:16px}
+.review-form input,.review-form textarea,.review-form select{width:100%;padding:12px;border:1px solid #e8cddd;border-radius:10px;font:inherit;outline-color:var(--pink);background:#fff;color:var(--ink)}
+.review-form textarea{min-height:100px;resize:vertical}
+.review-form .review-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.review-feedback{font-size:13px;line-height:1.6}
+.review-type-badge{display:inline-block;background:#fce4f0;color:#a20e5b;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:900;margin-bottom:8px}
+@media(max-width:700px){
+ .reviews-section{margin:16px 3%;padding:18px 13px}
+ .reviews-heading{align-items:stretch;flex-direction:column}
+ .reviews-actions button{flex:1;min-height:44px}
+ .reviews-list{grid-template-columns:1fr}
+ .review-form .review-form-row{grid-template-columns:1fr}
+ .product-details-content{padding:17px;max-height:94vh}
+ .modal{padding:9px}
+ .modal-content{padding:20px}
+}
+@media(min-width:701px) and (max-width:1050px){
+ .products-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .product-details-content{max-width:850px}
+}
 
 /* ADD TO CART ANIMATION */
 .add-cart-btn{width:100%;background:var(--deep);color:#fff;margin-top:9px;border-radius:14px;padding:13px}
@@ -224,6 +260,8 @@ footer:before{content:"";position:absolute;top:0;left:-5%;width:110%;height:10px
 }
 @media(max-width:700px){
  header{min-height:55px;padding:8px 3%;justify-content:center}
+ header nav{justify-content:center;gap:5px}
+ #authButtons,#userArea{justify-content:center}
  nav{justify-content:center;gap:5px}
  nav a{font-size:12px;padding:8px}
  nav button{font-size:12px;padding:8px 10px}
@@ -263,6 +301,12 @@ footer:before{content:"";position:absolute;top:0;left:-5%;width:110%;height:10px
  .details-image-wrap{min-height:180px}
  .details-image-wrap img{max-height:230px}
  footer{padding-top:35px}
+}
+@media(min-width:701px) and (max-width:1050px){
+ .store-top{grid-template-columns:150px minmax(180px,1fr) 100px;gap:12px}
+ .top-cart{width:75px;height:68px}
+ .top-navigation{gap:7px}
+ .top-navigation a,.top-navigation button{padding:11px 15px;font-size:14px}
 }
 @media(max-width:390px){
  .store-brand{font-size:20px}
@@ -436,9 +480,51 @@ footer:before{content:"";position:absolute;top:0;left:-5%;width:110%;height:10px
   <div class="details-video" id="detailsVideoWrap" style="display:none">
    <video id="detailsVideo" controls playsinline></video>
   </div>
+  <section class="reviews-section product-reviews-panel" aria-labelledby="productReviewsTitle">
+   <div class="reviews-heading">
+    <h2 id="productReviewsTitle" data-i18n="reviews">التقييمات</h2>
+    <div class="reviews-actions">
+     <button type="button" class="review-btn" onclick="showReviewForm('product')" data-i18n="addReview">أضف تقييمًا</button>
+    </div>
+   </div>
+   <div class="reviews-list" id="productReviewsList"><div class="review-empty">...</div></div>
+   <form class="review-form" id="productReviewForm" style="display:none" onsubmit="submitReview(event,'product')">
+    <h3 data-i18n="writeReview">اكتب تقييمك</h3>
+    <div class="review-form-row">
+     <input id="productReviewName" maxlength="100" required data-i18n-placeholder="yourName" placeholder="اسمك">
+     <select id="productReviewRating" aria-label="Rating" required>
+      <option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option>
+     </select>
+    </div>
+    <textarea id="productReviewComment" maxlength="1500" data-i18n-placeholder="comment" placeholder="اكتب رأيك هنا..."></textarea>
+    <button class="primary-btn" type="submit" data-i18n="submitReview">إرسال التقييم</button>
+    <p class="review-feedback" id="productReviewFeedback" aria-live="polite"></p>
+   </form>
+  </section>
  </div>
 </div>
 
+<section class="reviews-section" id="storeReviewsSection">
+ <div class="reviews-heading">
+  <h2 data-i18n="storeReviews">تقييمات المتجر</h2>
+  <div class="reviews-actions">
+   <button type="button" class="review-btn" onclick="showReviewForm('store')" data-i18n="addReview">أضف تقييمًا</button>
+  </div>
+ </div>
+ <div class="reviews-list" id="storeReviewsList"><div class="review-empty">...</div></div>
+ <form class="review-form" id="storeReviewForm" style="display:none" onsubmit="submitReview(event,'store')">
+  <h3 data-i18n="writeReview">اكتب تقييمك</h3>
+  <div class="review-form-row">
+   <input id="storeReviewName" maxlength="100" required data-i18n-placeholder="yourName" placeholder="اسمك">
+   <select id="storeReviewRating" aria-label="Rating" required>
+    <option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option>
+   </select>
+  </div>
+  <textarea id="storeReviewComment" maxlength="1500" data-i18n-placeholder="comment" placeholder="اكتب رأيك هنا..."></textarea>
+  <button class="primary-btn" type="submit" data-i18n="submitReview">إرسال التقييم</button>
+  <p class="review-feedback" id="storeReviewFeedback" aria-live="polite"></p>
+ </form>
+</section>
 <div class="store-toast" id="storeToast" role="status" aria-live="polite"></div>
 <footer id="about" data-i18n="footer">Diedoo Store © 2027 - جميع الحقوق محفوظة</footer>
 <div id="contact" class="contact-anchor"></div>
@@ -468,6 +554,7 @@ let selectedProduct = null;
 let selectedCategoryId = null;
 let authMode = "signup";
 let toastTimer = null;
+let currentReviewType = "product";
 
 /* TRANSLATIONS */
 const translations = {
@@ -511,7 +598,11 @@ const translations = {
   categoryProducts:"منتجات القسم",discount:"خصم",
   sortBy:"ترتيب حسب:",newest:"الأحدث",
   priceHighLow:"أعلى سعر إلى أقل سعر",priceLowHigh:"أقل سعر إلى أعلى سعر",
-  bestSelling:"الأكثر مبيعاً"
+  bestSelling:"الأكثر مبيعاً",
+  vote:"صوّت لو عايزنا نوفره",reviews:"التقييمات",addReview:"أضف تقييمًا",storeReviews:"تقييمات المتجر",
+  writeReview:"اكتب تقييمك",yourName:"اسمك",rating:"التقييم",comment:"اكتب رأيك هنا...",
+  submitReview:"إرسال التقييم",noReviews:"لا توجد تقييمات منشورة حتى الآن",reviewSuccess:"تم إرسال تقييمك للمراجعة وسيظهر بعد موافقة الإدارة.",
+  reviewError:"تعذر إرسال التقييم. حاول مرة أخرى.",available:"متاح للشراء",votingProduct:"منتج للتصويت",reviewLogin:"اسمك مطلوب لإرسال التقييم",outStock:"غير متوفر"
  },
  en:{
   login:"Log In",signup:"Sign Up",logout:"Log Out",
@@ -553,7 +644,11 @@ const translations = {
   noCategories:"No categories available",categoryProducts:"Category Products",
   discount:"OFF",sortBy:"Sort by:",newest:"Newest",
   priceHighLow:"Highest price to lowest",priceLowHigh:"Lowest price to highest",
-  bestSelling:"Best selling"
+  bestSelling:"Best selling",
+  vote:"Vote if you want us to stock it",reviews:"Reviews",addReview:"Add Review",storeReviews:"Store Reviews",
+  writeReview:"Write your review",yourName:"Your name",rating:"Rating",comment:"Write your review here...",
+  submitReview:"Submit Review",noReviews:"No public reviews yet",reviewSuccess:"Your review was submitted for approval and will appear after moderation.",
+  reviewError:"Could not submit your review. Please try again.",reviewLogin:"Your name is required",available:"Available",votingProduct:"Vote for this product"
  }
 };
 
@@ -597,6 +692,8 @@ function applyLanguage(){
  renderCart();
  renderPromotions();
  renderSiteMessages();
+ loadReviews("store");
+ if(selectedProduct)loadReviews("product",selectedProduct.id);
  renderMyOrdersIfVisible();
 }
 
@@ -969,6 +1066,14 @@ function getDiscountPercent(product){
  return Math.round(((oldPrice-price)/oldPrice)*100);
 }
 
+/* PRODUCT TYPE */
+function getProductType(product){
+ const type=String(product?.product_type||"available").toLowerCase();
+ if(type==="voting")return "voting";
+ if(type==="unavailable"||type==="out_of_stock")return "unavailable";
+ return "available";
+}
+
 /* PRODUCT CARD */
 function createProductCard(product,isOffer=false){
  const price=Number(product.price)||0;
@@ -1005,11 +1110,20 @@ function createProductCard(product,isOffer=false){
     </span>
    `:""}
 
-   <button type="button" class="add-cart-btn"
-    ${Number(product.stock)<=0?"disabled":""}
-    onclick="event.stopPropagation();addToCart('${escapeHTML(product.id)}',this)">
-    ${Number(product.stock)>0?t("addCart"):t("outStock")}
-   </button>
+   ${getProductType(product)==="voting"?`
+    <button type="button" class="add-cart-btn vote-product-btn"
+     onclick="event.stopPropagation();openProductDetails('${escapeHTML(product.id)}')">
+     ${t("vote")}
+    </button>
+   `:getProductType(product)==="unavailable"?`
+    <button type="button" class="add-cart-btn" disabled>${t("outStock")}</button>
+   `:`
+    <button type="button" class="add-cart-btn"
+     ${Number(product.stock)<=0?"disabled":""}
+     onclick="event.stopPropagation();addToCart('${escapeHTML(product.id)}',this)">
+     ${Number(product.stock)>0?t("addCart"):t("outStock")}
+    </button>
+   `}
   </article>
  `;
 }
@@ -1156,12 +1270,28 @@ function openProductDetails(productId){
   `:""}
  `;
 
- stock.textContent=`${t("stock")}: ${Number(product.stock)||0}`;
+ const productType=getProductType(product);
+ if(productType==="voting"){
+  stock.textContent=t("votingProduct");
+  addButton.disabled=true;
+  addButton.textContent=t("vote");
+  addButton.onclick=null;
+ }else if(productType==="unavailable"||Number(product.stock)<=0){
+  stock.textContent=t("outStock");
+  addButton.disabled=true;
+  addButton.textContent=t("outStock");
+  addButton.onclick=null;
+ }else{
+  stock.textContent=`${t("stock")}: ${Number(product.stock)||0}`;
+  addButton.disabled=false;
+  addButton.textContent=t("addCart");
+  addButton.onclick=()=>addToCart(product.id,addButton);
+ }
 
- addButton.disabled=Number(product.stock)<=0;
- addButton.textContent=Number(product.stock)>0?t("addCart"):t("outStock");
-
- addButton.onclick=()=>addToCart(product.id,addButton);
+ document.getElementById("productReviewName").value=currentProfile?.username||currentUser?.user_metadata?.username||"";
+ document.getElementById("productReviewFeedback").textContent="";
+ document.getElementById("productReviewForm").style.display="none";
+ loadReviews("product",product.id);
 
  const videoWrap=document.getElementById("detailsVideoWrap");
  const video=document.getElementById("detailsVideo");
@@ -1200,6 +1330,11 @@ function closeProductDetails(event){
 function addToCart(productId,button=null){
  const product=products.find(item=>String(item.id)===String(productId));
  if(!product)return;
+
+ if(getProductType(product)!=="available"){
+  showToast(getProductType(product)==="voting"?t("vote"):t("outStock"));
+  return;
+ }
 
  const stock=Number(product.stock)||0;
 
@@ -1531,6 +1666,70 @@ function renderMyOrdersIfVisible(){
  if(section&&section.style.display==="block"&&currentUser)loadMyOrders();
 }
 
+
+/* PUBLIC REVIEWS */
+async function loadReviews(type,productId=null){
+ const containerId=type==="store"?"storeReviewsList":"productReviewsList";
+ const container=document.getElementById(containerId);
+ if(!container)return;
+ container.innerHTML=`<div class="review-empty">${t("loading")}</div>`;
+ try{
+  let query=supabaseClient.from("reviews").select("id,customer_name,rating,comment,created_at,review_type,product_id").eq("status","public").eq("review_type",type);
+  if(type==="product")query=query.eq("product_id",String(productId));
+  const {data,error}=await query.order("created_at",{ascending:false});
+  if(error)throw error;
+  if(!data?.length){container.innerHTML=`<div class="review-empty">${t("noReviews")}</div>`;return;}
+  container.innerHTML=data.map(review=>`
+   <article class="review-card">
+    <h4>${escapeHTML(review.customer_name||"")}</h4>
+    <div class="review-stars" aria-label="${Number(review.rating)} out of 5">${"★".repeat(Math.max(0,Math.min(5,Number(review.rating)||0)))}${"☆".repeat(5-Math.max(0,Math.min(5,Number(review.rating)||0)))}</div>
+    <p>${escapeHTML(review.comment||"")}</p>
+    <span class="review-date">${safeDate(review.created_at)}</span>
+   </article>
+  `).join("");
+ }catch(error){
+  console.error("Reviews loading error:",error);
+  container.innerHTML=`<div class="review-empty">${t("reviewError")}</div>`;
+ }
+}
+
+function showReviewForm(type){
+ const form=document.getElementById(type==="store"?"storeReviewForm":"productReviewForm");
+ if(type==="product"&&!selectedProduct)return;
+ form.style.display=form.style.display==="none"?"grid":"none";
+ const name=document.getElementById(type==="store"?"storeReviewName":"productReviewName");
+ if(name&&!name.value)name.value=currentProfile?.username||currentUser?.user_metadata?.username||"";
+}
+
+async function submitReview(event,type){
+ event.preventDefault();
+ const prefix=type==="store"?"store":"product";
+ const name=document.getElementById(`${prefix}ReviewName`).value.trim();
+ const rating=Number(document.getElementById(`${prefix}ReviewRating`).value);
+ const comment=document.getElementById(`${prefix}ReviewComment`).value.trim();
+ const feedback=document.getElementById(`${prefix}ReviewFeedback`);
+ const button=event.submitter;
+ if(!name){feedback.textContent=t("reviewLogin");return;}
+ if(type==="product"&&!selectedProduct)return;
+ button.disabled=true;
+ feedback.textContent=t("loading");
+ try{
+  const payload={customer_name:name,rating,comment,review_type:type,product_id:type==="product"?String(selectedProduct.id):null,status:"private"};
+  const {error}=await supabaseClient.from("reviews").insert(payload);
+  if(error)throw error;
+  feedback.style.color="#16804a";
+  feedback.textContent=t("reviewSuccess");
+  document.getElementById(`${prefix}ReviewForm`).reset();
+  if(type==="product")document.getElementById("productReviewForm").style.display="none";
+  else document.getElementById("storeReviewForm").style.display="none";
+  showToast(t("reviewSuccess"));
+ }catch(error){
+  console.error("Review submission error:",error);
+  feedback.style.color="#b00020";
+  feedback.textContent=t("reviewError");
+ }finally{button.disabled=false;}
+}
+
 /* LOAD PROMOTIONS */
 async function loadPromotions(){
  try{
@@ -1638,7 +1837,8 @@ async function startStore(){
   loadCategories(),
   loadProducts(),
   loadPromotions(),
-  loadSiteMessages()
+  loadSiteMessages(),
+  loadReviews("store")
  ]);
 }
 
