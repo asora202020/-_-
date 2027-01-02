@@ -8,18 +8,16 @@
 
 <style>
  
-/* Standalone Complaint Launcher */
+/* Complaint button lives inside the header */
 .complaint-open-btn{
-    position:fixed;
-    top:8px;
-    left:18px;
-    z-index:99998;
+    position:static;
+    flex:0 0 auto;
     display:inline-flex;
     align-items:center;
     justify-content:center;
     gap:9px;
-    min-height:48px;
-    padding:12px 20px;
+    min-height:44px;
+    padding:10px 18px;
     border:1px solid #ffd1e8;
     border-radius:999px;
     background:linear-gradient(135deg,var(--pink),var(--deep));
@@ -27,39 +25,12 @@
     font-family:inherit;
     font-size:14px;
     font-weight:900;
-    letter-spacing:.1px;
-    box-shadow:0 7px 22px #65006c35, inset 0 1px 0 #ffffff55;
-    transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    box-shadow:0 7px 22px #65006c35,inset 0 1px 0 #ffffff55;
+    transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+    white-space:nowrap;
 }
-.complaint-open-btn::before{
-    content:"✉";
-    font-size:17px;
-    line-height:1;
-}
-.complaint-open-btn:hover{
-    transform:translateY(-2px);
-    filter:brightness(1.06);
-    box-shadow:0 10px 26px #65006c45, inset 0 1px 0 #ffffff55;
-}
-[dir="ltr"] .complaint-open-btn{
-    left:auto;
-    right:18px;
-}
-@media(max-width:600px){
-    .complaint-open-btn{
-        top:6px;
-        left:10px;
-        min-height:42px;
-        padding:9px 14px;
-        font-size:12px;
-        gap:6px;
-    }
-    [dir="ltr"] .complaint-open-btn{
-        left:auto;
-        right:10px;
-    }
-}
-
+.complaint-open-btn::before{content:"✉";font-size:17px;line-height:1}
+.complaint-open-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
  --pink:#ed1685;--deep:#65006c;--purple:#570063;
@@ -319,7 +290,20 @@ nav a:hover{background:#ffffff20}
     .complaint-actions button{font-size:13px}
 }
 
+/* مكبر الصوت */
+.site-message::before{
+    content:"📣";
 
+    position:absolute;
+    right:18px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-size:45px;
+
+    filter:drop-shadow(0 4px 5px #0005);
+}
 
 /* الإطار الداخلي */
 .site-message::after{
@@ -655,6 +639,65 @@ footer:before{content:"";position:absolute;top:0;left:-5%;width:110%;height:10px
  .product-card{padding:7px}
  .product-image-wrap{height:135px}
 }
+
+
+ /* HEADER LAYOUT: auth controls and complaint button on opposite sides */
+header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+header nav{
+    width:auto;
+    flex:0 1 auto;
+    justify-content:flex-start;
+}
+header #authButtons, header #userArea{
+    justify-content:flex-start;
+}
+@media(max-width:700px){
+    header{
+        min-height:58px;
+        padding:7px 10px;
+        justify-content:space-between;
+        gap:8px;
+    }
+    header nav{
+        width:auto;
+        flex:1 1 auto;
+        min-width:0;
+        justify-content:flex-start;
+        gap:5px;
+    }
+    header #authButtons, header #userArea{
+        justify-content:flex-start;
+        align-items:center;
+        flex-wrap:nowrap;
+        gap:5px;
+    }
+    header nav button{
+        font-size:11px;
+        padding:8px 9px;
+        white-space:nowrap;
+    }
+    header #usernameDisplay{display:none}
+    header .owner-btn{padding:8px 9px;font-size:11px}
+    header .complaint-open-btn{
+        flex:0 0 auto;
+        min-height:38px;
+        padding:8px 10px;
+        font-size:11px;
+        gap:5px;
+    }
+    header .complaint-open-btn::before{font-size:14px}
+}
+@media(max-width:360px){
+    header{padding-inline:7px;gap:5px}
+    header nav button{font-size:10px;padding:7px 7px}
+    header .complaint-open-btn{font-size:10px;padding:7px 8px}
+}
+
 </style>
 </head>
 
@@ -671,10 +714,7 @@ footer:before{content:"";position:absolute;top:0;left:-5%;width:110%;height:10px
    <button class="logout-btn" onclick="logout()" data-i18n="logout">تسجيل الخروج</button>
   </div>
  </nav>
-</header>
-
-<!-- Standalone Complaint Button (separate from the navigation) -->
-<button
+  <button
     type="button"
     class="complaint-open-btn"
     onclick="openComplaintModal()"
@@ -683,6 +723,9 @@ footer:before{content:"";position:absolute;top:0;left:-5%;width:110%;height:10px
     aria-controls="complaintModal">
     تقديم شكوى
 </button>
+</header>
+
+
  
 <!-- Complaint Modal -->
 <div class="complaint-modal" id="complaintModal" role="dialog"
@@ -1223,13 +1266,13 @@ async function submitComplaint(){
  button.textContent=t("complaintSending");
 
  try{
-  // Must match the completed Owner dashboard schema exactly.
+  // Match the actual public.complaints table columns.
   const {error}=await supabaseClient
    .from("complaints")
    .insert({
     customer_name:customerName,
     phone:phone,
-    complaint_text:complaintText
+    complaint:complaintText
    });
 
   if(error)throw error;
