@@ -193,7 +193,7 @@ td .actions{display:flex;gap:6px;align-items:center}
   <span class="nav-icon">💬</span><span data-i18n="messages">رسائل الموقع</span>
  </button>
  <button class="nav-btn" data-tab="reviews">
-  <span class="nav-icon">⭐</span><span>التقييمات / Reviews</span>
+  <span class="nav-icon">⭐</span><span data-i18n="reviews">التقييمات</span>
  </button>
 
  <div class="sidebar-bottom">
@@ -306,11 +306,11 @@ td .actions{display:flex;gap:6px;align-items:center}
       <input id="productStock" type="number" min="0" step="1" required>
      </div>
      <div class="field">
-      <label>نوع المنتج / Product Type</label>
+      <label data-i18n="productType">نوع المنتج</label>
       <select id="productType">
-       <option value="available">متاح للشراء / Available</option>
-       <option value="unavailable">غير متاح / Out of Stock</option>
-       <option value="voting">منتج للتصويت / Voting Product</option>
+       <option value="available" data-i18n="available">متاح للشراء</option>
+       <option value="unavailable" data-i18n="unavailable">غير متاح</option>
+       <option value="voting" data-i18n="voting">منتج للتصويت</option>
       </select>
      </div>
 
@@ -353,7 +353,7 @@ td .actions{display:flex;gap:6px;align-items:center}
   </div>
 
   <div class="toolbar">
-   <input class="search-input" id="productSearch" placeholder="ابحث عن منتج...">
+   <input class="search-input" id="productSearch" data-i18n-placeholder="searchProduct" placeholder="ابحث عن منتج...">
    <button class="btn btn-secondary" id="refreshProductsBtn" data-i18n="refresh">تحديث</button>
   </div>
 
@@ -366,7 +366,7 @@ td .actions{display:flex;gap:6px;align-items:center}
       <th data-i18n="price">السعر</th>
       <th data-i18n="oldPrice">السعر القديم</th>
       <th data-i18n="stock">المخزون</th>
-      <th>نوع المنتج</th>
+      <th data-i18n="productType">نوع المنتج</th>
       <th data-i18n="video">الفيديو</th>
       <th data-i18n="actions">الإجراءات</th>
      </tr>
@@ -426,7 +426,7 @@ td .actions{display:flex;gap:6px;align-items:center}
   </div>
 
   <div class="toolbar">
-   <input class="search-input" id="orderSearch" placeholder="ابحث بالاسم أو الهاتف...">
+   <input class="search-input" id="orderSearch" data-i18n-placeholder="searchOrder" placeholder="ابحث بالاسم أو الهاتف...">
   </div>
 
   <div id="ordersTable"><div class="empty-state">...</div></div>
@@ -435,11 +435,11 @@ td .actions{display:flex;gap:6px;align-items:center}
 
 <section class="content-section" id="tab-reviews">
  <div class="panel">
-  <div class="panel-head"><div><h2>إدارة التقييمات / Reviews</h2><p class="muted">كل تقييمات المنتجات والمتجر. التقييمات الخاصة لا تظهر للعملاء.</p></div>
-   <button class="btn btn-secondary" id="refreshReviewsBtn">تحديث</button>
+  <div class="panel-head"><div><h2 data-i18n="reviewManagement">إدارة التقييمات</h2><p class="muted" data-i18n="reviewHint">كل تقييمات المنتجات والمتجر. التقييمات الخاصة لا تظهر للعملاء.</p></div>
+   <button class="btn btn-secondary" id="refreshReviewsBtn" data-i18n="refresh">تحديث</button>
   </div>
-  <div class="toolbar"><select class="search-input" id="reviewFilter"><option value="all">كل التقييمات</option><option value="private">Private</option><option value="public">Public</option><option value="product">تقييمات المنتجات</option><option value="store">تقييمات المتجر</option></select></div>
-  <div id="reviewsList"><div class="empty-state">لا توجد تقييمات محملة.</div></div>
+  <div class="toolbar"><select class="search-input" id="reviewFilter"><option value="all" data-i18n="allReviews">كل التقييمات</option><option value="private" data-i18n="private">خاص</option><option value="public" data-i18n="public">منشور</option><option value="product" data-i18n="productReviews">تقييمات المنتجات</option><option value="store" data-i18n="storeReviews">تقييمات المتجر</option></select></div>
+  <div id="reviewsList"><div class="empty-state" data-i18n="noReviews">لا توجد تقييمات محملة.</div></div>
  </div>
 </section>
 
@@ -529,9 +529,9 @@ td .actions{display:flex;gap:6px;align-items:center}
 
 <div id="ownerProductModal" style="display:none;position:fixed;inset:0;background:#0008;z-index:60;overflow:auto;padding:18px" onclick="if(event.target===this)closeOwnerProduct()">
  <div class="panel" style="max-width:850px;margin:25px auto;position:relative">
-  <div class="panel-head"><h2 id="ownerProductTitle">تفاصيل المنتج</h2><button class="btn btn-secondary" onclick="closeOwnerProduct()">إغلاق ✕</button></div>
+  <div class="panel-head"><h2 id="ownerProductTitle" data-i18n="productDetails">تفاصيل المنتج</h2><button class="btn btn-secondary" onclick="closeOwnerProduct()" data-i18n="close">إغلاق ✕</button></div>
   <div id="ownerProductDetails"></div>
-  <div class="divider"></div><h3>تقييمات المنتج</h3><div id="ownerProductReviews"></div>
+  <div class="divider"></div><h3 data-i18n="productReviews">تقييمات المنتج</h3><div id="ownerProductReviews"></div>
  </div>
 </div>
 
@@ -602,7 +602,8 @@ ar:{
  upload:"جاري الحفظ...",orderStatusError:"تعذر تحديث حالة الطلب.",
  noImage:"بدون صورة",chooseStatus:"اختر الحالة",saving:"جاري الحفظ...",
  note:"رسالة العميل",noMessage:"لا توجد رسالة",editProduct:"تعديل المنتج",
- videoInvalid:"ملف الفيديو غير صالح."
+ videoInvalid:"ملف الفيديو غير صالح.",
+ order:"طلب",close:"إغلاق",searchOrder:"ابحث بالاسم أو الهاتف...",reviews:"التقييمات",reviewManagement:"إدارة التقييمات",reviewHint:"كل تقييمات المنتجات والمتجر. التقييمات الخاصة لا تظهر للعملاء.",allReviews:"كل التقييمات",private:"خاص",public:"منشور",productReviews:"تقييمات المنتجات",storeReviews:"تقييمات المتجر",productType:"نوع المنتج",available:"متاح للشراء",unavailable:"غير متاح",voting:"منتج للتصويت",orderId:"رقم الطلب",customerName:"اسم العميل",governorate:"المحافظة",area:"المنطقة",customerNote:"رسالة العميل",orderItems:"المنتجات المطلوبة",quantity:"الكمية",lineTotal:"الإجمالي",orderStatus:"حالة الطلب",showDetails:"عرض التفاصيل",noOrderItems:"لا توجد تفاصيل منتجات لهذا الطلب.",loadingReviews:"جاري تحميل التقييمات...",noReviews:"لا توجد تقييمات محملة.",noMatchingReviews:"لا توجد تقييمات مطابقة.",noProductReviews:"لا توجد تقييمات لهذا المنتج حتى الآن.",storeReview:"تقييم المتجر",productReview:"تقييم منتج",makePrivate:"جعله خاصًا",publish:"نشر التقييم",productFallback:"منتج",productDetails:"تفاصيل المنتج",productNameLabel:"الاسم",firstVideo:"الفيديو الأول",secondVideo:"الفيديو الثاني",logoutConfirm:"هل تريد تسجيل الخروج؟",validImage:"يرجى اختيار صورة صالحة.",validVideo:"اختر فيديو MP4 أو WEBM أو MOV.",checkProduct:"راجع بيانات المنتج.",productsCount:"منتج"
 },
 en:{
  brand:"Diedoo Store",dashboard:"Owner Dashboard",mainMenu:"MAIN MENU",
@@ -650,7 +651,8 @@ en:{
  upload:"Saving...",orderStatusError:"Could not update order status.",
  noImage:"No image",chooseStatus:"Choose status",saving:"Saving...",
  note:"Customer Note",noMessage:"No message",editProduct:"Edit Product",
- videoInvalid:"Invalid video file."
+ videoInvalid:"Invalid video file.",
+ order:"Order",close:"Close",searchOrder:"Search by name or phone...",reviews:"Reviews",reviewManagement:"Review Management",reviewHint:"All product and store reviews. Private reviews are hidden from customers.",allReviews:"All Reviews",private:"Private",public:"Public",productReviews:"Product Reviews",storeReviews:"Store Reviews",productType:"Product Type",available:"Available",unavailable:"Out of Stock",voting:"Voting Product",orderId:"Order ID",customerName:"Customer Name",governorate:"Governorate",area:"Area",customerNote:"Customer Note",orderItems:"Ordered Products",quantity:"Quantity",lineTotal:"Line Total",orderStatus:"Order Status",showDetails:"Show Details",noOrderItems:"No product details are available for this order.",loadingReviews:"Loading reviews...",noReviews:"No reviews loaded.",noMatchingReviews:"No matching reviews.",noProductReviews:"There are no reviews for this product yet.",storeReview:"Store Review",productReview:"Product Review",makePrivate:"Make Private",publish:"Publish Review",productFallback:"Product",productDetails:"Product Details",productNameLabel:"Name",firstVideo:"First Video",secondVideo:"Second Video",logoutConfirm:"Do you want to log out?",validImage:"Please select a valid image.",validVideo:"Choose an MP4, WEBM, or MOV video.",checkProduct:"Please check the product details.",productsCount:"products"
 }
 };
 
@@ -708,8 +710,10 @@ function translateStatic(){
 
  document.getElementById("productSearch").placeholder=t("searchProduct");
 
- document.getElementById("orderSearch").placeholder=
-  currentLanguage==="ar"?"ابحث بالاسم أو الهاتف...":"Search by name or phone...";
+ document.getElementById("orderSearch").placeholder=t("searchOrder");
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+  el.placeholder=t(el.dataset.i18nPlaceholder);
+ });
 
  document.getElementById("pageTitle").textContent=t("welcome");
 
@@ -718,6 +722,8 @@ function translateStatic(){
  renderOrders();
  renderOffers();
  renderMessages();
+ renderReviews();
+ fillCategorySelect();
 }
 
 function showTab(tab){
@@ -842,7 +848,7 @@ function renderCategories(){
       <div class="card-row">
        <div>
         <h3>${escapeHTML(getCategoryName(c))}</h3>
-        <p>${count} ${currentLanguage==="ar"?"منتج":"products"}</p>
+        <p>${count} ${t("productsCount")}</p>
        </div>
        <div class="actions">
         <button class="btn btn-secondary btn-small"
@@ -1021,7 +1027,7 @@ function renderProducts(){
     <td>${formatMoney(p.price)}</td>
     <td>${p.old_price?formatMoney(p.old_price):"—"}</td>
     <td>${escapeHTML(p.stock)}</td>
-    <td><span class="status ${p.product_type==="available"?"active":p.product_type==="voting"?"pending":"inactive"}">${p.product_type==="voting"?"Voting":p.product_type==="unavailable"?"Out of Stock":"Available"}</span></td>
+    <td><span class="status ${p.product_type==="available"?"active":p.product_type==="voting"?"pending":"inactive"}">${t(p.product_type==="voting"?"voting":p.product_type==="unavailable"?"unavailable":"available")}</span></td>
     <td>
      <span class="status ${hasVideo?"active":"inactive"}">
       ${hasVideo?t("hasVideo"):t("noVideo")}
@@ -1122,7 +1128,7 @@ async function uploadProductImage(file){
  if(!file) return currentImageUrl;
 
  if(!file.type.startsWith("image/")){
-  throw new Error("Please select a valid image.");
+  throw new Error(t("validImage"));
  }
 
  const extension=(file.name.split(".").pop()||"jpg")
@@ -1148,7 +1154,7 @@ async function uploadProductVideo(file,slot){
  const allowedTypes=["video/mp4","video/webm","video/quicktime"];
 
  if(!allowedTypes.includes(file.type)){
-  throw new Error("Please select MP4, WEBM or MOV video.");
+  throw new Error(t("validVideo"));
  }
 
  const extension=(file.name.split(".").pop()||"mp4")
@@ -1182,7 +1188,7 @@ async function saveProduct(event){
  const description=document.getElementById("productDescription").value.trim();
 
  if(!name || !Number.isFinite(price) || price<0 || !Number.isFinite(stock) || stock<0){
-  showNotice("error",currentLanguage==="ar"?"راجع بيانات المنتج.":"Please check the product details.");
+  showNotice("error",t("checkProduct"));
   return;
  }
 
@@ -1283,19 +1289,19 @@ function renderOrders(){
   const note=o.notes||o.note||o.customer_note||"";
   const itemsHTML=items.length?items.map(i=>{
    const image=i.product_image?'<img src="'+escapeHTML(i.product_image)+'" alt="">':'<div style="width:58px;height:58px">🛍️</div>';
-   return '<div class="order-item">'+image+'<div class="order-item-info"><strong>'+escapeHTML(i.product_name||"منتج")+'</strong><div class="muted">الكمية: '+escapeHTML(i.quantity)+' × '+formatMoney(i.unit_price)+'</div><strong>الإجمالي: '+formatMoney(i.line_total)+'</strong></div></div>';
-  }).join(""):'<p class="muted">لا توجد تفاصيل منتجات لهذا الطلب.</p>';
+   return '<div class="order-item">'+image+'<div class="order-item-info"><strong>'+escapeHTML(i.product_name||t("productFallback"))+'</strong><div class="muted">'+t("quantity")+': '+escapeHTML(i.quantity)+' × '+formatMoney(i.unit_price)+'</div><strong>'+t("lineTotal")+': '+formatMoney(i.line_total)+'</strong></div></div>';
+  }).join(""):`<p class="muted">${t("noOrderItems")}</p>`;
   const details=`<div class="details-grid">
-   ${ownerDetail("رقم الطلب / Order ID",o.id)}${ownerDetail("اسم العميل",o.customer_name)}
-   ${ownerDetail("الهاتف",o.phone)}${ownerDetail("المحافظة",o.governorate)}
-   ${ownerDetail("المنطقة",o.area)}${ownerDetail("العنوان",o.address)}
-   ${ownerDetail("رسالة العميل",note||"لا توجد رسالة")}${ownerDetail("User ID",o.user_id||"—")}
-   ${ownerDetail("الإجمالي",formatMoney(o.total))}
+   ${ownerDetail(t("orderId"),o.id)}${ownerDetail(t("customerName"),o.customer_name)}
+   ${ownerDetail(t("phone"),o.phone)}${ownerDetail(t("governorate"),o.governorate)}
+   ${ownerDetail(t("area"),o.area)}${ownerDetail(t("address"),o.address)}
+   ${ownerDetail(t("customerNote"),note||t("noMessage"))}
+   ${ownerDetail(t("total"),formatMoney(o.total))}
   </div>
-  <h4>المنتجات المطلوبة (${items.length})</h4>
+  <h4>${t("orderItems")} (${items.length})</h4>
   ${itemsHTML}
-  <div class="form-actions"><label>حالة الطلب</label><select onchange="changeOrderStatus('${escapeHTML(o.id)}',this.value)" style="border:1px solid var(--border);border-radius:8px;padding:9px">${orderStatuses.map(s=>`<option value="${s}" ${String(status).toLowerCase()===s.toLowerCase()?"selected":""}>${escapeHTML(statusLabel(s))}</option>`).join("")}</select><button class="btn btn-danger btn-small" onclick="deleteOrder('${escapeHTML(o.id)}')">${t("delete")}</button></div>`;
-  return `<div class="panel" style="margin-bottom:12px"><div class="order-summary" onclick="toggleOrderDetails('${escapeHTML(o.id)}')"><div><strong>طلب #${escapeHTML(o.id)} — ${escapeHTML(o.customer_name||"—")}</strong><div class="muted">${escapeHTML(o.phone||"")} · ${formatMoney(o.total)}</div></div><span class="status">${escapeHTML(statusLabel(status))}</span><span>⌄ عرض التفاصيل</span></div><div class="order-details" id="orderDetails_${escapeHTML(o.id)}">${details}</div></div>`;
+  <div class="form-actions"><label>${t("orderStatus")}</label><select onchange="changeOrderStatus('${escapeHTML(o.id)}',this.value)" style="border:1px solid var(--border);border-radius:8px;padding:9px">${orderStatuses.map(s=>`<option value="${s}" ${String(status).toLowerCase()===s.toLowerCase()?"selected":""}>${escapeHTML(statusLabel(s))}</option>`).join("")}</select><button class="btn btn-danger btn-small" onclick="deleteOrder('${escapeHTML(o.id)}')">${t("delete")}</button></div>`;
+  return `<div class="panel" style="margin-bottom:12px"><div class="order-summary" onclick="toggleOrderDetails('${escapeHTML(o.id)}')"><div><strong>${t("order")} #${escapeHTML(o.id)} — ${escapeHTML(o.customer_name||"—")}</strong><div class="muted">${escapeHTML(o.phone||"")} · ${formatMoney(o.total)}</div></div><span class="status">${escapeHTML(statusLabel(status))}</span><span>⌄ ${t("showDetails")}</span></div><div class="order-details" id="orderDetails_${escapeHTML(o.id)}">${details}</div></div>`;
  }).join("");
 }
 function ownerDetail(label,value){return `<div class="detail-item"><small>${escapeHTML(label)}</small><strong>${escapeHTML(value===null||value===undefined||value===""?"—":String(value))}</strong></div>`;}
@@ -1342,27 +1348,27 @@ async function deleteOrder(id){
 ========================= */
 async function loadReviews(){
  const box=document.getElementById("reviewsList");if(!box)return;
- box.innerHTML='<div class="empty-state">جاري تحميل التقييمات...</div>';
+ box.innerHTML=`<div class="empty-state">${t("loadingReviews")}</div>`;
  try{const {data,error}=await db.from("reviews").select("*").order("created_at",{ascending:false});if(error)throw error;reviews=data||[];renderReviews();}
  catch(e){showError(e);box.innerHTML=`<div class="empty-state">${escapeHTML(e.message)}</div>`;}
 }
-function reviewProductName(r){const p=products.find(x=>String(x.id)===String(r.product_id));return p?.name||`منتج #${r.product_id||"—"}`;}
+function reviewProductName(r){const p=products.find(x=>String(x.id)===String(r.product_id));return p?.name||`${t("productFallback")} #${r.product_id||"—"}`;}
 function renderReviews(){
  const box=document.getElementById("reviewsList");if(!box)return;
  const filter=document.getElementById("reviewFilter")?.value||"all";
  const list=reviews.filter(r=>filter==="all"||r.status===filter||r.review_type===filter);
- if(!list.length){box.innerHTML='<div class="empty-state">لا توجد تقييمات مطابقة.</div>';return;}
- box.innerHTML=list.map(r=>`<div class="review-card"><div class="card-row"><div style="flex:1;min-width:190px"><strong>${escapeHTML(r.customer_name||"عميل")}</strong><div>⭐ ${escapeHTML(r.rating)}/5</div><p>${escapeHTML(r.comment||"")}</p><small class="muted">${r.review_type==="store"?"تقييم المتجر":"تقييم منتج: "+escapeHTML(reviewProductName(r))} · ${escapeHTML(r.status||"private")}</small></div><div class="actions"><button class="btn btn-${r.status==="public"?"secondary":"success"} btn-small" onclick="toggleReviewStatus('${escapeHTML(r.id)}','${r.status==="public"?"private":"public"}')">${r.status==="public"?"جعله Private":"نشر Public"}</button><button class="btn btn-danger btn-small" onclick="deleteReview('${escapeHTML(r.id)}')">${t("delete")}</button></div></div></div>`).join("");
+ if(!list.length){box.innerHTML=`<div class="empty-state">${t("noMatchingReviews")}</div>`;return;}
+ box.innerHTML=list.map(r=>`<div class="review-card"><div class="card-row"><div style="flex:1;min-width:190px"><strong>${escapeHTML(r.customer_name||t("customer"))}</strong><div>⭐ ${escapeHTML(r.rating)}/5</div><p>${escapeHTML(r.comment||"")}</p><small class="muted">${r.review_type==="store"?t("storeReview"):t("productReview")+": "+escapeHTML(reviewProductName(r))} · ${escapeHTML(t(r.status||"private"))}</small></div><div class="actions"><button class="btn btn-${r.status==="public"?"secondary":"success"} btn-small" onclick="toggleReviewStatus('${escapeHTML(r.id)}','${r.status==="public"?"private":"public"}')">${r.status==="public"?t("makePrivate"):t("publish")}</button><button class="btn btn-danger btn-small" onclick="deleteReview('${escapeHTML(r.id)}')">${t("delete")}</button></div></div></div>`).join("");
 }
-async function toggleReviewStatus(id,status){try{const {error}=await db.from("reviews").update({status}).eq("id",id);if(error)throw error;await loadReviews();showNotice("success",t("updated"));}catch(e){showError(e);}}
-async function deleteReview(id){if(!confirm(t("confirmDelete")))return;try{const {error}=await db.from("reviews").delete().eq("id",id);if(error)throw error;await loadReviews();showNotice("success",t("deleted"));}catch(e){showError(e);}}
+async function toggleReviewStatus(id,status){try{const {error}=await db.from("reviews").update({status}).eq("id",id);if(error)throw error;await loadReviews();if(document.getElementById("ownerProductModal").style.display==="block"){const id=document.getElementById("ownerProductTitle").dataset.productId;if(id)showOwnerProduct(id);}showNotice("success",t("updated"));}catch(e){showError(e);}}
+async function deleteReview(id){if(!confirm(t("confirmDelete")))return;try{const {error}=await db.from("reviews").delete().eq("id",id);if(error)throw error;await loadReviews();if(document.getElementById("ownerProductModal").style.display==="block"){const id=document.getElementById("ownerProductTitle").dataset.productId;if(id)showOwnerProduct(id);}showNotice("success",t("deleted"));}catch(e){showError(e);}}
 async function showOwnerProduct(id){
  const p=products.find(x=>String(x.id)===String(id));if(!p)return;
  const cat=categories.find(c=>String(c.id)===String(p.category_id));
- document.getElementById("ownerProductTitle").textContent=p.name||"تفاصيل المنتج";
- document.getElementById("ownerProductDetails").innerHTML=`<div class="details-grid">${p.image?`<div class="detail-item"><img src="${escapeHTML(p.image)}" style="width:100%;max-height:240px;object-fit:contain" alt=""></div>`:""}${ownerDetail("الاسم",p.name)}${ownerDetail("القسم",getCategoryName(cat))}${ownerDetail("السعر",formatMoney(p.price))}${ownerDetail("السعر القديم",p.old_price?formatMoney(p.old_price):"—")}${ownerDetail("المخزون",p.stock)}${ownerDetail("نوع المنتج",p.product_type||"available")}${ownerDetail("الوصف",p.description||"—")}${p.video_url?`<div class="detail-item"><small>الفيديو الأول</small><video controls style="width:100%" src="${escapeHTML(p.video_url)}"></video></div>`:""}${p.video_url_2?`<div class="detail-item"><small>الفيديو الثاني</small><video controls style="width:100%" src="${escapeHTML(p.video_url_2)}"></video></div>`:""}</div>`;
+ document.getElementById("ownerProductTitle").textContent=p.name||t("productDetails");
+ document.getElementById("ownerProductDetails").innerHTML=`<div class="details-grid">${p.image?`<div class="detail-item"><img src="${escapeHTML(p.image)}" style="width:100%;max-height:240px;object-fit:contain" alt=""></div>`:""}${ownerDetail(t("productNameLabel"),p.name)}${ownerDetail(t("category"),getCategoryName(cat))}${ownerDetail(t("price"),formatMoney(p.price))}${ownerDetail(t("oldPrice"),p.old_price?formatMoney(p.old_price):"—")}${ownerDetail(t("stock"),p.stock)}${ownerDetail(t("productType"),t(p.product_type||"available"))}${ownerDetail(t("description"),p.description||"—")}${p.video_url?`<div class="detail-item"><small>${t("firstVideo")}</small><video controls style="width:100%" src="${escapeHTML(p.video_url)}"></video></div>`:""}${p.video_url_2?`<div class="detail-item"><small>${t("secondVideo")}</small><video controls style="width:100%" src="${escapeHTML(p.video_url_2)}"></video></div>`:""}</div>`;
  const list=reviews.filter(r=>r.review_type==="product"&&String(r.product_id)===String(id));
- document.getElementById("ownerProductReviews").innerHTML=list.length?list.map(r=>`<div class="review-card"><strong>${escapeHTML(r.customer_name||"عميل")}</strong> · ⭐ ${escapeHTML(r.rating)}/5<p>${escapeHTML(r.comment||"")}</p><span class="status">${escapeHTML(r.status||"private")}</span><div class="form-actions"><button class="btn btn-secondary btn-small" onclick="toggleReviewStatus('${escapeHTML(r.id)}','${r.status==="public"?"private":"public"}')">${r.status==="public"?"Private":"Public"}</button><button class="btn btn-danger btn-small" onclick="deleteReview('${escapeHTML(r.id)}')">${t("delete")}</button></div></div>`).join(""):'<p class="muted">لا توجد تقييمات لهذا المنتج حتى الآن.</p>';
+ document.getElementById("ownerProductReviews").innerHTML=list.length?list.map(r=>`<div class="review-card"><strong>${escapeHTML(r.customer_name||t("customer"))}</strong> · ⭐ ${escapeHTML(r.rating)}/5<p>${escapeHTML(r.comment||"")}</p><span class="status">${escapeHTML(t(r.status||"private"))}</span><div class="form-actions"><button class="btn btn-secondary btn-small" onclick="toggleReviewStatus('${escapeHTML(r.id)}','${r.status==="public"?"private":"public"}')">${r.status==="public"?t("makePrivate"):t("publish")}</button><button class="btn btn-danger btn-small" onclick="deleteReview('${escapeHTML(r.id)}')">${t("delete")}</button></div></div>`).join(""):`<p class="muted">${t("noProductReviews")}</p>`;
  document.getElementById("ownerProductModal").style.display="block";
 }
 function closeOwnerProduct(){document.getElementById("ownerProductModal").style.display="none";}
