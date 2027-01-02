@@ -369,17 +369,13 @@ td .actions{display:flex;gap:6px;align-items:center}
     <thead>
      <tr>
       <th data-i18n="product">المنتج</th>
-      <th data-i18n="category">القسم</th>
       <th data-i18n="price">السعر</th>
-      <th data-i18n="oldPrice">السعر القديم</th>
-      <th data-i18n="stock">المخزون</th>
-      <th data-i18n="productType">نوع المنتج</th>
-      <th data-i18n="video">الفيديو</th>
+      <th data-i18n="discount">الخصم</th>
       <th data-i18n="actions">الإجراءات</th>
      </tr>
     </thead>
     <tbody id="productsTable">
-     <tr><td colspan="8" class="empty-state">...</td></tr>
+     <tr><td colspan="4" class="empty-state">...</td></tr>
     </tbody>
    </table>
   </div>
@@ -604,7 +600,7 @@ ar:{
  chooseCategory:"بدون قسم",categoryProducts:"منتجات القسم",
  productManagement:"إدارة المنتجات",productHint:"إضافة وتعديل وحذف منتجات المتجر",
  newProduct:"+ منتج جديد",addProduct:"إضافة منتج",productName:"اسم المنتج",
- price:"السعر",oldPrice:"السعر القديم",stock:"المخزون",description:"وصف المنتج",
+ price:"السعر",oldPrice:"السعر القديم",discount:"الخصم",discountLabel:"خصم",votes:"التصويتات",voteCount:"عدد الأشخاص الذين صوّتوا",votesLoading:"جاري تحميل عدد التصويتات...",votesUnavailable:"تعذر عرض عدد التصويتات.",stock:"المخزون",description:"وصف المنتج",
  productImage:"صورة المنتج",imageHint:"اختار صورة من جهازك",
  productVideo:"ملف الفيديو الأول (اختياري)",
  productVideo2:"ملف الفيديو الثاني (اختياري)",
@@ -663,7 +659,7 @@ en:{
  chooseCategory:"No category",categoryProducts:"Category Products",
  productManagement:"Product Management",productHint:"Add, edit and delete store products",
  newProduct:"+ New Product",addProduct:"Add Product",productName:"Product Name",
- price:"Price",oldPrice:"Old Price",stock:"Stock",description:"Description",
+ price:"Price",oldPrice:"Old Price",discount:"Discount",discountLabel:"Discount",votes:"Votes",voteCount:"Number of people who voted",votesLoading:"Loading vote count...",votesUnavailable:"Could not display the vote count.",stock:"Stock",description:"Description",
  productImage:"Product Image",imageHint:"Choose an image from your device",
  productVideo:"First Video (Optional)",
  productVideo2:"Second Video (Optional)",
@@ -1024,7 +1020,7 @@ async function loadProducts(){
  const tbody=document.getElementById("productsTable");
  if(!tbody) return;
 
- tbody.innerHTML=`<tr><td colspan="8" class="empty-state">...</td></tr>`;
+ tbody.innerHTML=`<tr><td colspan="4" class="empty-state">...</td></tr>`;
 
  try{
   const {data,error}=await db.from("products")
@@ -1040,7 +1036,7 @@ async function loadProducts(){
  }catch(e){
   showError(e);
   tbody.innerHTML=`
-   <tr><td colspan="8" class="empty-state">${escapeHTML(e.message)}</td></tr>`;
+   <tr><td colspan="4" class="empty-state">${escapeHTML(e.message)}</td></tr>`;
  }
 }
 
@@ -1049,51 +1045,34 @@ function renderProducts(){
  if(!tbody) return;
 
  const search=(document.getElementById("productSearch")?.value||"").toLowerCase();
-
- const filtered=products.filter(p=>{
-  const category=categories.find(c=>String(c.id)===String(p.category_id));
-  const categoryName=getCategoryName(category);
-
-  return [p.name,categoryName].some(v=>
-   String(v||"").toLowerCase().includes(search)
-  );
- });
+ const filtered=products.filter(p=>String(p.name||"").toLowerCase().includes(search));
 
  if(!filtered.length){
-  tbody.innerHTML=`<tr><td colspan="8" class="empty-state">${t("noProducts")}</td></tr>`;
+  tbody.innerHTML=`<tr><td colspan="4" class="empty-state">${t("noProducts")}</td></tr>`;
   return;
  }
 
  tbody.innerHTML=filtered.map(p=>{
-  const category=categories.find(c=>String(c.id)===String(p.category_id));
-  const hasVideo=Boolean(p.video_url || p.video_url_2);
-
+  const price=Number(p.price||0);
+  const oldPrice=Number(p.old_price||0);
+  const hasDiscount=oldPrice>price && oldPrice>0;
+  const discountPercent=hasDiscount?Math.round(((oldPrice-price)/oldPrice)*100):0;
   return `
    <tr>
     <td>
-     <div class="product-cell product-click" onclick="showOwnerProduct('${escapeHTML(p.id)}')">
+     <div class="product-cell product-click" onclick="showOwnerProduct('${escapeHTML(p.id)}')" style="cursor:pointer">
       ${p.image
-       ?`<img src="${escapeHTML(p.image)}" alt="">`
+       ?`<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">`
        :`<div style="width:48px;height:48px">🛍️</div>`}
       <span>${escapeHTML(p.name)}</span>
      </div>
     </td>
-    <td>${escapeHTML(getCategoryName(category))}</td>
     <td>${formatMoney(p.price)}</td>
-    <td>${p.old_price?formatMoney(p.old_price):"—"}</td>
-    <td>${escapeHTML(p.stock)}</td>
-    <td><span class="status ${p.product_type==="available"?"active":p.product_type==="voting"?"pending":"inactive"}">${t(p.product_type==="voting"?"voting":p.product_type==="unavailable"?"unavailable":"available")}</span></td>
-    <td>
-     <span class="status ${hasVideo?"active":"inactive"}">
-      ${hasVideo?t("hasVideo"):t("noVideo")}
-     </span>
-    </td>
+    <td>${hasDiscount?`<span class="status active">${discountPercent}% ${t("discountLabel")}</span>`:"—"}</td>
     <td>
      <div class="actions">
-      <button class="btn btn-secondary btn-small"
-       onclick="editProduct('${escapeHTML(p.id)}')">${t("edit")}</button>
-      <button class="btn btn-danger btn-small"
-       onclick="deleteProduct('${escapeHTML(p.id)}')">${t("delete")}</button>
+      <button class="btn btn-secondary btn-small" onclick="editProduct('${escapeHTML(p.id)}')">${t("edit")}</button>
+      <button class="btn btn-danger btn-small" onclick="deleteProduct('${escapeHTML(p.id)}')">${t("delete")}</button>
      </div>
     </td>
    </tr>`;
@@ -1496,14 +1475,46 @@ async function deleteComplaint(id){
  }catch(e){showError(e);}
 }
 async function showOwnerProduct(id){
- const p=products.find(x=>String(x.id)===String(id));if(!p)return;
+ const p=products.find(x=>String(x.id)===String(id));
+ if(!p)return;
  const cat=categories.find(c=>String(c.id)===String(p.category_id));
- document.getElementById("ownerProductTitle").textContent=p.name||t("productDetails");
- document.getElementById("ownerProductDetails").innerHTML=`<div class="details-grid">${p.image?`<div class="detail-item"><img src="${escapeHTML(p.image)}" style="width:100%;max-height:240px;object-fit:contain" alt=""></div>`:""}${ownerDetail(t("productNameLabel"),p.name)}${ownerDetail(t("category"),getCategoryName(cat))}${ownerDetail(t("price"),formatMoney(p.price))}${ownerDetail(t("oldPrice"),p.old_price?formatMoney(p.old_price):"—")}${ownerDetail(t("stock"),p.stock)}${ownerDetail(t("productType"),t(p.product_type||"available"))}${ownerDetail(t("description"),p.description||"—")}${p.video_url?`<div class="detail-item"><small>${t("firstVideo")}</small><video controls style="width:100%" src="${escapeHTML(p.video_url)}"></video></div>`:""}${p.video_url_2?`<div class="detail-item"><small>${t("secondVideo")}</small><video controls style="width:100%" src="${escapeHTML(p.video_url_2)}"></video></div>`:""}</div>`;
+ const title=document.getElementById("ownerProductTitle");
+ title.textContent=p.name||t("productDetails");
+ title.dataset.productId=id;
+ const details=document.getElementById("ownerProductDetails");
+ const price=Number(p.price||0),oldPrice=Number(p.old_price||0);
+ const hasDiscount=oldPrice>price&&oldPrice>0;
+ const discountPercent=hasDiscount?Math.round(((oldPrice-price)/oldPrice)*100):0;
+ details.innerHTML=`<div class="details-grid">
+  ${p.image?`<div class="detail-item"><img src="${escapeHTML(p.image)}" style="width:100%;max-height:300px;object-fit:contain" alt="${escapeHTML(p.name)}"></div>`:""}
+  ${ownerDetail(t("productNameLabel"),p.name)}
+  ${ownerDetail(t("category"),getCategoryName(cat))}
+  ${ownerDetail(t("price"),formatMoney(p.price))}
+  ${ownerDetail(t("oldPrice"),p.old_price?formatMoney(p.old_price):"—")}
+  ${ownerDetail(t("discount"),hasDiscount?`${discountPercent}%`:"—")}
+  ${ownerDetail(t("stock"),p.stock)}
+  ${ownerDetail(t("productType"),t(p.product_type||"available"))}
+  ${ownerDetail(t("description"),p.description||"—")}
+  ${p.video_url?`<div class="detail-item"><small>${t("firstVideo")}</small><video controls style="width:100%;max-height:300px" src="${escapeHTML(p.video_url)}"></video></div>`:""}
+  ${p.video_url_2?`<div class="detail-item"><small>${t("secondVideo")}</small><video controls style="width:100%;max-height:300px" src="${escapeHTML(p.video_url_2)}"></video></div>`:""}
+  ${p.product_type==="voting"?`<div class="detail-item" id="ownerProductVotes"><strong>${t("votes")}</strong><p>${t("votesLoading")}</p></div>`:""}
+ </div>`;
  const list=reviews.filter(r=>r.review_type==="product"&&String(r.product_id)===String(id));
  document.getElementById("ownerProductReviews").innerHTML=list.length?list.map(r=>`<div class="review-card"><strong>${escapeHTML(r.customer_name||t("customer"))}</strong> · ⭐ ${escapeHTML(r.rating)}/5<p>${escapeHTML(r.comment||"")}</p><span class="status">${escapeHTML(t(r.status||"private"))}</span><div class="form-actions"><button class="btn btn-secondary btn-small" onclick="toggleReviewStatus('${escapeHTML(r.id)}','${r.status==="public"?"private":"public"}')">${r.status==="public"?t("makePrivate"):t("publish")}</button><button class="btn btn-danger btn-small" onclick="deleteReview('${escapeHTML(r.id)}')">${t("delete")}</button></div></div>`).join(""):`<p class="muted">${t("noProductReviews")}</p>`;
  document.getElementById("ownerProductModal").style.display="block";
+
+ if(p.product_type==="voting"){
+  const votesBox=document.getElementById("ownerProductVotes");
+  try{
+   const {count,error}=await db.from("product_votes").select("*",{count:"exact",head:true}).eq("product_id",id);
+   if(error)throw error;
+   if(votesBox)votesBox.innerHTML=`<strong>${t("votes")}</strong><p>${t("voteCount")}: <b>${Number(count||0).toLocaleString(currentLanguage==="ar"?"ar-EG":"en-US")}</b></p>`;
+  }catch(error){
+   if(votesBox)votesBox.innerHTML=`<strong>${t("votes")}</strong><p class="muted">${t("votesUnavailable")}</p><small>${escapeHTML(error.message||"")}</small>`;
+  }
+ }
 }
+
 function closeOwnerProduct(){document.getElementById("ownerProductModal").style.display="none";}
 
 /* =========================
