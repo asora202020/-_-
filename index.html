@@ -81,10 +81,152 @@ nav a:hover{background:#ffffff20}
 .heart-two{left:10%;bottom:28%;font-size:38px}
 
 /* MESSAGES */
-.site-messages-section{position:fixed;top:15px;left:50%;transform:translateX(-50%);z-index:99999;width:min(480px,calc(100% - 24px));padding:0;pointer-events:none}
-.site-message{background:linear-gradient(110deg,#fff,#ffe5f2);border:1px solid #efb5d2;border-radius:14px;padding:13px 18px;margin-bottom:8px;color:#780d4c;font-size:14px;font-weight:800;text-align:center;box-shadow:0 8px 25px #53133120;line-height:1.7;animation:messageIn .35s ease}
-@keyframes messageIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+.site-messages-section{
+    position:fixed;
+    top:15px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:99999;
+    width:min(1100px,calc(100% - 24px));
+    padding:0;
+    pointer-events:none;
+}
 
+.site-message{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    min-height:115px;
+    width:100%;
+    padding:22px 100px;
+
+    margin-bottom:12px;
+
+    direction:rtl;
+    text-align:center;
+
+    background:linear-gradient(
+        110deg,
+        #390044,
+        #51005e 45%,
+        #720078
+    );
+
+    border:3px solid #f45bd2;
+    border-radius:100px;
+
+    color:#fff;
+    font-size:22px;
+    font-weight:900;
+    line-height:1.7;
+
+    box-shadow:
+        0 0 15px #ff64e8,
+        0 0 30px #e94bdc88,
+        0 12px 35px #4b005577,
+        inset 0 3px 12px #ffffff22;
+
+    overflow:hidden;
+
+    animation:messageIn .4s ease;
+}
+
+/* مكبر الصوت */
+.site-message::before{
+    content:"📣";
+    position:absolute;
+    right:22px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:55px;
+    filter:drop-shadow(0 4px 5px #0005);
+}
+
+/* الإطار الداخلي */
+.site-message::after{
+    content:"";
+    position:absolute;
+    inset:5px;
+    border:1px solid #ff9ce9;
+    border-radius:100px;
+    pointer-events:none;
+}
+
+/* زر الإغلاق إن كان موجودًا */
+.site-message button{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+
+    width:45px;
+    height:45px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:2px solid #e75bd5;
+    border-radius:50%;
+
+    background:#3c064b;
+    color:#fff;
+
+    font-size:27px;
+    font-weight:900;
+
+    cursor:pointer;
+    pointer-events:auto;
+
+    transition:.25s ease;
+    z-index:3;
+}
+
+.site-message button:hover{
+    background:#e843c4;
+    transform:translateY(-50%) scale(1.1);
+}
+
+@keyframes messageIn{
+    from{
+        opacity:0;
+        transform:translateY(-18px) scale(.96);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+/* الموبايل */
+@media(max-width:600px){
+
+    .site-messages-section{
+        width:calc(100% - 20px);
+        top:10px;
+    }
+
+    .site-message{
+        min-height:82px;
+        padding:14px 65px;
+        font-size:16px;
+        border-width:3px;
+    }
+
+    .site-message::before{
+        right:10px;
+        font-size:35px;
+    }
+
+    .site-message button{
+        left:9px;
+        width:34px;
+        height:34px;
+        font-size:21px;
+    }
+}
 /* PROMOTIONS */
 .promotions-section{padding:24px 4%}
 .promotions-heading{background:linear-gradient(100deg,#f9c5df,#ffe8f3);border-radius:20px;padding:14px 20px;margin-bottom:15px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
