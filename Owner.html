@@ -127,6 +127,9 @@ td .actions{display:flex;gap:6px;align-items:center}
 .detail-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:11px;min-width:0;overflow-wrap:anywhere}
 .detail-item small{display:block;color:var(--muted);margin-bottom:5px}
 .review-card{border:1px solid var(--border);border-radius:12px;padding:14px;margin:10px 0;background:#fff}
+.complaint-card{border:1px solid var(--border);border-radius:13px;padding:16px;margin:12px 0;background:#fff}
+.complaint-message{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;margin:12px 0}
+.complaint-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .order-summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .order-summary strong{font-size:14px}
 .order-details{display:none;padding:14px 0 3px}
@@ -194,6 +197,10 @@ td .actions{display:flex;gap:6px;align-items:center}
  </button>
  <button class="nav-btn" data-tab="reviews">
   <span class="nav-icon">⭐</span><span data-i18n="reviews">التقييمات</span>
+ </button>
+
+ <button class="nav-btn" data-tab="complaints">
+  <span class="nav-icon">📩</span><span data-i18n="complaints">الشكاوى</span>
  </button>
 
  <div class="sidebar-bottom">
@@ -443,6 +450,28 @@ td .actions{display:flex;gap:6px;align-items:center}
  </div>
 </section>
 
+<section class="content-section" id="tab-complaints">
+ <div class="panel">
+  <div class="panel-head">
+   <div>
+    <h2 data-i18n="complaintManagement">إدارة الشكاوى</h2>
+    <p class="muted" data-i18n="complaintHint">راجع شكاوى العملاء وتابع حالتها.</p>
+   </div>
+   <button class="btn btn-secondary" id="refreshComplaintsBtn" data-i18n="refresh">تحديث</button>
+  </div>
+  <div class="toolbar">
+   <input class="search-input" id="complaintSearch" data-i18n-placeholder="searchComplaint" placeholder="ابحث بالاسم أو الهاتف أو نص الشكوى...">
+   <select class="search-input" id="complaintStatusFilter">
+    <option value="all" data-i18n="allComplaints">كل الشكاوى</option>
+    <option value="pending" data-i18n="complaintPending">جديدة</option>
+    <option value="reviewed" data-i18n="complaintReviewed">قيد المراجعة</option>
+    <option value="resolved" data-i18n="complaintResolved">تم الحل</option>
+   </select>
+  </div>
+  <div id="complaintsList"><div class="empty-state" data-i18n="loadingComplaints">جاري تحميل الشكاوى...</div></div>
+ </div>
+</section>
+
 <section class="content-section" id="tab-offers">
  <div class="panel">
   <div class="panel-head">
@@ -550,6 +579,7 @@ let orders = [];
 let offers = [];
 let messages = [];
 let reviews = [];
+let complaints = [];
 let orderItems = [];
 let currentImageUrl = "";
 let currentVideoUrl = "";
@@ -603,7 +633,17 @@ ar:{
  noImage:"بدون صورة",chooseStatus:"اختر الحالة",saving:"جاري الحفظ...",
  note:"رسالة العميل",noMessage:"لا توجد رسالة",editProduct:"تعديل المنتج",
  videoInvalid:"ملف الفيديو غير صالح.",
- order:"طلب",close:"إغلاق",searchOrder:"ابحث بالاسم أو الهاتف...",reviews:"التقييمات",reviewManagement:"إدارة التقييمات",reviewHint:"كل تقييمات المنتجات والمتجر. التقييمات الخاصة لا تظهر للعملاء.",allReviews:"كل التقييمات",private:"خاص",public:"منشور",productReviews:"تقييمات المنتجات",storeReviews:"تقييمات المتجر",productType:"نوع المنتج",available:"متاح للشراء",unavailable:"غير متاح",voting:"منتج للتصويت",orderId:"رقم الطلب",customerName:"اسم العميل",governorate:"المحافظة",area:"المنطقة",customerNote:"رسالة العميل",orderItems:"المنتجات المطلوبة",quantity:"الكمية",lineTotal:"الإجمالي",orderStatus:"حالة الطلب",showDetails:"عرض التفاصيل",noOrderItems:"لا توجد تفاصيل منتجات لهذا الطلب.",loadingReviews:"جاري تحميل التقييمات...",noReviews:"لا توجد تقييمات محملة.",noMatchingReviews:"لا توجد تقييمات مطابقة.",noProductReviews:"لا توجد تقييمات لهذا المنتج حتى الآن.",storeReview:"تقييم المتجر",productReview:"تقييم منتج",makePrivate:"جعله خاصًا",publish:"نشر التقييم",productFallback:"منتج",productDetails:"تفاصيل المنتج",productNameLabel:"الاسم",firstVideo:"الفيديو الأول",secondVideo:"الفيديو الثاني",logoutConfirm:"هل تريد تسجيل الخروج؟",validImage:"يرجى اختيار صورة صالحة.",validVideo:"اختر فيديو MP4 أو WEBM أو MOV.",checkProduct:"راجع بيانات المنتج.",productsCount:"منتج"
+ order:"طلب",close:"إغلاق",searchOrder:"ابحث بالاسم أو الهاتف...",reviews:"التقييمات",reviewManagement:"إدارة التقييمات",reviewHint:"كل تقييمات المنتجات والمتجر. التقييمات الخاصة لا تظهر للعملاء.",allReviews:"كل التقييمات",private:"خاص",public:"منشور",productReviews:"تقييمات المنتجات",storeReviews:"تقييمات المتجر",productType:"نوع المنتج",available:"متاح للشراء",unavailable:"غير متاح",voting:"منتج للتصويت",orderId:"رقم الطلب",customerName:"اسم العميل",governorate:"المحافظة",area:"المنطقة",customerNote:"رسالة العميل",orderItems:"المنتجات المطلوبة",quantity:"الكمية",lineTotal:"الإجمالي",orderStatus:"حالة الطلب",showDetails:"عرض التفاصيل",noOrderItems:"لا توجد تفاصيل منتجات لهذا الطلب.",loadingReviews:"جاري تحميل التقييمات...",noReviews:"لا توجد تقييمات محملة.",noMatchingReviews:"لا توجد تقييمات مطابقة.",noProductReviews:"لا توجد تقييمات لهذا المنتج حتى الآن.",storeReview:"تقييم المتجر",productReview:"تقييم منتج",makePrivate:"جعله خاصًا",publish:"نشر التقييم",productFallback:"منتج",productDetails:"تفاصيل المنتج",productNameLabel:"الاسم",firstVideo:"الفيديو الأول",secondVideo:"الفيديو الثاني",logoutConfirm:"هل تريد تسجيل الخروج؟",validImage:"يرجى اختيار صورة صالحة.",validVideo:"اختر فيديو MP4 أو WEBM أو MOV.",checkProduct:"راجع بيانات المنتج.",productsCount:"منتج",
+ complaints:"الشكاوى",complaintManagement:"إدارة الشكاوى",
+ complaintHint:"راجع شكاوى العملاء وتابع حالتها.",allComplaints:"كل الشكاوى",
+ searchComplaint:"ابحث بالاسم أو الهاتف أو نص الشكوى...",
+ loadingComplaints:"جاري تحميل الشكاوى...",noComplaints:"لا توجد شكاوى حتى الآن.",
+ complaintCustomer:"اسم العميل",complaintPhone:"رقم الهاتف",complaintContent:"نص الشكوى",
+ complaintDate:"تاريخ الإرسال",complaintStatus:"حالة الشكوى",
+ complaintPending:"جديدة",complaintReviewed:"قيد المراجعة",complaintResolved:"تم الحل",
+ markReviewed:"بدء المراجعة",markResolved:"تم الحل",
+ complaintUpdated:"تم تحديث حالة الشكوى.",complaintDeleted:"تم حذف الشكوى.",
+ complaintLoadError:"تعذر تحميل الشكاوى. تأكد من إنشاء جدول complaints وصلاحياته."
 },
 en:{
  brand:"Diedoo Store",dashboard:"Owner Dashboard",mainMenu:"MAIN MENU",
@@ -652,7 +692,17 @@ en:{
  noImage:"No image",chooseStatus:"Choose status",saving:"Saving...",
  note:"Customer Note",noMessage:"No message",editProduct:"Edit Product",
  videoInvalid:"Invalid video file.",
- order:"Order",close:"Close",searchOrder:"Search by name or phone...",reviews:"Reviews",reviewManagement:"Review Management",reviewHint:"All product and store reviews. Private reviews are hidden from customers.",allReviews:"All Reviews",private:"Private",public:"Public",productReviews:"Product Reviews",storeReviews:"Store Reviews",productType:"Product Type",available:"Available",unavailable:"Out of Stock",voting:"Voting Product",orderId:"Order ID",customerName:"Customer Name",governorate:"Governorate",area:"Area",customerNote:"Customer Note",orderItems:"Ordered Products",quantity:"Quantity",lineTotal:"Line Total",orderStatus:"Order Status",showDetails:"Show Details",noOrderItems:"No product details are available for this order.",loadingReviews:"Loading reviews...",noReviews:"No reviews loaded.",noMatchingReviews:"No matching reviews.",noProductReviews:"There are no reviews for this product yet.",storeReview:"Store Review",productReview:"Product Review",makePrivate:"Make Private",publish:"Publish Review",productFallback:"Product",productDetails:"Product Details",productNameLabel:"Name",firstVideo:"First Video",secondVideo:"Second Video",logoutConfirm:"Do you want to log out?",validImage:"Please select a valid image.",validVideo:"Choose an MP4, WEBM, or MOV video.",checkProduct:"Please check the product details.",productsCount:"products"
+ order:"Order",close:"Close",searchOrder:"Search by name or phone...",reviews:"Reviews",reviewManagement:"Review Management",reviewHint:"All product and store reviews. Private reviews are hidden from customers.",allReviews:"All Reviews",private:"Private",public:"Public",productReviews:"Product Reviews",storeReviews:"Store Reviews",productType:"Product Type",available:"Available",unavailable:"Out of Stock",voting:"Voting Product",orderId:"Order ID",customerName:"Customer Name",governorate:"Governorate",area:"Area",customerNote:"Customer Note",orderItems:"Ordered Products",quantity:"Quantity",lineTotal:"Line Total",orderStatus:"Order Status",showDetails:"Show Details",noOrderItems:"No product details are available for this order.",loadingReviews:"Loading reviews...",noReviews:"No reviews loaded.",noMatchingReviews:"No matching reviews.",noProductReviews:"There are no reviews for this product yet.",storeReview:"Store Review",productReview:"Product Review",makePrivate:"Make Private",publish:"Publish Review",productFallback:"Product",productDetails:"Product Details",productNameLabel:"Name",firstVideo:"First Video",secondVideo:"Second Video",logoutConfirm:"Do you want to log out?",validImage:"Please select a valid image.",validVideo:"Choose an MP4, WEBM, or MOV video.",checkProduct:"Please check the product details.",productsCount:"products",
+ complaints:"Complaints",complaintManagement:"Complaint Management",
+ complaintHint:"Review customer complaints and track their status.",allComplaints:"All Complaints",
+ searchComplaint:"Search by name, phone, or complaint text...",
+ loadingComplaints:"Loading complaints...",noComplaints:"There are no complaints yet.",
+ complaintCustomer:"Customer Name",complaintPhone:"Phone Number",complaintContent:"Complaint",
+ complaintDate:"Submitted At",complaintStatus:"Complaint Status",
+ complaintPending:"New",complaintReviewed:"Under Review",complaintResolved:"Resolved",
+ markReviewed:"Mark as Under Review",markResolved:"Mark as Resolved",
+ complaintUpdated:"Complaint status updated.",complaintDeleted:"Complaint deleted.",
+ complaintLoadError:"Could not load complaints. Check that the complaints table and its permissions are set up."
 }
 };
 
@@ -711,6 +761,7 @@ function translateStatic(){
  document.getElementById("productSearch").placeholder=t("searchProduct");
 
  document.getElementById("orderSearch").placeholder=t("searchOrder");
+ document.getElementById("complaintSearch").placeholder=t("searchComplaint");
  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
   el.placeholder=t(el.dataset.i18nPlaceholder);
  });
@@ -723,11 +774,12 @@ function translateStatic(){
  renderOffers();
  renderMessages();
  renderReviews();
+ renderComplaints();
  fillCategorySelect();
 }
 
 function showTab(tab){
- const allowed=["home","products","categories","orders","offers","messages","reviews"];
+ const allowed=["home","products","categories","orders","offers","messages","reviews","complaints"];
  if(!allowed.includes(tab)) return;
 
  document.querySelectorAll(".content-section").forEach(el=>{
@@ -750,6 +802,7 @@ function showTab(tab){
  if(tab==="offers") loadOffers();
  if(tab==="messages") loadMessages();
  if(tab==="reviews") loadReviews();
+ if(tab==="complaints") loadComplaints();
 
  closeMobileMenu();
 }
@@ -1362,6 +1415,84 @@ function renderReviews(){
 }
 async function toggleReviewStatus(id,status){try{const {error}=await db.from("reviews").update({status}).eq("id",id);if(error)throw error;await loadReviews();if(document.getElementById("ownerProductModal").style.display==="block"){const id=document.getElementById("ownerProductTitle").dataset.productId;if(id)showOwnerProduct(id);}showNotice("success",t("updated"));}catch(e){showError(e);}}
 async function deleteReview(id){if(!confirm(t("confirmDelete")))return;try{const {error}=await db.from("reviews").delete().eq("id",id);if(error)throw error;await loadReviews();if(document.getElementById("ownerProductModal").style.display==="block"){const id=document.getElementById("ownerProductTitle").dataset.productId;if(id)showOwnerProduct(id);}showNotice("success",t("deleted"));}catch(e){showError(e);}}
+
+/* =========================
+   شكاوى العملاء
+========================= */
+async function loadComplaints(){
+ const box=document.getElementById("complaintsList");
+ if(!box)return;
+ box.innerHTML=`<div class="empty-state">${t("loadingComplaints")}</div>`;
+ try{
+  const {data,error}=await db.from("complaints").select("*").order("created_at",{ascending:false});
+  if(error)throw error;
+  complaints=data||[];
+  renderComplaints();
+ }catch(e){
+  console.error(e);
+  box.innerHTML=`<div class="empty-state">${escapeHTML(t("complaintLoadError"))}<br><small>${escapeHTML(e.message||String(e))}</small></div>`;
+ }
+}
+
+function complaintStatusLabel(status){
+ const key=status==="resolved"?"complaintResolved":status==="reviewed"?"complaintReviewed":"complaintPending";
+ return t(key);
+}
+
+function renderComplaints(){
+ const box=document.getElementById("complaintsList");
+ if(!box)return;
+ const query=(document.getElementById("complaintSearch")?.value||"").trim().toLowerCase();
+ const statusFilter=document.getElementById("complaintStatusFilter")?.value||"all";
+ const filtered=complaints.filter(c=>{
+  const status=c.status||"pending";
+  const haystack=[c.customer_name,c.phone,c.complaint_text,c.message].join(" ").toLowerCase();
+  return (statusFilter==="all"||status===statusFilter)&&(!query||haystack.includes(query));
+ });
+ if(!filtered.length){box.innerHTML=`<div class="empty-state">${t("noComplaints")}</div>`;return;}
+ box.innerHTML=filtered.map(c=>{
+  const status=c.status||"pending";
+  const date=c.created_at?new Date(c.created_at).toLocaleString(currentLanguage==="ar"?"ar-EG":"en-US"):"—";
+  const message=c.complaint_text??c.message??"";
+  return `<article class="complaint-card">
+   <div class="card-row">
+    <div style="flex:1;min-width:190px">
+     <strong>${escapeHTML(c.customer_name||"—")}</strong>
+     <div class="complaint-meta"><span>${t("complaintPhone")}: ${escapeHTML(c.phone||"—")}</span><span>${t("complaintDate")}: ${escapeHTML(date)}</span></div>
+    </div>
+    <span class="status ${status==="resolved"?"active":status==="reviewed"?"":"pending"}">${escapeHTML(complaintStatusLabel(status))}</span>
+   </div>
+   <div class="complaint-message">${escapeHTML(message)}</div>
+   <div class="form-actions">
+    ${status!=="reviewed"&&status!=="resolved"?`<button class="btn btn-secondary btn-small" onclick="updateComplaintStatus('${escapeHTML(c.id)}','reviewed')">${t("markReviewed")}</button>`:""}
+    ${status!=="resolved"?`<button class="btn btn-success btn-small" onclick="updateComplaintStatus('${escapeHTML(c.id)}','resolved')">${t("markResolved")}</button>`:""}
+    <button class="btn btn-danger btn-small" onclick="deleteComplaint('${escapeHTML(c.id)}')">${t("delete")}</button>
+   </div>
+  </article>`;
+ }).join("");
+}
+
+async function updateComplaintStatus(id,status){
+ try{
+  const {error}=await db.from("complaints").update({status}).eq("id",id);
+  if(error)throw error;
+  const item=complaints.find(c=>String(c.id)===String(id));
+  if(item)item.status=status;
+  renderComplaints();
+  showNotice("success",t("complaintUpdated"));
+ }catch(e){showError(e);}
+}
+
+async function deleteComplaint(id){
+ if(!confirm(t("confirmDelete")))return;
+ try{
+  const {error}=await db.from("complaints").delete().eq("id",id);
+  if(error)throw error;
+  complaints=complaints.filter(c=>String(c.id)!==String(id));
+  renderComplaints();
+  showNotice("success",t("complaintDeleted"));
+ }catch(e){showError(e);}
+}
 async function showOwnerProduct(id){
  const p=products.find(x=>String(x.id)===String(id));if(!p)return;
  const cat=categories.find(c=>String(c.id)===String(p.category_id));
@@ -1777,6 +1908,9 @@ function connectEvents(){
  document.getElementById("orderSearch").addEventListener("input",renderOrders);
  document.getElementById("refreshReviewsBtn").addEventListener("click",loadReviews);
  document.getElementById("reviewFilter").addEventListener("change",renderReviews);
+ document.getElementById("refreshComplaintsBtn").addEventListener("click",loadComplaints);
+ document.getElementById("complaintSearch").addEventListener("input",renderComplaints);
+ document.getElementById("complaintStatusFilter").addEventListener("change",renderComplaints);
 
  document.getElementById("offerForm").addEventListener("submit",saveOffer);
  document.getElementById("cancelOfferBtn").addEventListener("click",resetOfferForm);
@@ -1822,7 +1956,8 @@ async function start(){
    loadOrders(),
    loadOffers(),
    loadMessages(),
-   loadReviews()
+   loadReviews(),
+   loadComplaints()
   ]);
 
   updateStats();
