@@ -121,7 +121,39 @@ td .actions{display:flex;gap:6px;align-items:center}
  .form-grid{grid-template-columns:1fr}
  .panel{padding:15px}
 }
-@media(max-width:380px){.stats-grid{grid-template-columns:1fr 1fr}.topbar{align-items:flex-start}}
+
+.details-panel{border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0;background:#fcfaff}
+.details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.detail-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:11px;min-width:0;overflow-wrap:anywhere}
+.detail-item small{display:block;color:var(--muted);margin-bottom:5px}
+.review-card{border:1px solid var(--border);border-radius:12px;padding:14px;margin:10px 0;background:#fff}
+.order-summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.order-summary strong{font-size:14px}
+.order-details{display:none;padding:14px 0 3px}
+.order-details.open{display:block}
+.order-item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.order-item img{width:58px;height:58px;object-fit:cover;border-radius:9px;background:#f5f0f8}
+.order-item-info{flex:1;min-width:0;overflow-wrap:anywhere}
+.product-click{cursor:pointer}
+.product-click:hover{color:var(--purple2)}
+@media(max-width:1000px){.details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .sidebar{width:min(285px,86vw)}
+ .main{padding:12px!important}
+ .topbar{gap:10px;margin-bottom:15px}
+ .top-actions{margin-inline-start:auto}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat-card{padding:11px;min-width:0}.stat-card strong{font-size:19px}
+ .panel{padding:12px;border-radius:13px}
+ .toolbar .search-input{max-width:none;width:100%}
+ .form-actions .btn{flex:1}
+ .details-grid{grid-template-columns:1fr}
+ .order-summary{align-items:flex-start;flex-direction:column}
+ .order-item{align-items:flex-start}
+ table{min-width:600px}
+}
+@media(max-width:380px){.stats-grid{grid-template-columns:1fr 1fr}.page-heading h1{font-size:17px}.lang-btn,.icon-btn{padding:9px 11px}}
+
 </style>
 </head>
 
@@ -159,6 +191,9 @@ td .actions{display:flex;gap:6px;align-items:center}
 
  <button class="nav-btn" data-tab="messages">
   <span class="nav-icon">💬</span><span data-i18n="messages">رسائل الموقع</span>
+ </button>
+ <button class="nav-btn" data-tab="reviews">
+  <span class="nav-icon">⭐</span><span>التقييمات / Reviews</span>
  </button>
 
  <div class="sidebar-bottom">
@@ -270,6 +305,14 @@ td .actions{display:flex;gap:6px;align-items:center}
       <label data-i18n="stock">المخزون</label>
       <input id="productStock" type="number" min="0" step="1" required>
      </div>
+     <div class="field">
+      <label>نوع المنتج / Product Type</label>
+      <select id="productType">
+       <option value="available">متاح للشراء / Available</option>
+       <option value="unavailable">غير متاح / Out of Stock</option>
+       <option value="voting">منتج للتصويت / Voting Product</option>
+      </select>
+     </div>
 
      <div class="field full">
       <label data-i18n="description">وصف المنتج</label>
@@ -323,12 +366,13 @@ td .actions{display:flex;gap:6px;align-items:center}
       <th data-i18n="price">السعر</th>
       <th data-i18n="oldPrice">السعر القديم</th>
       <th data-i18n="stock">المخزون</th>
+      <th>نوع المنتج</th>
       <th data-i18n="video">الفيديو</th>
       <th data-i18n="actions">الإجراءات</th>
      </tr>
     </thead>
     <tbody id="productsTable">
-     <tr><td colspan="7" class="empty-state">...</td></tr>
+     <tr><td colspan="8" class="empty-state">...</td></tr>
     </tbody>
    </table>
   </div>
@@ -385,24 +429,17 @@ td .actions{display:flex;gap:6px;align-items:center}
    <input class="search-input" id="orderSearch" placeholder="ابحث بالاسم أو الهاتف...">
   </div>
 
-  <div class="table-wrap">
-   <table>
-    <thead>
-     <tr>
-      <th data-i18n="customer">العميل</th>
-      <th data-i18n="phone">الهاتف</th>
-      <th data-i18n="address">العنوان</th>
-      <th data-i18n="note">رسالة العميل</th>
-      <th data-i18n="total">الإجمالي</th>
-      <th data-i18n="status">الحالة</th>
-      <th data-i18n="actions">الإجراءات</th>
-     </tr>
-    </thead>
-    <tbody id="ordersTable">
-     <tr><td colspan="7" class="empty-state">...</td></tr>
-    </tbody>
-   </table>
+  <div id="ordersTable"><div class="empty-state">...</div></div>
+ </div>
+</section>
+
+<section class="content-section" id="tab-reviews">
+ <div class="panel">
+  <div class="panel-head"><div><h2>إدارة التقييمات / Reviews</h2><p class="muted">كل تقييمات المنتجات والمتجر. التقييمات الخاصة لا تظهر للعملاء.</p></div>
+   <button class="btn btn-secondary" id="refreshReviewsBtn">تحديث</button>
   </div>
+  <div class="toolbar"><select class="search-input" id="reviewFilter"><option value="all">كل التقييمات</option><option value="private">Private</option><option value="public">Public</option><option value="product">تقييمات المنتجات</option><option value="store">تقييمات المتجر</option></select></div>
+  <div id="reviewsList"><div class="empty-state">لا توجد تقييمات محملة.</div></div>
  </div>
 </section>
 
@@ -490,6 +527,14 @@ td .actions{display:flex;gap:6px;align-items:center}
 </main>
 </div>
 
+<div id="ownerProductModal" style="display:none;position:fixed;inset:0;background:#0008;z-index:60;overflow:auto;padding:18px" onclick="if(event.target===this)closeOwnerProduct()">
+ <div class="panel" style="max-width:850px;margin:25px auto;position:relative">
+  <div class="panel-head"><h2 id="ownerProductTitle">تفاصيل المنتج</h2><button class="btn btn-secondary" onclick="closeOwnerProduct()">إغلاق ✕</button></div>
+  <div id="ownerProductDetails"></div>
+  <div class="divider"></div><h3>تقييمات المنتج</h3><div id="ownerProductReviews"></div>
+ </div>
+</div>
+
 <script>
 "use strict";
 
@@ -504,6 +549,8 @@ let categories = [];
 let orders = [];
 let offers = [];
 let messages = [];
+let reviews = [];
+let orderItems = [];
 let currentImageUrl = "";
 let currentVideoUrl = "";
 let currentVideoUrl2 = "";
@@ -674,7 +721,7 @@ function translateStatic(){
 }
 
 function showTab(tab){
- const allowed=["home","products","categories","orders","offers","messages"];
+ const allowed=["home","products","categories","orders","offers","messages","reviews"];
  if(!allowed.includes(tab)) return;
 
  document.querySelectorAll(".content-section").forEach(el=>{
@@ -696,6 +743,7 @@ function showTab(tab){
  if(tab==="orders") loadOrders();
  if(tab==="offers") loadOffers();
  if(tab==="messages") loadMessages();
+ if(tab==="reviews") loadReviews();
 
  closeMobileMenu();
 }
@@ -915,7 +963,7 @@ async function loadProducts(){
  const tbody=document.getElementById("productsTable");
  if(!tbody) return;
 
- tbody.innerHTML=`<tr><td colspan="7" class="empty-state">...</td></tr>`;
+ tbody.innerHTML=`<tr><td colspan="8" class="empty-state">...</td></tr>`;
 
  try{
   const {data,error}=await db.from("products")
@@ -931,7 +979,7 @@ async function loadProducts(){
  }catch(e){
   showError(e);
   tbody.innerHTML=`
-   <tr><td colspan="7" class="empty-state">${escapeHTML(e.message)}</td></tr>`;
+   <tr><td colspan="8" class="empty-state">${escapeHTML(e.message)}</td></tr>`;
  }
 }
 
@@ -951,7 +999,7 @@ function renderProducts(){
  });
 
  if(!filtered.length){
-  tbody.innerHTML=`<tr><td colspan="7" class="empty-state">${t("noProducts")}</td></tr>`;
+  tbody.innerHTML=`<tr><td colspan="8" class="empty-state">${t("noProducts")}</td></tr>`;
   return;
  }
 
@@ -962,7 +1010,7 @@ function renderProducts(){
   return `
    <tr>
     <td>
-     <div class="product-cell">
+     <div class="product-cell product-click" onclick="showOwnerProduct('${escapeHTML(p.id)}')">
       ${p.image
        ?`<img src="${escapeHTML(p.image)}" alt="">`
        :`<div style="width:48px;height:48px">🛍️</div>`}
@@ -973,6 +1021,7 @@ function renderProducts(){
     <td>${formatMoney(p.price)}</td>
     <td>${p.old_price?formatMoney(p.old_price):"—"}</td>
     <td>${escapeHTML(p.stock)}</td>
+    <td><span class="status ${p.product_type==="available"?"active":p.product_type==="voting"?"pending":"inactive"}">${p.product_type==="voting"?"Voting":p.product_type==="unavailable"?"Out of Stock":"Available"}</span></td>
     <td>
      <span class="status ${hasVideo?"active":"inactive"}">
       ${hasVideo?t("hasVideo"):t("noVideo")}
@@ -1001,6 +1050,7 @@ function openProductForm(product=null){
  document.getElementById("productPrice").value=product?.price??"";
  document.getElementById("productOldPrice").value=product?.old_price??"";
  document.getElementById("productStock").value=product?.stock??"";
+ document.getElementById("productType").value=product?.product_type||"available";
  document.getElementById("productDescription").value=product?.description||"";
 
  currentVideoUrl=product?.video_url||"";
@@ -1154,6 +1204,7 @@ async function saveProduct(event){
    price,
    old_price:oldPrice===""?null:Number(oldPrice),
    stock,
+   product_type:document.getElementById("productType").value,
    description,
    image:image||null,
    video_url:videoUrl||null,
@@ -1204,82 +1255,51 @@ function statusLabel(status){
 }
 
 async function loadOrders(){
- const tbody=document.getElementById("ordersTable");
- if(!tbody) return;
-
- tbody.innerHTML=`<tr><td colspan="7" class="empty-state">...</td></tr>`;
-
+ const box=document.getElementById("ordersTable");
+ if(!box) return;
+ box.innerHTML=`<div class="empty-state">...</div>`;
  try{
-  const {data,error}=await db.from("orders")
-   .select("*").order("created_at",{ascending:false});
-
+  const {data,error}=await db.from("orders").select("*").order("id",{ascending:false});
   if(error) throw error;
-
   orders=data||[];
-  renderOrders();
-  updateStats();
-
- }catch(e){
-  showError(e);
-  tbody.innerHTML=`
-   <tr><td colspan="7" class="empty-state">${escapeHTML(e.message)}</td></tr>`;
- }
+  const ids=orders.map(o=>o.id).filter(v=>v!==null&&v!==undefined);
+  if(ids.length){
+   const itemsResult=await db.from("order_items").select("*").in("order_id",ids);
+   if(itemsResult.error) throw itemsResult.error;
+   orderItems=itemsResult.data||[];
+  }else orderItems=[];
+  renderOrders();updateStats();
+ }catch(e){showError(e);box.innerHTML=`<div class="empty-state">${escapeHTML(e.message)}</div>`;}
 }
 
 function renderOrders(){
- const tbody=document.getElementById("ordersTable");
- if(!tbody) return;
-
- const search=(document.getElementById("orderSearch")?.value||"")
-  .trim().toLowerCase();
-
- const filtered=orders.filter(o=>{
-  const customer=o.customer_name||o.name||o.full_name||"";
-  const phone=o.phone||o.customer_phone||"";
-  return `${customer} ${phone}`.toLowerCase().includes(search);
- });
-
- if(!filtered.length){
-  tbody.innerHTML=`<tr><td colspan="7" class="empty-state">${t("noOrders")}</td></tr>`;
-  return;
- }
-
- tbody.innerHTML=filtered.map(o=>{
-  const customer=o.customer_name||o.name||o.full_name||"—";
-  const phone=o.phone||o.customer_phone||"—";
-  const address=o.address||"—";
-  const note=o.note||o.customer_note||"";
-  const total=o.total??o.total_price??o.grand_total??0;
+ const box=document.getElementById("ordersTable");if(!box)return;
+ const search=(document.getElementById("orderSearch")?.value||"").trim().toLowerCase();
+ const filtered=orders.filter(o=>`${o.customer_name||""} ${o.phone||""} ${o.id||""}`.toLowerCase().includes(search));
+ if(!filtered.length){box.innerHTML=`<div class="empty-state">${t("noOrders")}</div>`;return;}
+ box.innerHTML=filtered.map(o=>{
+  const items=orderItems.filter(i=>String(i.order_id)===String(o.id));
   const status=o.status||"Pending";
-
-  return `
-   <tr>
-    <td>${escapeHTML(customer)}</td>
-    <td>${escapeHTML(phone)}</td>
-    <td>${escapeHTML(address)}</td>
-    <td>${escapeHTML(note||t("noMessage"))}</td>
-    <td>${formatMoney(total)}</td>
-    <td>
-     <span class="status">${escapeHTML(statusLabel(status))}</span>
-    </td>
-    <td>
-     <div class="actions">
-      <select aria-label="${t("status")}"
-       onchange="changeOrderStatus('${escapeHTML(o.id)}',this.value)"
-       style="border:1px solid var(--border);border-radius:8px;padding:7px;max-width:135px">
-       ${orderStatuses.map(s=>`
-        <option value="${s}" ${String(status).toLowerCase()===s.toLowerCase()?"selected":""}>
-         ${escapeHTML(statusLabel(s))}
-        </option>
-       `).join("")}
-      </select>
-      <button class="btn btn-danger btn-small"
-       onclick="deleteOrder('${escapeHTML(o.id)}')">${t("delete")}</button>
-     </div>
-    </td>
-   </tr>`;
+  const note=o.notes||o.note||o.customer_note||"";
+  const itemsHTML=items.length?items.map(i=>{
+   const image=i.product_image?'<img src="'+escapeHTML(i.product_image)+'" alt="">':'<div style="width:58px;height:58px">🛍️</div>';
+   return '<div class="order-item">'+image+'<div class="order-item-info"><strong>'+escapeHTML(i.product_name||"منتج")+'</strong><div class="muted">الكمية: '+escapeHTML(i.quantity)+' × '+formatMoney(i.unit_price)+'</div><strong>الإجمالي: '+formatMoney(i.line_total)+'</strong></div></div>';
+  }).join(""):'<p class="muted">لا توجد تفاصيل منتجات لهذا الطلب.</p>';
+  const details=`<div class="details-grid">
+   ${ownerDetail("رقم الطلب / Order ID",o.id)}${ownerDetail("اسم العميل",o.customer_name)}
+   ${ownerDetail("الهاتف",o.phone)}${ownerDetail("المحافظة",o.governorate)}
+   ${ownerDetail("المنطقة",o.area)}${ownerDetail("العنوان",o.address)}
+   ${ownerDetail("رسالة العميل",note||"لا توجد رسالة")}${ownerDetail("User ID",o.user_id||"—")}
+   ${ownerDetail("الإجمالي",formatMoney(o.total))}
+  </div>
+  <h4>المنتجات المطلوبة (${items.length})</h4>
+  ${itemsHTML}
+  <div class="form-actions"><label>حالة الطلب</label><select onchange="changeOrderStatus('${escapeHTML(o.id)}',this.value)" style="border:1px solid var(--border);border-radius:8px;padding:9px">${orderStatuses.map(s=>`<option value="${s}" ${String(status).toLowerCase()===s.toLowerCase()?"selected":""}>${escapeHTML(statusLabel(s))}</option>`).join("")}</select><button class="btn btn-danger btn-small" onclick="deleteOrder('${escapeHTML(o.id)}')">${t("delete")}</button></div>`;
+  return `<div class="panel" style="margin-bottom:12px"><div class="order-summary" onclick="toggleOrderDetails('${escapeHTML(o.id)}')"><div><strong>طلب #${escapeHTML(o.id)} — ${escapeHTML(o.customer_name||"—")}</strong><div class="muted">${escapeHTML(o.phone||"")} · ${formatMoney(o.total)}</div></div><span class="status">${escapeHTML(statusLabel(status))}</span><span>⌄ عرض التفاصيل</span></div><div class="order-details" id="orderDetails_${escapeHTML(o.id)}">${details}</div></div>`;
  }).join("");
 }
+function ownerDetail(label,value){return `<div class="detail-item"><small>${escapeHTML(label)}</small><strong>${escapeHTML(value===null||value===undefined||value===""?"—":String(value))}</strong></div>`;}
+function toggleOrderDetails(id){document.getElementById("orderDetails_"+id)?.classList.toggle("open");}
 
 async function changeOrderStatus(id,status){
  if(!orderStatuses.includes(status)) return;
@@ -1316,6 +1336,36 @@ async function deleteOrder(id){
   showError(e);
  }
 }
+
+/* =========================
+   التقييمات
+========================= */
+async function loadReviews(){
+ const box=document.getElementById("reviewsList");if(!box)return;
+ box.innerHTML='<div class="empty-state">جاري تحميل التقييمات...</div>';
+ try{const {data,error}=await db.from("reviews").select("*").order("created_at",{ascending:false});if(error)throw error;reviews=data||[];renderReviews();}
+ catch(e){showError(e);box.innerHTML=`<div class="empty-state">${escapeHTML(e.message)}</div>`;}
+}
+function reviewProductName(r){const p=products.find(x=>String(x.id)===String(r.product_id));return p?.name||`منتج #${r.product_id||"—"}`;}
+function renderReviews(){
+ const box=document.getElementById("reviewsList");if(!box)return;
+ const filter=document.getElementById("reviewFilter")?.value||"all";
+ const list=reviews.filter(r=>filter==="all"||r.status===filter||r.review_type===filter);
+ if(!list.length){box.innerHTML='<div class="empty-state">لا توجد تقييمات مطابقة.</div>';return;}
+ box.innerHTML=list.map(r=>`<div class="review-card"><div class="card-row"><div style="flex:1;min-width:190px"><strong>${escapeHTML(r.customer_name||"عميل")}</strong><div>⭐ ${escapeHTML(r.rating)}/5</div><p>${escapeHTML(r.comment||"")}</p><small class="muted">${r.review_type==="store"?"تقييم المتجر":"تقييم منتج: "+escapeHTML(reviewProductName(r))} · ${escapeHTML(r.status||"private")}</small></div><div class="actions"><button class="btn btn-${r.status==="public"?"secondary":"success"} btn-small" onclick="toggleReviewStatus('${escapeHTML(r.id)}','${r.status==="public"?"private":"public"}')">${r.status==="public"?"جعله Private":"نشر Public"}</button><button class="btn btn-danger btn-small" onclick="deleteReview('${escapeHTML(r.id)}')">${t("delete")}</button></div></div></div>`).join("");
+}
+async function toggleReviewStatus(id,status){try{const {error}=await db.from("reviews").update({status}).eq("id",id);if(error)throw error;await loadReviews();showNotice("success",t("updated"));}catch(e){showError(e);}}
+async function deleteReview(id){if(!confirm(t("confirmDelete")))return;try{const {error}=await db.from("reviews").delete().eq("id",id);if(error)throw error;await loadReviews();showNotice("success",t("deleted"));}catch(e){showError(e);}}
+async function showOwnerProduct(id){
+ const p=products.find(x=>String(x.id)===String(id));if(!p)return;
+ const cat=categories.find(c=>String(c.id)===String(p.category_id));
+ document.getElementById("ownerProductTitle").textContent=p.name||"تفاصيل المنتج";
+ document.getElementById("ownerProductDetails").innerHTML=`<div class="details-grid">${p.image?`<div class="detail-item"><img src="${escapeHTML(p.image)}" style="width:100%;max-height:240px;object-fit:contain" alt=""></div>`:""}${ownerDetail("الاسم",p.name)}${ownerDetail("القسم",getCategoryName(cat))}${ownerDetail("السعر",formatMoney(p.price))}${ownerDetail("السعر القديم",p.old_price?formatMoney(p.old_price):"—")}${ownerDetail("المخزون",p.stock)}${ownerDetail("نوع المنتج",p.product_type||"available")}${ownerDetail("الوصف",p.description||"—")}${p.video_url?`<div class="detail-item"><small>الفيديو الأول</small><video controls style="width:100%" src="${escapeHTML(p.video_url)}"></video></div>`:""}${p.video_url_2?`<div class="detail-item"><small>الفيديو الثاني</small><video controls style="width:100%" src="${escapeHTML(p.video_url_2)}"></video></div>`:""}</div>`;
+ const list=reviews.filter(r=>r.review_type==="product"&&String(r.product_id)===String(id));
+ document.getElementById("ownerProductReviews").innerHTML=list.length?list.map(r=>`<div class="review-card"><strong>${escapeHTML(r.customer_name||"عميل")}</strong> · ⭐ ${escapeHTML(r.rating)}/5<p>${escapeHTML(r.comment||"")}</p><span class="status">${escapeHTML(r.status||"private")}</span><div class="form-actions"><button class="btn btn-secondary btn-small" onclick="toggleReviewStatus('${escapeHTML(r.id)}','${r.status==="public"?"private":"public"}')">${r.status==="public"?"Private":"Public"}</button><button class="btn btn-danger btn-small" onclick="deleteReview('${escapeHTML(r.id)}')">${t("delete")}</button></div></div>`).join(""):'<p class="muted">لا توجد تقييمات لهذا المنتج حتى الآن.</p>';
+ document.getElementById("ownerProductModal").style.display="block";
+}
+function closeOwnerProduct(){document.getElementById("ownerProductModal").style.display="none";}
 
 /* =========================
    العروض
@@ -1719,6 +1769,8 @@ function connectEvents(){
 
  document.getElementById("refreshOrdersBtn").addEventListener("click",loadOrders);
  document.getElementById("orderSearch").addEventListener("input",renderOrders);
+ document.getElementById("refreshReviewsBtn").addEventListener("click",loadReviews);
+ document.getElementById("reviewFilter").addEventListener("change",renderReviews);
 
  document.getElementById("offerForm").addEventListener("submit",saveOffer);
  document.getElementById("cancelOfferBtn").addEventListener("click",resetOfferForm);
@@ -1763,7 +1815,8 @@ async function start(){
    loadProducts(),
    loadOrders(),
    loadOffers(),
-   loadMessages()
+   loadMessages(),
+   loadReviews()
   ]);
 
   updateStats();
